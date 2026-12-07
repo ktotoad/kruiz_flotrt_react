@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<title>Name</title>
+		<meta charset="utf-8">
+		<meta name="format-detection" content="telephone=no">
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<link rel="stylesheet" href="../../WebstormProjects/kazan-travel/src/shared/assets/fonts/ekibastuz/fonts.css" />
+		<link rel="stylesheet" href="css/fancybox.css" />
+		<link rel="stylesheet" href="css/swiper-bundle.min.css" />
+		<link rel="stylesheet" href="css/nouislider.css" />
+		<link rel="stylesheet" href="css/air-datepicker.css" />
+		<link rel="stylesheet" href="../../WebstormProjects/kazan-travel/src/shared/styles/style.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+		<!-- прячем от поисковиков -->
+		<meta name="robots" content="noindex, nofollow" />
+	</head>
+	<body>
+		<div class="wrapper">
+<header class="header">
+	<div class="header__container container">
+		<a href="./" class="header__logo"><img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/logob.svg" alt=""></a>
+		<nav class="header__body">
+			<ul class="header__list">
+				<li class="header__item"><a href="" class="header__link link">
+					<i>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M14.6666 7.16667C14.94 7.16667 15.1666 6.94 15.1666 6.66667V6C15.1666 3.06 14.2733 2.16667 11.3333 2.16667H7.16665V3.66667C7.16665 3.94 6.93998 4.16667 6.66665 4.16667C6.39331 4.16667 6.16665 3.94 6.16665 3.66667V2.16667H4.66665C1.72665 2.16667 0.833313 3.06 0.833313 6V6.33333C0.833313 6.60667 1.05998 6.83333 1.33331 6.83333C1.97331 6.83333 2.49998 7.36 2.49998 8C2.49998 8.64 1.97331 9.16667 1.33331 9.16667C1.05998 9.16667 0.833313 9.39333 0.833313 9.66667V10C0.833313 12.94 1.72665 13.8333 4.66665 13.8333H6.16665V12.3333C6.16665 12.06 6.39331 11.8333 6.66665 11.8333C6.93998 11.8333 7.16665 12.06 7.16665 12.3333V13.8333H11.3333C14.2733 13.8333 15.1666 12.94 15.1666 10C15.1666 9.72667 14.94 9.5 14.6666 9.5C14.0266 9.5 13.5 8.97333 13.5 8.33333C13.5 7.69333 14.0266 7.16667 14.6666 7.16667ZM7.16665 9.44667C7.16665 9.72 6.93998 9.94667 6.66665 9.94667C6.39331 9.94667 6.16665 9.72 6.16665 9.44667V6.55333C6.16665 6.28 6.39331 6.05333 6.66665 6.05333C6.93998 6.05333 7.16665 6.28 7.16665 6.55333V9.44667Z" fill="white"/>
+						</svg>
+					</i>
+					<span>Мои поездки</span>
+				</a></li>
+				<li class="header__item"><a href="" class="header__link link">
+					<i>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M10.96 2.06667C9.75331 2.06667 8.67331 2.65333 7.99998 3.55333C7.32665 2.65333 6.24665 2.06667 5.03998 2.06667C2.99331 2.06667 1.33331 3.73333 1.33331 5.79333C1.33331 6.58667 1.45998 7.32 1.67998 8C2.73331 11.3333 5.97998 13.3267 7.58665 13.8733C7.81331 13.9533 8.18665 13.9533 8.41331 13.8733C10.02 13.3267 13.2666 11.3333 14.32 8C14.54 7.32 14.6666 6.58667 14.6666 5.79333C14.6666 3.73333 13.0066 2.06667 10.96 2.06667Z" fill="white"/>
+						</svg>
+					</i>
+					<span>Избранное</span>
+				</a></li>
+				<li class="header__item"><a href="" class="header__link link">
+					<i>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M9.03332 13.44C8.85998 13.5133 8.67332 13.58 8.47332 13.6467L7.41998 13.9933C4.77332 14.8467 3.37998 14.1333 2.51998 11.4867L1.66665 8.85333C0.813317 6.20667 1.51998 4.80667 4.16665 3.95333L5.19332 3.61333C5.06665 3.93333 4.95998 4.3 4.85998 4.71333L4.20665 7.50667C3.47332 10.6467 4.54665 12.38 7.68665 13.1267L8.80665 13.3933C8.87998 13.4133 8.95998 13.4267 9.03332 13.44Z" fill="white"/>
+							<path d="M11.4466 2.14L10.3333 1.88C8.10664 1.35333 6.77998 1.78667 5.99998 3.4C5.79998 3.80667 5.63998 4.3 5.50664 4.86667L4.85331 7.66C4.19998 10.4467 5.05998 11.82 7.83998 12.48L8.95998 12.7467C9.34664 12.84 9.70664 12.9 10.04 12.9267C12.12 13.1267 13.2266 12.1533 13.7866 9.74667L14.44 6.96C15.0933 4.17333 14.24 2.79333 11.4466 2.14Z" fill="white"/>
+						</svg>
+					</i>
+					<span>Журнал</span>
+				</a></li>
+				<li class="header__item"><a href="" class="header__link link">
+					<i>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M12.3133 11.22L12.5733 13.3267C12.64 13.88 12.0467 14.2667 11.5733 13.98L9.26666 12.6067C9.10666 12.5133 9.06666 12.3133 9.15332 12.1533C9.48666 11.54 9.66666 10.8467 9.66666 10.1533C9.66666 7.71333 7.57332 5.72667 4.99999 5.72667C4.47332 5.72667 3.95999 5.80666 3.47999 5.96666C3.23332 6.04667 2.99332 5.82 3.05332 5.56667C3.65999 3.14 5.99332 1.33333 8.77999 1.33333C12.0333 1.33333 14.6667 3.79333 14.6667 6.82666C14.6667 8.62666 13.74 10.22 12.3133 11.22Z" fill="white"/>
+							<path d="M8.66665 10.1533C8.66665 10.9467 8.37331 11.68 7.87998 12.26C7.21998 13.06 6.17331 13.5733 4.99998 13.5733L3.25998 14.6067C2.96665 14.7867 2.59331 14.54 2.63331 14.2L2.79998 12.8867C1.90665 12.2667 1.33331 11.2733 1.33331 10.1533C1.33331 8.98 1.95998 7.94667 2.91998 7.33333C3.51331 6.94667 4.22665 6.72667 4.99998 6.72667C7.02665 6.72667 8.66665 8.26 8.66665 10.1533Z" fill="white"/>
+						</svg>
+					</i>
+					<span>Поддержка</span>
+				</a></li>
+				<li class="header__item"><a href="" class="header__link link">
+					<i>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M5.10004 13.94C5.08004 13.94 5.05337 13.9533 5.03337 13.9533C3.74004 13.3133 2.68671 12.2533 2.04004 10.96C2.04004 10.94 2.05337 10.9133 2.05337 10.8933C2.86671 11.1333 3.70671 11.3133 4.54004 11.4533C4.68671 12.2933 4.86004 13.1267 5.10004 13.94Z" fill="white"/>
+							<path d="M13.96 10.9667C13.3 12.2933 12.2 13.3667 10.86 14.0133C11.1133 13.1667 11.3267 12.3133 11.4667 11.4533C12.3067 11.3133 13.1333 11.1333 13.9467 10.8933C13.94 10.92 13.96 10.9467 13.96 10.9667Z" fill="white"/>
+							<path d="M14.0133 5.14C13.1733 4.88667 12.3267 4.68 11.4667 4.53333C11.3267 3.67333 11.12 2.82 10.86 1.98667C12.24 2.64667 13.3533 3.76 14.0133 5.14Z" fill="white"/>
+							<path d="M5.10003 2.06C4.86003 2.87333 4.68669 3.7 4.54669 4.54C3.68669 4.67333 2.83336 4.88667 1.98669 5.14C2.63336 3.8 3.70669 2.7 5.03336 2.04C5.05336 2.04 5.08003 2.06 5.10003 2.06Z" fill="white"/>
+							<path d="M10.3267 4.39333C8.78001 4.22 7.22001 4.22 5.67334 4.39333C5.84001 3.48 6.05334 2.56667 6.35334 1.68667C6.36667 1.63333 6.36001 1.59333 6.36667 1.54C6.89334 1.41333 7.43334 1.33333 8.00001 1.33333C8.56001 1.33333 9.10667 1.41333 9.62667 1.54C9.63334 1.59333 9.63334 1.63333 9.64667 1.68667C9.94667 2.57333 10.16 3.48 10.3267 4.39333Z" fill="white"/>
+							<path d="M4.39337 10.3267C3.47337 10.16 2.56671 9.94667 1.68671 9.64667C1.63337 9.63333 1.59337 9.64 1.54004 9.63333C1.41337 9.10667 1.33337 8.56667 1.33337 8C1.33337 7.44 1.41337 6.89333 1.54004 6.37333C1.59337 6.36667 1.63337 6.36667 1.68671 6.35333C2.57337 6.06 3.47337 5.84 4.39337 5.67333C4.22671 7.22 4.22671 8.78 4.39337 10.3267Z" fill="white"/>
+							<path d="M14.6667 8C14.6667 8.56667 14.5867 9.10667 14.46 9.63333C14.4067 9.64 14.3667 9.63333 14.3134 9.64667C13.4267 9.94 12.52 10.16 11.6067 10.3267C11.78 8.78 11.78 7.22 11.6067 5.67333C12.52 5.84 13.4334 6.05333 14.3134 6.35333C14.3667 6.36667 14.4067 6.37333 14.46 6.37333C14.5867 6.9 14.6667 7.44 14.6667 8Z" fill="white"/>
+							<path d="M10.3267 11.6067C10.16 12.5267 9.94667 13.4333 9.64667 14.3133C9.63334 14.3667 9.63334 14.4067 9.62667 14.46C9.10667 14.5867 8.56001 14.6667 8.00001 14.6667C7.43334 14.6667 6.89334 14.5867 6.36667 14.46C6.36001 14.4067 6.36667 14.3667 6.35334 14.3133C6.06001 13.4267 5.84001 12.5267 5.67334 11.6067C6.44667 11.6933 7.22001 11.7533 8.00001 11.7533C8.78001 11.7533 9.56001 11.6933 10.3267 11.6067Z" fill="white"/>
+							<path d="M10.5089 10.5089C8.84153 10.7193 7.15855 10.7193 5.49115 10.5089C5.28078 8.84149 5.28078 7.15851 5.49115 5.49111C7.15855 5.28074 8.84153 5.28074 10.5089 5.49111C10.7193 7.15851 10.7193 8.84149 10.5089 10.5089Z" fill="white"/>
+						</svg>
+					</i>
+					<span>RUB</span>
+				</a></li>
+				<li class="header__item"><a href="" class="header__link link">
+					<span>Где мой билет?</span>
+				</a></li>		
+			</ul>
+		</nav>
+		<div class="header__block">
+			<a data-da=".header__body,767,last"  href="tel:88002560720" class="header__link-phone"><span>8 800 2560-720</span></a>
+			<a href="./profile.html" class="header__button button-gray">Профиль</a>
+		</div>
+		<button type="button" class="icon-menu"><span></span></button>
+	</div>
+</header>
+			<main id="page" class="page">
+				<div class="breadcrumbs">
+					<div class="breadcrumbs__container container">
+						<nav class="breadcrumbs__nav">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__item">
+									<p><a href="./">круизы</a></p>
+								</li>
+								<li class="breadcrumbs__item">
+									<p><a href="./search.html">дельта волги</a></p>
+								</li>
+								<li class="breadcrumbs__item-current">
+									<p>сердце дона</p>
+								</li>
+							</ul>
+						</nav>
+					</div>
+				</div>
+				<section class="page__detail detail-page">
+					<div class="detail-page__container container">
+						<div class="detail-page__header">
+							<div class="detail-page__title-block">
+								<h1 class="detail-page__title title">Круиз  ·  Казань – Ростов-на-Дону</h1>
+								<div class="detail-page__info">Люкс</div>
+							</div>
+							<div class="detail-page__information-header information-header-detail">
+								<div class="information-header-detail__review">
+									<div class="information-header-detail__note">
+										<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M5.47754 10.2025V4.27582C5.47754 4.04249 5.54754 3.81499 5.67587 3.62249L7.26837 1.25415C7.51921 0.874986 8.14337 0.606652 8.67421 0.804986C9.24587 0.997486 9.62504 1.63915 9.50254 2.21082L9.19921 4.11832C9.17587 4.29332 9.22254 4.45082 9.32171 4.57332C9.42087 4.68415 9.56671 4.75415 9.72421 4.75415H12.1217C12.5825 4.75415 12.9792 4.94082 13.2125 5.26749C13.4342 5.58249 13.475 5.99082 13.3292 6.40498L11.8942 10.7742C11.7134 11.4975 10.9259 12.0867 10.1442 12.0867H7.86921C7.47837 12.0867 6.93004 11.9525 6.67921 11.7017L5.93254 11.1242C5.64671 10.9083 5.47754 10.5642 5.47754 10.2025Z" fill="white"/>
+											<path d="M3.6225 3.13826H3.02167C2.1175 3.13826 1.75 3.48826 1.75 4.35159V10.2199C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.2199V4.35159C4.89417 3.48826 4.52667 3.13826 3.6225 3.13826Z" fill="white"/>
+										</svg>
+										<span>8,5</span>
+									</div>
+									<div class="information-header-detail__reviews">532 оценок</div>
+								</div>
+								<div class="information-header-detail__buttons">
+									<div class="information-header-detail__button">
+										<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M8.35356 13.7426L13.4181 8.67813C14.6625 7.43373 14.8461 5.38651 13.6684 4.07874C13.3735 3.75022 13.0146 3.48524 12.6139 3.29998C12.2131 3.11471 11.7788 3.01304 11.3374 3.00117C10.8961 2.98931 10.4569 3.06749 10.0468 3.23095C9.63665 3.3944 9.26411 3.63971 8.95191 3.95191L8 4.90381L7.17813 4.08194C5.93374 2.83753 3.88651 2.65394 2.57874 3.83157C2.25022 4.12654 1.98524 4.48536 1.79998 4.88613C1.61471 5.28689 1.51304 5.7212 1.50117 6.16256C1.48931 6.60392 1.56749 7.04307 1.73094 7.45321C1.8944 7.86335 2.13971 8.23589 2.45191 8.5481L7.64645 13.7426C7.74022 13.8364 7.86739 13.8891 8 13.8891C8.13261 13.8891 8.25979 13.8364 8.35356 13.7426V13.7426Z" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+										<span>Сохранить</span>
+									</div>
+									<div class="information-header-detail__button">
+										<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M10.96 5.93333C13.36 6.14 14.34 7.37333 14.34 10.0733V10.16C14.34 13.14 13.1467 14.3333 10.1667 14.3333H5.82665C2.84665 14.3333 1.65332 13.14 1.65332 10.16V10.0733C1.65332 7.39333 2.61999 6.16 4.97999 5.94" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+											<path d="M8 9.33332V1.74666" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+											<path d="M10.2333 3.23333L7.99994 1L5.7666 3.23333" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+										<span>Поделиться</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="detail-page__wrap">
+							<div class="detail-page__content">
+								<div class="detail-page__slider-main">
+									<div class="slider-detail-page__prev slider-controls__prev">
+										<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M12.5752 16.6L7.14186 11.1667C6.50019 10.525 6.50019 9.47499 7.14186 8.83333L12.5752 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+									</div>
+									<div class="detail-page__slider-block">
+										<div class="detail-page__slider slider-detail-page">
+											<div class="slider-detail-page__swiper" id="gallery-wrap">
+												<div class="slider-detail-page__slide">
+													<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" class="slider-detail-page__image" data-fancybox="gallery">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" alt="">
+													</a>
+												</div>
+												<div class="slider-detail-page__slide">
+													<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/02.jpg" class="slider-detail-page__image" data-fancybox="gallery">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/02.jpg" alt="">
+													</a>
+												</div>
+												<div class="slider-detail-page__slide">
+													<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" class="slider-detail-page__image" data-fancybox="gallery">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" alt="">
+													</a>
+												</div>
+											</div>
+										</div>
+										<div class="detail-page__slider-thumb slider-thumb-detail-page">
+											<div class="slider-thumb-detail-page__swiper">
+												<div class="slider-thumb-detail-page__slide">
+													<div class="slider-thumb-detail-page__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" alt="">
+													</div>
+												</div>
+												<div class="slider-thumb-detail-page__slide">
+													<div class="slider-thumb-detail-page__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/02.jpg" alt="">
+													</div>
+												</div>
+												<div class="slider-thumb-detail-page__slide">
+													<div class="slider-thumb-detail-page__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" alt="">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="slider-detail-page__next slider-controls__next">
+										<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M7.4248 16.6L12.8581 11.1667C13.4998 10.525 13.4998 9.47499 12.8581 8.83333L7.4248 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+									</div>
+								</div>
+								<div class="detail-page__about about-detail about-detail_gray">
+									<div class="about-detail__body">
+										<div class="about-detail__header">
+											<h2 class="about-detail__title title-l">Маршрут и экскурсии · 7 точек</h2>
+											<div class="trace-route__row">
+												<div class="trace-route__points text-s">Полный маршрут</div>
+												<div class="trace-route__points text-s">Казань</div>
+												<div class="trace-route__points text-s">Тольятти</div>
+												<div class="trace-route__points text-s">Самара</div>
+												<div class="trace-route__points text-s">Саратов</div>
+												<div class="trace-route__points text-s">Волгоград</div>
+											</div>
+										</div>
+										<div class="about-detail__content">
+											<div class="about-detail__points">
+												<div class="about-detail__point point-about-detail">
+													<div class="point-about-detail__content">
+														<div class="point-about-detail__header">
+															<div class="point-about-detail__day detail-page__info">1 день</div>
+															<div class="point-about-detail__date text-m">26 сен, пятница</div>
+														</div>
+														<div class="point-about-detail__text-block">
+															<div class="point-about-detail__title text-l">19:00 · Отправление из Казани</div>
+															<div class="point-about-detail__text text-s">Казань, Речной вокзал, ул. Девятаева, д. 1, Посадка на теплоход с 18:00</div>
+														</div>
+														<div class="point-about-detail__image">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/02.jpg" alt="">
+														</div>
+														<div class="point-about-detail__button">
+															<i>
+																<svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M0.5 0.5L2.85333 2.84667L5.20667 0.5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+															</i>
+															<span>Подробнее</span>
+														</div>
+													</div>
+												</div>
+												<div class="about-detail__point point-about-detail">
+													<div class="point-about-detail__content">
+														<div class="point-about-detail__header">
+															<div class="point-about-detail__day detail-page__info">2 день</div>
+															<div class="point-about-detail__date text-m">27 сен, пятница</div>
+														</div>
+														<div class="point-about-detail__text-block">
+															<div class="point-about-detail__title text-l">14:00 · Прибытие в Тольятти</div>
+															<div class="point-about-detail__text text-s">Казань, Речной вокзал, ул. Девятаева, д. 1, Посадка на теплоход с 18:00</div>
+															<div class="point-about-detail__info">
+																<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M14.6668 8.00004C14.6668 11.68 11.6802 14.6667 8.00016 14.6667C4.32016 14.6667 1.3335 11.68 1.3335 8.00004C1.3335 4.32004 4.32016 1.33337 8.00016 1.33337C11.6802 1.33337 14.6668 4.32004 14.6668 8.00004Z" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																	<path d="M10.4734 10.12L8.40675 8.88671C8.04675 8.67338 7.75342 8.16005 7.75342 7.74005V5.00671" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+																<p>Стоянка в Тольятти · <span>5 ч 00 мин</span></p>
+															</div>
+															<div class="point-about-detail__info">
+																<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M8.5 2L14.5 8L8.5 14V11H6.5V5H8.5V2Z" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																	<path d="M2.5 11V5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																	<path d="M4.5 11V5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+																<p>Отправление в <span>19:00</span>. Посадка на теплоход с 18:00</p>
+															</div>
+														</div>
+														<div class="point-about-detail__image">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" alt="">
+														</div>
+														<div class="point-about-detail__button">
+															<i>
+																<svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M0.5 0.5L2.85333 2.84667L5.20667 0.5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+															</i>
+															<span>Подробнее</span>
+														</div>
+													</div>
+												</div>
+												<div class="about-detail__point point-about-detail">
+													<div class="point-about-detail__content">
+														<div class="point-about-detail__header">
+															<div class="point-about-detail__day detail-page__info">3 день</div>
+															<div class="point-about-detail__date text-m">28 сен, пятница</div>
+														</div>
+														<div class="point-about-detail__text-block">
+															<div class="point-about-detail__title text-l">14:00 · Прибытие в Самару</div>
+															<div class="point-about-detail__text text-s">Казань, Речной вокзал, ул. Девятаева, д. 1, Посадка на теплоход с 18:00</div>
+															<div class="point-about-detail__info">
+																<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M14.6668 8.00004C14.6668 11.68 11.6802 14.6667 8.00016 14.6667C4.32016 14.6667 1.3335 11.68 1.3335 8.00004C1.3335 4.32004 4.32016 1.33337 8.00016 1.33337C11.6802 1.33337 14.6668 4.32004 14.6668 8.00004Z" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																	<path d="M10.4734 10.12L8.40675 8.88671C8.04675 8.67338 7.75342 8.16005 7.75342 7.74005V5.00671" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+																<p>Стоянка в Тольятти · <span>5 ч 00 мин</span></p>
+															</div>
+															<div class="point-about-detail__info">
+																<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M8.5 2L14.5 8L8.5 14V11H6.5V5H8.5V2Z" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																	<path d="M2.5 11V5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																	<path d="M4.5 11V5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+																<p>Отправление в <span>19:00</span>. Посадка на теплоход с 18:00</p>
+															</div>
+														</div>
+														<div class="point-about-detail__image">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/04.jpg" alt="">
+														</div>
+														<div class="point-about-detail__button">
+															<i>
+																<svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+																	<path d="M0.5 0.5L2.85333 2.84667L5.20667 0.5" stroke="#212A33" stroke-linecap="round" stroke-linejoin="round"/>
+																</svg>
+															</i>
+															<span>Подробнее</span>
+														</div>
+													</div>
+												</div>
+											</div>
+											<a href="" class="about-detail__button button-white">Посмотреть весь маршрут</a>
+										</div>
+									</div>
+								</div>
+								<div class="detail-page__about about-detail">
+									<div class="about-detail__body">
+										<div class="about-detail__header">
+											<h2 class="about-detail__title title-l">Отзывы о круизе · 834</h2>
+											<div class="about-detail__rating">Оценка 8,5</div>
+										</div>
+										<div class="about-detail__content">
+											<div class="about-detail__reviews">
+												<div class="about-detail__review review-about-detail">
+													<div class="review-about-detail__header">
+														<div class="review-about-detail__text-block">
+															<div class="review-about-detail__name text-l">Андрей М.</div>
+															<div class="review-about-detail__info text-s"><span>27 авг 2025</span>  ·  <span>Стандарт</span> <span>Двухместный номер</span></div>
+														</div>
+														<div class="review-about-detail__note">
+															<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M5.47754 10.2024V4.27576C5.47754 4.04242 5.54754 3.81492 5.67587 3.62242L7.26837 1.25409C7.51921 0.874924 8.14337 0.606591 8.67421 0.804924C9.24587 0.997424 9.62504 1.63909 9.50254 2.21076L9.19921 4.11826C9.17587 4.29326 9.22254 4.45076 9.32171 4.57326C9.42087 4.68409 9.56671 4.75409 9.72421 4.75409H12.1217C12.5825 4.75409 12.9792 4.94076 13.2125 5.26742C13.4342 5.58242 13.475 5.99076 13.3292 6.40492L11.8942 10.7741C11.7134 11.4974 10.9259 12.0866 10.1442 12.0866H7.86921C7.47837 12.0866 6.93004 11.9524 6.67921 11.7016L5.93254 11.1241C5.64671 10.9083 5.47754 10.5641 5.47754 10.2024Z" fill="#F3F7FA"/>
+																<path d="M3.6225 3.13831H3.02167C2.1175 3.13831 1.75 3.48831 1.75 4.35164V10.22C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.22V4.35164C4.89417 3.48831 4.52667 3.13831 3.6225 3.13831Z" fill="#F3F7FA"/>
+															</svg>
+															<span>8</span>
+														</div>
+													</div>
+													<div class="review-about-detail__text text">
+														<p>Очень красивые, удобные номера, приветливый персонал ❤️, всегда идут навстречу пожеланиям гостей! Иногда после уборки номера ковер не был убран, н ов целом все отлично! 🔥</p>
+													</div>
+												</div>
+												<div class="about-detail__review review-about-detail">
+													<div class="review-about-detail__header">
+														<div class="review-about-detail__text-block">
+															<div class="review-about-detail__name text-l">Виктория А.</div>
+															<div class="review-about-detail__info text-s"><span>27 авг 2025</span>  ·  <span>Стандарт</span> <span>Двухместный номер</span></div>
+														</div>
+														<div class="review-about-detail__note">
+															<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M5.47754 10.2024V4.27576C5.47754 4.04242 5.54754 3.81492 5.67587 3.62242L7.26837 1.25409C7.51921 0.874924 8.14337 0.606591 8.67421 0.804924C9.24587 0.997424 9.62504 1.63909 9.50254 2.21076L9.19921 4.11826C9.17587 4.29326 9.22254 4.45076 9.32171 4.57326C9.42087 4.68409 9.56671 4.75409 9.72421 4.75409H12.1217C12.5825 4.75409 12.9792 4.94076 13.2125 5.26742C13.4342 5.58242 13.475 5.99076 13.3292 6.40492L11.8942 10.7741C11.7134 11.4974 10.9259 12.0866 10.1442 12.0866H7.86921C7.47837 12.0866 6.93004 11.9524 6.67921 11.7016L5.93254 11.1241C5.64671 10.9083 5.47754 10.5641 5.47754 10.2024Z" fill="#F3F7FA"/>
+																<path d="M3.6225 3.13831H3.02167C2.1175 3.13831 1.75 3.48831 1.75 4.35164V10.22C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.22V4.35164C4.89417 3.48831 4.52667 3.13831 3.6225 3.13831Z" fill="#F3F7FA"/>
+															</svg>
+															<span>9</span>
+														</div>
+													</div>
+													<div class="review-about-detail__text text">
+														<p>Классный интерьер. В центре города, возле метро. Все качественно!</p>
+													</div>
+												</div>
+												<div class="about-detail__review review-about-detail">
+													<div class="review-about-detail__header">
+														<div class="review-about-detail__text-block">
+															<div class="review-about-detail__name text-l">Андрей М.</div>
+															<div class="review-about-detail__info text-s"><span>27 авг 2025</span>  ·  <span>Стандарт</span> <span>Двухместный номер</span></div>
+														</div>
+														<div class="review-about-detail__note bad">
+															<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M5.47754 10.2024V4.27576C5.47754 4.04242 5.54754 3.81492 5.67587 3.62242L7.26837 1.25409C7.51921 0.874924 8.14337 0.606591 8.67421 0.804924C9.24587 0.997424 9.62504 1.63909 9.50254 2.21076L9.19921 4.11826C9.17587 4.29326 9.22254 4.45076 9.32171 4.57326C9.42087 4.68409 9.56671 4.75409 9.72421 4.75409H12.1217C12.5825 4.75409 12.9792 4.94076 13.2125 5.26742C13.4342 5.58242 13.475 5.99076 13.3292 6.40492L11.8942 10.7741C11.7134 11.4974 10.9259 12.0866 10.1442 12.0866H7.86921C7.47837 12.0866 6.93004 11.9524 6.67921 11.7016L5.93254 11.1241C5.64671 10.9083 5.47754 10.5641 5.47754 10.2024Z" fill="#F3F7FA"/>
+																<path d="M3.6225 3.13831H3.02167C2.1175 3.13831 1.75 3.48831 1.75 4.35164V10.22C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.22V4.35164C4.89417 3.48831 4.52667 3.13831 3.6225 3.13831Z" fill="#F3F7FA"/>
+															</svg>
+															<span>5</span>
+														</div>
+													</div>
+													<div class="review-about-detail__text text">
+														<p>Останавливаемся не в первый раз, доброжелательный персонал, чистые номера.. Останавливались в ноября, в номере очень жарко, кондиционер включить нельзя, приходилось открывать окно, повезло что оно выходили во внутренний двор, так как со стороны дороги очень шумно</p>
+													</div>
+												</div>
+											</div>
+											<a href="" class="about-detail__button button-gray">Загрузить больше отзывов</a>
+										</div>
+									</div>
+								</div>
+								<div class="detail-page__about about-detail">
+									<div class="about-detail__body">
+										<div class="about-detail__header">
+											<h2 class="about-detail__title title-l">В стоимость тура входит</h2>
+										</div>
+										<div class="about-detail__content">
+											<div class="about-detail__items">
+												<div class="about-detail__item item-about-detail">
+													<div class="item-about-detail__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/bed.png" alt="">
+													</div>
+													<div class="item-about-detail__text-block">
+														<h3 class="item-about-detail__title text-l">Проживание в каюте выбранной категории</h3>
+														<p class="item-about-detail__text text-s">Конкретный тип каюты, а не просто гарантированное место в рамках этой категории</p>
+													</div>
+												</div>
+												<div class="about-detail__item item-about-detail">
+													<div class="item-about-detail__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/fork.png" alt="">
+													</div>
+													<div class="item-about-detail__text-block">
+														<h3 class="item-about-detail__title text-l">Трехразовое питание</h3>
+														<p class="item-about-detail__text text-s">Завтрак – шведский стол или заказная система с элементами шведского стола, обед и ужин – по заказному меню</p>
+													</div>
+												</div>
+												<div class="about-detail__item item-about-detail">
+													<div class="item-about-detail__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/route.png" alt="">
+													</div>
+													<div class="item-about-detail__text-block">
+														<h3 class="item-about-detail__title text-l">Экскурсионное обслуживание</h3>
+														<p class="item-about-detail__text text-s">Организация и проведение экскурсий, которые включают посещение определённых мест согласно программе круиза</p>
+													</div>
+												</div>
+												<div class="about-detail__item item-about-detail">
+													<div class="item-about-detail__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/music.png" alt="">
+													</div>
+													<div class="item-about-detail__text-block">
+														<h3 class="item-about-detail__title text-l">Развлекательная программа</h3>
+														<p class="item-about-detail__text text-s">Организация и проведение, которые включают посещение определённых мест согласно программе круиза</p>
+													</div>
+												</div>
+												<div class="about-detail__item item-about-detail">
+													<div class="item-about-detail__image">
+														<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/okb.png" alt="">
+													</div>
+													<div class="item-about-detail__text-block">
+														<h3 class="item-about-detail__title text-l">Оздоровительные услуги</h3>
+														<p class="item-about-detail__text text-s">Организация и проведение, которые включают посещение определённых мест согласно программе круиза</p>
+													</div>
+												</div>
+											</div>
+											<a href="" class="about-detail__button button-gray">Загрузить всю программу</a>
+										</div>
+									</div>
+								</div>
+								<div class="detail-page__about about-detail">
+									<div class="about-detail__body">
+										<div class="about-detail__header">
+											<h2 class="about-detail__title title-l">О теплоходе</h2>
+										</div>
+										<div class="detail-page__slider-about">
+											<div class="slider-detail-page__prev slider-controls__prev">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M12.5752 16.6L7.14186 11.1667C6.50019 10.525 6.50019 9.47499 7.14186 8.83333L12.5752 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+											<div class="detail-page__slider-block">
+												<div class="detail-page__slider slider-detail-page">
+													<div class="slider-detail-page__swiper" id="gallery-wrap">
+														<div class="slider-detail-page__slide">
+															<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/05.jpg" class="slider-detail-page__image" data-fancybox="gallery">
+																<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/05.jpg" alt="">
+															</a>
+														</div>
+														<div class="slider-detail-page__slide">
+															<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" class="slider-detail-page__image" data-fancybox="gallery">
+																<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" alt="">
+															</a>
+														</div>
+														<div class="slider-detail-page__slide">
+															<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" class="slider-detail-page__image" data-fancybox="gallery">
+																<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" alt="">
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="detail-page__slider-thumb slider-thumb-detail-page">
+													<div class="slider-thumb-detail-page__swiper">
+														<div class="slider-thumb-detail-page__slide">
+															<div class="slider-thumb-detail-page__image">
+																<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/05.jpg" alt="">
+															</div>
+														</div>
+														<div class="slider-thumb-detail-page__slide">
+															<div class="slider-thumb-detail-page__image">
+																<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" alt="">
+															</div>
+														</div>
+														<div class="slider-thumb-detail-page__slide">
+															<div class="slider-thumb-detail-page__image">
+																<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" alt="">
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="slider-detail-page__next slider-controls__next">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M7.4248 16.6L12.8581 11.1667C13.4998 10.525 13.4998 9.47499 12.8581 8.83333L7.4248 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+										</div>
+										<div class="about-detail__content">
+											<div class="about-detail__text-block">
+												<div class="about-detail__text text">
+													<p>«Виссарион Белинский» – комфортабельный четырехпалубный теплоход проекта 301, построенный в Германии и оснащенный современным навигационным оборудованием.</p>
+													<p>Помимо широкой географии круизов разной продолжительности, с включенной экскурсионной и развлекательной программой, на борту вас ждет уютная обстановка и теплый прием, чтобы вы могли по-настоящему отдохнуть за время путешествия.</p>
+												</div>
+											</div>
+											<a href="" class="about-detail__button button-gray">Развернуть</a>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div data-da=".detail-page__content,767,1" class="detail-page__aside aside-detail">
+								<div class="aside-detail__body">
+									<div class="aside-detail__route route-aside-detail">
+										<div class="route-aside-detail__title text-m">Речной круиз · Сердце Дона</div>
+										<div class="trace-route">
+											<div class="trace-route__date-block">
+												<div class="trace-route__date">26 сен, пт</div>
+												<div class="trace-route__time">19:00</div>
+											</div>
+											<div class="trace-route__body">
+												<p class="trace-route__info">
+													<span class="trace-route__days">5 дней в пути</span>
+												</p>
+												<p class="trace-route__info">
+													<span class="trace-route__places">60 кают свободно</span>
+												</p>
+											</div>
+											<div class="trace-route__date-block">
+												<div class="trace-route__date">30 сен, ср</div>
+												<div class="trace-route__time">10:00</div>
+											</div>
+										</div>
+										<div class="route-aside-detail__price-block">
+											<div class="route-aside-detail__price title-m">от <span class="js_price">41590</span> ₽</div>
+											<div class="route-aside-detail__text text-m">на 1 человека</div>
+										</div>
+										<div class="information-header-detail">
+											<div class="information-header-detail__transport">
+												<div class="information-header-detail__icon">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/ship.png" alt="">
+												</div>
+												<div class="information-header-detail__name">Виссарион Белинский</div>
+											</div>
+										</div>
+										<button type="button" class="route-aside-detail__button button-blue"><span>Выбрать каюту</span></button>
+									</div>
+									<div class="aside-detail__includes">
+										<h2 class="aside-detail__title title-m">Удобства на борту</h2>
+										<div class="aside-detail__items">
+											<div class="aside-detail__item">
+												<div class="aside-detail__image">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/like.png" alt="">
+												</div>
+												<div class="aside-detail__text text-m">Курение запрещено на всей территории</div>
+											</div>
+											<div class="aside-detail__item">
+												<div class="aside-detail__image">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/wifi.png" alt="">
+												</div>
+												<div class="aside-detail__text text-m">По всему теплоходу Wi-Fi</div>
+											</div>
+											<div class="aside-detail__item">
+												<div class="aside-detail__image">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/microphone.png" alt="">
+												</div>
+												<div class="aside-detail__text text-m">Концертный / конференц зал</div>
+											</div>
+											<div class="aside-detail__item">
+												<div class="aside-detail__image">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/wine.png" alt="">
+												</div>
+												<div class="aside-detail__text text-m">Панорамный бар</div>
+											</div>
+											<div class="aside-detail__item">
+												<div class="aside-detail__image">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/okb.png" alt="">
+												</div>
+												<div class="aside-detail__text text-m">Спа-услуги / массаж</div>
+											</div>
+											<div class="aside-detail__item">
+												<div class="aside-detail__image">
+													<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/tour/fork.png" alt="">
+												</div>
+												<div class="aside-detail__text text-m">Ресторан</div>
+											</div>
+										</div>
+										<div class="aside-detail__button button-gray">Все удобства</div>
+									</div>
+								</div>	
+							</div>
+						</div>
+					</div>
+				</section>
+				<section class="page__route route-page">
+					<div class="route-page__container container">
+						<div class="route-page__header">
+							<h2 class="route-page__title title">Круизы с похожим маршрутом</h2>
+						</div>
+						<div class="route-page__wrap">
+							<div class="route-page__items">
+								<div class="route-page__item item-route">
+									<div class="item-route__body">
+										<div class="item-route__slider-block">
+											<div class="slider-item-route__prev slider-controls__prev">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M12.5752 16.6L7.14186 11.1667C6.50019 10.525 6.50019 9.47499 7.14186 8.83333L12.5752 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+											<div class="item-route__slider slider-item-route">
+												<div class="slider-item-route__swiper" id="gallery-wrap">
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" alt="">
+														</a>
+													</div>
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" alt="">
+														</a>
+													</div>
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" alt="">
+														</a>
+													</div>
+												</div>
+											</div>
+											<div class="slider-item-route__next slider-controls__next">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M7.4248 16.6L12.8581 11.1667C13.4998 10.525 13.4998 9.47499 12.8581 8.83333L7.4248 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+										</div>
+										<div class="item-route__content">
+											<div class="item-route__header">
+												<div class="item-route__information">
+													<div class="item-route__name">Речной круиз  ·  Царицынская губерния</div>
+												</div>
+												<div class="item-route__title-block">
+													<h3 class="item-route__title title-m">Казань – Волгоград</h3>
+												</div>
+												<div class="item-route__favourite">
+													<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M9.39775 15.4605L15.0953 9.7629C16.4953 8.36295 16.7018 6.05982 15.377 4.58858C15.0451 4.219 14.6415 3.9209 14.1906 3.71247C13.7398 3.50405 13.2512 3.38967 12.7546 3.37632C12.2581 3.36297 11.7641 3.45092 11.3026 3.63481C10.8412 3.8187 10.4221 4.09468 10.0709 4.4459L9 5.51678L8.0754 4.59218C6.67545 3.19223 4.37232 2.98568 2.90108 4.31051C2.5315 4.64236 2.2334 5.04603 2.02497 5.49689C1.81655 5.94775 1.70217 6.43636 1.68882 6.93288C1.67547 7.42941 1.76342 7.92345 1.94731 8.38486C2.1312 8.84627 2.40718 9.26538 2.7584 9.61661L8.60226 15.4605C8.70774 15.566 8.85082 15.6252 9 15.6252C9.14919 15.6252 9.29226 15.566 9.39775 15.4605V15.4605Z" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+													</svg>
+												</div>
+											</div>
+											<div class="item-route__main">
+												<div class="item-route__trace trace-route">
+													<div class="trace-route__date-block">
+														<div class="trace-route__date">26 сен, пт</div>
+														<div class="trace-route__time">19:00</div>
+													</div>
+													<div class="trace-route__body">
+														<p class="trace-route__info">
+															<span class="trace-route__days">5 дней в пути - </span>
+															<span class="trace-route__places">60 кают свободно</span>
+														</p>
+														<div class="trace-route__row">
+															<div class="trace-route__points">Казань</div>
+															<div class="trace-route__points">Тольятти</div>
+															<div class="trace-route__points">Самара</div>
+															<div class="trace-route__points">Саратов</div>
+															<div class="trace-route__points">Волгоград</div>
+														</div>
+													</div>
+													<div class="trace-route__date-block">
+														<div class="trace-route__date">30 сен, ср</div>
+														<div class="trace-route__time">10:00</div>
+													</div>
+												</div>
+												<a href="./detail.html" class="item-route__button button-blue"><span>Выбрать</span></a>
+												<div class="information-header-detail">
+													<div class="information-header-detail__transport">
+														<div class="information-header-detail__icon">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/ship.png" alt="">
+														</div>
+														<div class="information-header-detail__name">Виссарион Белинский</div>
+													</div>
+													<div class="information-header-detail__review">								
+														<div class="information-header-detail__note">
+															<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M5.47754 10.2025V4.27582C5.47754 4.04249 5.54754 3.81499 5.67587 3.62249L7.26837 1.25415C7.51921 0.874986 8.14337 0.606652 8.67421 0.804986C9.24587 0.997486 9.62504 1.63915 9.50254 2.21082L9.19921 4.11832C9.17587 4.29332 9.22254 4.45082 9.32171 4.57332C9.42087 4.68415 9.56671 4.75415 9.72421 4.75415H12.1217C12.5825 4.75415 12.9792 4.94082 13.2125 5.26749C13.4342 5.58249 13.475 5.99082 13.3292 6.40498L11.8942 10.7742C11.7134 11.4975 10.9259 12.0867 10.1442 12.0867H7.86921C7.47837 12.0867 6.93004 11.9525 6.67921 11.7017L5.93254 11.1242C5.64671 10.9083 5.47754 10.5642 5.47754 10.2025Z" fill="white"/>
+																<path d="M3.6225 3.13826H3.02167C2.1175 3.13826 1.75 3.48826 1.75 4.35159V10.2199C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.2199V4.35159C4.89417 3.48826 4.52667 3.13826 3.6225 3.13826Z" fill="white"/>
+															</svg>
+															<span>8,5</span>
+														</div>
+														<div class="information-header-detail__reviews">532 оценок</div>
+													</div>
+												</div>	
+												<div class="item-route__price title-m">от <span class="js_price">41590</span> ₽</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="route-page__item item-route">
+									<div class="item-route__body">
+										<div class="item-route__slider-block">
+											<div class="slider-item-route__prev slider-controls__prev">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M12.5752 16.6L7.14186 11.1667C6.50019 10.525 6.50019 9.47499 7.14186 8.83333L12.5752 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+											<div class="item-route__slider slider-item-route">
+												<div class="slider-item-route__swiper" id="gallery-wrap">
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/02.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/02.jpg" alt="">
+														</a>
+													</div>
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/04.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/04.jpg" alt="">
+														</a>
+													</div>
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/05.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/05.jpg" alt="">
+														</a>
+													</div>
+												</div>
+											</div>
+											<div class="slider-item-route__next slider-controls__next">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M7.4248 16.6L12.8581 11.1667C13.4998 10.525 13.4998 9.47499 12.8581 8.83333L7.4248 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+										</div>
+										<div class="item-route__content">
+											<div class="item-route__header">
+												<div class="item-route__information">
+													<div class="item-route__name">Речной круиз  ·  Сердце Дона</div>
+												</div>
+												<div class="item-route__title-block">
+													<h3 class="item-route__title title-m">Казань – Ростов-на-Дону</h3>
+													<div class="detail-page__info">Люкс</div>
+												</div>
+												<div class="item-route__favourite chosen">
+													<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M9.39775 15.4605L15.0953 9.7629C16.4953 8.36295 16.7018 6.05982 15.377 4.58858C15.0451 4.219 14.6415 3.9209 14.1906 3.71247C13.7398 3.50405 13.2512 3.38967 12.7546 3.37632C12.2581 3.36297 11.7641 3.45092 11.3026 3.63481C10.8412 3.8187 10.4221 4.09468 10.0709 4.4459L9 5.51678L8.0754 4.59218C6.67545 3.19223 4.37232 2.98568 2.90108 4.31051C2.5315 4.64236 2.2334 5.04603 2.02497 5.49689C1.81655 5.94775 1.70217 6.43636 1.68882 6.93288C1.67547 7.42941 1.76342 7.92345 1.94731 8.38486C2.1312 8.84627 2.40718 9.26538 2.7584 9.61661L8.60226 15.4605C8.70774 15.566 8.85082 15.6252 9 15.6252C9.14919 15.6252 9.29226 15.566 9.39775 15.4605V15.4605Z" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+													</svg>
+												</div>
+											</div>
+											<div class="item-route__main">
+												<div class="item-route__trace trace-route">
+													<div class="trace-route__date-block">
+														<div class="trace-route__date">26 сен, пт</div>
+														<div class="trace-route__time">19:00</div>
+													</div>
+													<div class="trace-route__body">
+														<p class="trace-route__info">
+															<span class="trace-route__days">7 дней в пути - </span>
+															<span class="trace-route__places">55 кают свободно</span>
+														</p>
+														<div class="trace-route__row">
+															<div class="trace-route__points">Казань</div>
+															<div class="trace-route__points">Тольятти</div>
+															<div class="trace-route__points">Самара</div>
+															<div class="trace-route__points">Саратов</div>
+															<div class="trace-route__points">Волгоград</div>
+															<div class="trace-route__points">Ростов-на-Дону</div>
+														</div>
+													</div>
+													<div class="trace-route__date-block">
+														<div class="trace-route__date">30 сен, ср</div>
+														<div class="trace-route__time">10:00</div>
+													</div>
+												</div>
+												<a href="./detail.html" class="item-route__button button-blue"><span>Выбрать</span></a>
+												<div class="information-header-detail">
+													<div class="information-header-detail__transport">
+														<div class="information-header-detail__icon">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/ship.png" alt="">
+														</div>
+														<div class="information-header-detail__name">Виссарион Белинский</div>
+													</div>
+													<div class="information-header-detail__review">								
+														<div class="information-header-detail__note">
+															<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M5.47754 10.2025V4.27582C5.47754 4.04249 5.54754 3.81499 5.67587 3.62249L7.26837 1.25415C7.51921 0.874986 8.14337 0.606652 8.67421 0.804986C9.24587 0.997486 9.62504 1.63915 9.50254 2.21082L9.19921 4.11832C9.17587 4.29332 9.22254 4.45082 9.32171 4.57332C9.42087 4.68415 9.56671 4.75415 9.72421 4.75415H12.1217C12.5825 4.75415 12.9792 4.94082 13.2125 5.26749C13.4342 5.58249 13.475 5.99082 13.3292 6.40498L11.8942 10.7742C11.7134 11.4975 10.9259 12.0867 10.1442 12.0867H7.86921C7.47837 12.0867 6.93004 11.9525 6.67921 11.7017L5.93254 11.1242C5.64671 10.9083 5.47754 10.5642 5.47754 10.2025Z" fill="white"/>
+																<path d="M3.6225 3.13826H3.02167C2.1175 3.13826 1.75 3.48826 1.75 4.35159V10.2199C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.2199V4.35159C4.89417 3.48826 4.52667 3.13826 3.6225 3.13826Z" fill="white"/>
+															</svg>
+															<span>9,7</span>
+														</div>
+														<div class="information-header-detail__reviews">1 725 оценок</div>
+													</div>
+												</div>	
+												<div class="item-route__price title-m">от <span class="js_price">54970</span> ₽</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="route-page__item item-route">
+									<div class="item-route__body">
+										<div class="item-route__slider-block">
+											<div class="slider-item-route__prev slider-controls__prev">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M12.5752 16.6L7.14186 11.1667C6.50019 10.525 6.50019 9.47499 7.14186 8.83333L12.5752 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+											<div class="item-route__slider slider-item-route">
+												<div class="slider-item-route__swiper" id="gallery-wrap">
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/01.jpg" alt="">
+														</a>
+													</div>
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/03.jpg" alt="">
+														</a>
+													</div>
+													<div class="slider-item-route__slide">
+														<a href="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" class="slider-item-route__image" data-fancybox="gallery">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/detail/06.jpg" alt="">
+														</a>
+													</div>
+												</div>
+											</div>
+											<div class="slider-item-route__next slider-controls__next">
+												<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M7.4248 16.6L12.8581 11.1667C13.4998 10.525 13.4998 9.47499 12.8581 8.83333L7.4248 3.39999" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</div>
+										</div>
+										<div class="item-route__content">
+											<div class="item-route__header">
+												<div class="item-route__information">
+													<div class="item-route__name">Речной круиз  ·  Царицынская губерния</div>
+												</div>
+												<div class="item-route__title-block">
+													<h3 class="item-route__title title-m">Казань – Волгоград</h3>
+												</div>
+												<div class="item-route__favourite">
+													<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M9.39775 15.4605L15.0953 9.7629C16.4953 8.36295 16.7018 6.05982 15.377 4.58858C15.0451 4.219 14.6415 3.9209 14.1906 3.71247C13.7398 3.50405 13.2512 3.38967 12.7546 3.37632C12.2581 3.36297 11.7641 3.45092 11.3026 3.63481C10.8412 3.8187 10.4221 4.09468 10.0709 4.4459L9 5.51678L8.0754 4.59218C6.67545 3.19223 4.37232 2.98568 2.90108 4.31051C2.5315 4.64236 2.2334 5.04603 2.02497 5.49689C1.81655 5.94775 1.70217 6.43636 1.68882 6.93288C1.67547 7.42941 1.76342 7.92345 1.94731 8.38486C2.1312 8.84627 2.40718 9.26538 2.7584 9.61661L8.60226 15.4605C8.70774 15.566 8.85082 15.6252 9 15.6252C9.14919 15.6252 9.29226 15.566 9.39775 15.4605V15.4605Z" stroke="#ADB7C0" stroke-linecap="round" stroke-linejoin="round"/>
+													</svg>
+												</div>
+											</div>
+											<div class="item-route__main">
+												<div class="item-route__trace trace-route">
+													<div class="trace-route__date-block">
+														<div class="trace-route__date">26 сен, пт</div>
+														<div class="trace-route__time">19:00</div>
+													</div>
+													<div class="trace-route__body">
+														<p class="trace-route__info">
+															<span class="trace-route__days">5 дней в пути - </span>
+															<span class="trace-route__places">60 кают свободно</span>
+														</p>
+														<div class="trace-route__row">
+															<div class="trace-route__points">Казань</div>
+															<div class="trace-route__points">Тольятти</div>
+															<div class="trace-route__points">Самара</div>
+															<div class="trace-route__points">Саратов</div>
+															<div class="trace-route__points">Волгоград</div>
+														</div>
+													</div>
+													<div class="trace-route__date-block">
+														<div class="trace-route__date">30 сен, ср</div>
+														<div class="trace-route__time">10:00</div>
+													</div>
+												</div>
+												<a href="./detail.html" class="item-route__button button-blue"><span>Выбрать</span></a>
+												<div class="information-header-detail">
+													<div class="information-header-detail__transport">
+														<div class="information-header-detail__icon">
+															<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/icons/ship.png" alt="">
+														</div>
+														<div class="information-header-detail__name">Виссарион Белинский</div>
+													</div>
+													<div class="information-header-detail__review">								
+														<div class="information-header-detail__note">
+															<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+																<path d="M5.47754 10.2025V4.27582C5.47754 4.04249 5.54754 3.81499 5.67587 3.62249L7.26837 1.25415C7.51921 0.874986 8.14337 0.606652 8.67421 0.804986C9.24587 0.997486 9.62504 1.63915 9.50254 2.21082L9.19921 4.11832C9.17587 4.29332 9.22254 4.45082 9.32171 4.57332C9.42087 4.68415 9.56671 4.75415 9.72421 4.75415H12.1217C12.5825 4.75415 12.9792 4.94082 13.2125 5.26749C13.4342 5.58249 13.475 5.99082 13.3292 6.40498L11.8942 10.7742C11.7134 11.4975 10.9259 12.0867 10.1442 12.0867H7.86921C7.47837 12.0867 6.93004 11.9525 6.67921 11.7017L5.93254 11.1242C5.64671 10.9083 5.47754 10.5642 5.47754 10.2025Z" fill="white"/>
+																<path d="M3.6225 3.13826H3.02167C2.1175 3.13826 1.75 3.48826 1.75 4.35159V10.2199C1.75 11.0833 2.1175 11.4333 3.02167 11.4333H3.6225C4.52667 11.4333 4.89417 11.0833 4.89417 10.2199V4.35159C4.89417 3.48826 4.52667 3.13826 3.6225 3.13826Z" fill="white"/>
+															</svg>
+															<span>8,5</span>
+														</div>
+														<div class="information-header-detail__reviews">532 оценок</div>
+													</div>
+												</div>	
+												<div class="item-route__price title-m">от <span class="js_price">41590</span> ₽</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<button type="button" class="route-page__button-show button-gray">Показать еще</button>
+						</div>
+					</div>
+				</section>
+			</main>
+<a id="back-to-top" href="#page" class="back-to-top_button">
+	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M16.6 12.5418L11.1667 7.10845C10.525 6.46678 9.47503 6.46678 8.83336 7.10845L3.40002 12.5418" stroke="#212A33" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+	</svg>
+</a>
+<footer class="footer">
+	<div class="footer__container container">
+		<div class="footer__wrap">
+			<div class="footer__column">
+				<ul class="footer__list">
+					<li><a href="" class="footer__link">
+						<i>
+							<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M25.8072 8.44841C26.7606 7.49508 27.1872 5.65841 26.7706 4.3673C26.6217 3.92064 26.2639 3.56286 25.8172 3.41397C24.5361 3.00675 22.6894 3.44397 21.7361 4.39675L18.6978 7.43508C18.5189 7.61397 18.1717 7.68341 17.9333 7.60397L9.84055 4.37675C8.95666 4.00953 7.66611 4.2873 6.99055 4.96286L5.68 6.27341C4.83611 7.1173 5.05444 8.17008 6.17666 8.61675L13.2961 11.4467C13.8522 11.6651 13.9611 12.1917 13.5344 12.6184L12.4322 13.7206H23.1961L22.6006 12.2512C22.5211 12.0129 22.5906 11.6651 22.7694 11.4867L25.8072 8.44841Z" fill="url(#paint0_linear_180_6015)"/>
+								<path opacity="0.4" d="M25.8372 20.354L23.1961 13.7212H12.4322L10.645 15.5084C10.4167 15.7367 9.96 15.9356 9.64222 15.9356L5.025 15.9456C4.54833 15.9456 3.97222 16.3029 3.74389 16.7501L2.84055 18.5473C2.43333 19.3117 2.82055 20.2551 3.645 20.5234L7.99389 20.9006C8.65944 20.9501 9.245 21.5362 9.29444 22.2012L9.67167 26.5501C9.94944 27.3645 10.8833 27.7612 11.6672 27.374L13.4644 26.4706C13.9011 26.2523 14.2689 25.6662 14.2689 25.1895L14.2789 20.5723C14.2689 20.2445 14.4678 19.7879 14.6961 19.5595L17.5856 16.6701C18.0128 16.2429 18.5189 16.3523 18.7572 16.9084L21.5872 24.0279C22.0339 25.1501 23.0867 25.3684 23.9306 24.5245L25.2411 23.214C25.9161 22.539 26.1944 21.2479 25.8367 20.3545L25.8372 20.354Z" fill="url(#paint1_linear_180_6015)"/>
+								<defs>
+									<linearGradient id="paint0_linear_180_6015" x1="21.9681" y1="17.6427" x2="11.3036" y2="3.50346" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint1_linear_180_6015" x1="20.6773" y1="32.6993" x2="6.07991" y2="16.9874" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+								</defs>
+							</svg>
+						</i>
+						<span>Купить авиабилеты</span>
+					</a></li>
+					<li><a href="" class="footer__link">
+						<i>
+							<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M25.3125 14.0732C24.7215 13.8138 24.083 13.6801 23.4375 13.6807H6.5625C5.91709 13.68 5.2786 13.8135 4.6875 14.0727C3.85207 14.438 3.14117 15.0388 2.6417 15.8017C2.14222 16.5645 1.8758 17.4563 1.875 18.3682V24.9307C1.875 25.1793 1.97377 25.4178 2.14959 25.5936C2.3254 25.7694 2.56386 25.8682 2.8125 25.8682C3.06114 25.8682 3.2996 25.7694 3.47541 25.5936C3.65123 25.4178 3.75 25.1793 3.75 24.9307V24.4619C3.75152 24.3381 3.80139 24.2197 3.88897 24.1321C3.97655 24.0446 4.0949 23.9947 4.21875 23.9932H25.7812C25.9051 23.9947 26.0234 24.0446 26.111 24.1321C26.1986 24.2197 26.2485 24.3381 26.25 24.4619V24.9307C26.25 25.1793 26.3488 25.4178 26.5246 25.5936C26.7004 25.7694 26.9389 25.8682 27.1875 25.8682C27.4361 25.8682 27.6746 25.7694 27.8504 25.5936C28.0262 25.4178 28.125 25.1793 28.125 24.9307V18.3682C28.1241 17.4564 27.8576 16.5647 27.3581 15.802C26.8587 15.0393 26.1478 14.4385 25.3125 14.0732Z" fill="url(#paint0_linear_180_6020)"/>
+								<path opacity="0.4" d="M22.0312 4.6875H7.96875C7.09851 4.6875 6.26391 5.0332 5.64856 5.64856C5.0332 6.26391 4.6875 7.09851 4.6875 7.96875V12.1875C4.68753 12.2238 4.69599 12.2596 4.71223 12.2921C4.72847 12.3246 4.75204 12.3529 4.78107 12.3747C4.81011 12.3965 4.84382 12.4113 4.87954 12.4178C4.91526 12.4244 4.95202 12.4226 4.98691 12.4125C5.49871 12.2628 6.02927 12.187 6.5625 12.1875H6.81035C6.8682 12.1879 6.92414 12.1668 6.96741 12.1284C7.01068 12.09 7.03822 12.037 7.04473 11.9795C7.09586 11.5214 7.31394 11.0982 7.65732 10.7907C8.0007 10.4832 8.44531 10.313 8.90625 10.3125H12.1875C12.6487 10.3125 13.0938 10.4826 13.4375 10.7901C13.7813 11.0976 13.9996 11.5211 14.0508 11.9795C14.0573 12.037 14.0848 12.09 14.1281 12.1284C14.1714 12.1668 14.2273 12.1879 14.2852 12.1875H15.7184C15.7762 12.1879 15.8322 12.1668 15.8754 12.1284C15.9187 12.09 15.9462 12.037 15.9527 11.9795C16.0038 11.5217 16.2217 11.0987 16.5647 10.7913C16.9077 10.4838 17.3519 10.3134 17.8125 10.3125H21.0938C21.555 10.3125 22 10.4826 22.3438 10.7901C22.6875 11.0976 22.9059 11.5211 22.957 11.9795C22.9635 12.037 22.9911 12.09 23.0343 12.1284C23.0776 12.1668 23.1336 12.1879 23.1914 12.1875H23.4375C23.9708 12.1872 24.5013 12.2632 25.0131 12.4131C25.048 12.4232 25.0848 12.425 25.1206 12.4184C25.1564 12.4118 25.1901 12.397 25.2192 12.3751C25.2482 12.3532 25.2718 12.3249 25.288 12.2923C25.3042 12.2598 25.3126 12.2239 25.3125 12.1875V7.96875C25.3125 7.09851 24.9668 6.26391 24.3514 5.64856C23.7361 5.0332 22.9015 4.6875 22.0312 4.6875Z" fill="url(#paint1_linear_180_6020)"/>
+								<defs>
+									<linearGradient id="paint0_linear_180_6020" x1="22.14" y1="30.4385" x2="9.83696" y2="13.5543" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint1_linear_180_6020" x1="20.61" y1="15.3228" x2="13.4387" y2="3.13863" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+								</defs>
+							</svg>
+						</i>
+						<span>Забронировать отель</span>
+					</a></li>
+					<li><a href="" class="footer__link">
+						<i>
+							<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M27.5522 24.2977H19.0267C20.9739 24.1033 22.5278 22.585 22.7822 20.6555H14.4239C14.6783 22.585 16.2322 24.1033 18.1794 24.2977H8.14443C10.0917 24.1033 11.6455 22.585 11.9 20.6555H3.54166C3.7961 22.585 5.35054 24.1033 7.29721 24.2977H2.44777C2.0161 24.2977 1.66666 24.6477 1.66666 25.0788C1.66666 25.51 2.01666 25.86 2.44777 25.86H27.5522C27.9839 25.86 28.3333 25.51 28.3333 25.0788C28.3333 24.6477 27.9833 24.2977 27.5522 24.2977Z" fill="url(#paint0_linear_180_6024)"/>
+								<path d="M14.0483 11.9145C14.1694 11.6223 14.1022 11.2867 13.8789 11.0634L10.5317 7.71619C10.385 7.56953 10.1867 7.4873 9.97943 7.4873H1.66666V12.3973H13.3267C13.6428 12.3973 13.9272 12.2067 14.0483 11.9151V11.9145Z" fill="url(#paint1_linear_180_6024)"/>
+								<path d="M19.0405 12.3966H26.9278L27.1172 12.586L25.3655 10.8343L20.1256 5.59434C19.1878 4.65656 17.9411 4.13989 16.6144 4.13989H9.76666L17.3044 11.6782C17.7683 12.1416 18.385 12.3966 19.0405 12.3966Z" fill="url(#paint2_linear_180_6024)"/>
+								<path opacity="0.4" d="M27.1172 12.5855L26.9278 12.3961H19.0405C18.385 12.3961 17.7689 12.1411 17.3044 11.6777L9.76665 4.1394H2.44777C2.0161 4.1394 1.66666 4.4894 1.66666 4.92052V7.48663H9.97943C10.1867 7.48663 10.3855 7.56885 10.5317 7.71551L13.8789 11.0627C14.1022 11.2861 14.1694 11.6222 14.0483 11.9138C13.9272 12.2061 13.6422 12.3961 13.3267 12.3961H1.66666V18.3094C1.66666 18.7411 2.01666 19.0905 2.44777 19.0905H24.7655C26.7328 19.0905 28.3333 17.49 28.3333 15.5216C28.3333 14.4122 27.9016 13.37 27.1172 12.5855Z" fill="url(#paint3_linear_180_6024)"/>
+								<defs>
+									<linearGradient id="paint0_linear_180_6024" x1="22.2533" y1="27.8116" x2="19.1622" y2="17.7201" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint1_linear_180_6024" x1="11.2713" y1="14.2386" x2="6.60947" y2="6.7122" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint2_linear_180_6024" x1="23.1613" y1="15.7533" x2="14.5194" y2="4.44191" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint3_linear_180_6024" x1="22.2533" y1="24.6972" x2="6.52687" y2="6.825" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+								</defs>
+							</svg>
+						</i>
+						<span>Купить ЖД билеты</span>
+					</a></li>
+					<li><a href="" class="footer__link">
+						<i>
+							<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path opacity="0.4" d="M15.025 6.35899H18.7545V5.87399C18.7545 4.33565 17.5028 3.08398 15.9645 3.08398H14.0361C12.4978 3.08398 11.2461 4.33565 11.2461 5.87399V6.35899H15.025Z" fill="url(#paint0_linear_180_6032)"/>
+								<path d="M15.1895 11.0205L24.1534 13.3628V9.85277C24.1534 7.92333 22.5889 6.35889 20.6595 6.35889H9.34057C7.41112 6.35889 5.84668 7.92333 5.84668 9.85277V13.3628L14.8106 11.0205C14.9345 10.9883 15.0656 10.9883 15.1895 11.0205Z" fill="url(#paint1_linear_180_6032)"/>
+								<path opacity="0.4" d="M27.1622 16.4666C26.9083 15.9744 26.4556 15.6116 25.9194 15.4716L24.1533 15.0099L15.1894 12.6677C15.0656 12.6355 14.935 12.6355 14.8111 12.6677L5.84722 15.0099L4.08111 15.4716C3.545 15.6116 3.09222 15.9744 2.83833 16.4666C2.58444 16.9588 2.55166 17.5383 2.74888 18.0561L5.27777 24.7088C5.70055 24.5466 6.225 24.4199 6.98166 24.4199C8.16 24.4199 8.77666 24.7266 9.32055 24.9977C9.79278 25.2327 10.1656 25.4183 10.9917 25.4183C11.8178 25.4183 12.1906 25.2327 12.6628 24.9977C13.2067 24.7272 13.8228 24.4199 15.0011 24.4199C16.1794 24.4199 16.7961 24.7266 17.3394 24.9977C17.8117 25.2327 18.1844 25.4183 19.0106 25.4183C19.8367 25.4183 20.2094 25.2327 20.6817 24.9977C21.2256 24.7272 21.8417 24.4199 23.02 24.4199C23.7767 24.4199 24.3011 24.5466 24.7239 24.7088L27.2528 18.0561C27.4495 17.5383 27.4167 16.9588 27.1628 16.4666H27.1622Z" fill="url(#paint2_linear_180_6032)"/>
+								<path d="M27.0289 25.4183C26.2028 25.4183 25.83 25.2327 25.3578 24.9977C25.1628 24.9005 24.9589 24.7994 24.7228 24.7088C24.3 24.5466 23.7756 24.4199 23.0189 24.4199C21.8406 24.4199 21.2239 24.7266 20.6806 24.9977C20.2083 25.2327 19.8356 25.4183 19.0095 25.4183C18.1833 25.4183 17.8106 25.2327 17.3383 24.9977C16.7945 24.7271 16.1783 24.4199 15 24.4199C13.8217 24.4199 13.205 24.7266 12.6617 24.9977C12.1895 25.2327 11.8167 25.4183 10.9906 25.4183C10.1645 25.4183 9.79112 25.2327 9.31946 24.9977C8.77557 24.7271 8.15946 24.4199 6.98057 24.4199C6.2239 24.4199 5.69946 24.5466 5.27668 24.7088C5.04112 24.7994 4.83668 24.901 4.64168 24.9977C4.16946 25.2327 3.79668 25.4183 2.97057 25.4183C2.55724 25.4183 2.22168 25.7533 2.22168 26.1671C2.22168 26.581 2.55668 26.916 2.97057 26.916C4.1489 26.916 4.76557 26.6094 5.3089 26.3383C5.78112 26.1033 6.1539 25.9177 6.98001 25.9177C7.80612 25.9177 8.17946 26.1033 8.65112 26.3383C9.19501 26.6088 9.81112 26.916 10.99 26.916C12.1689 26.916 12.785 26.6094 13.3283 26.3383C13.8006 26.1033 14.1733 25.9177 14.9995 25.9177C15.8256 25.9177 16.1983 26.1033 16.6706 26.3383C17.2145 26.6088 17.8306 26.916 19.0089 26.916C20.1872 26.916 20.8039 26.6094 21.3472 26.3383C21.8195 26.1033 22.1922 25.9177 23.0183 25.9177C23.8445 25.9177 24.2172 26.1033 24.6895 26.3383C25.2333 26.6088 25.8495 26.916 27.0278 26.916C27.4411 26.916 27.7767 26.581 27.7767 26.1671C27.7767 25.7533 27.4417 25.4183 27.0278 25.4183H27.0289Z" fill="url(#paint3_linear_180_6032)"/>
+								<path d="M8.45667 19.4461L15 17.7366L21.5433 19.4461C21.6067 19.4627 21.6706 19.4705 21.7333 19.4705C22.0656 19.4705 22.3694 19.2477 22.4572 18.9111C22.5617 18.5111 22.3222 18.1022 21.9222 17.9972L15.1894 16.2383C15.0656 16.2061 14.935 16.2061 14.8111 16.2383L8.07834 17.9972C7.67834 18.1016 7.43889 18.5105 7.54334 18.9111C7.64778 19.3116 8.05611 19.5505 8.45667 19.4461Z" fill="url(#paint4_linear_180_6032)"/>
+								<defs>
+									<linearGradient id="paint0_linear_180_6032" x1="17.0426" y1="7.58711" x2="13.8048" y2="2.85747" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+										</linearGradient>
+									<linearGradient id="paint1_linear_180_6032" x1="19.9794" y1="15.9892" x2="13.4235" y2="5.07088" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint2_linear_180_6032" x1="21.7349" y1="30.2088" x2="8.48368" y2="13.8451" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint3_linear_180_6032" x1="21.9501" y1="27.8521" x2="21.1572" y2="22.6795" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+									<linearGradient id="paint4_linear_180_6032" x1="19.0702" y1="20.6917" x2="16.9575" y2="14.5066" gradientUnits="userSpaceOnUse">
+										<stop stop-color="#318EEC"/>
+										<stop offset="1" stop-color="#00D5FF"/>
+									</linearGradient>
+								</defs>
+							</svg>
+						</i>
+						<span>Забронировать круиз</span>
+					</a></li>
+				</ul>
+			</div>
+			<div class="footer__column">
+				<h3 class="footer__title title-m">Мы</h3>
+				<ul class="footer__list">
+					<li><a href="" class="link">
+						<span>О сервисе</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Сотрудничество</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Журнал</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Партнерам</span>
+					</a></li>
+				</ul>
+			</div>
+			<div class="footer__column">
+				<h3 class="footer__title title-m">Инфо</h3>
+				<ul class="footer__list">
+					<li><a href="" class="link">
+						<span>Мои поездки</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Избранное</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Акции</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Профиль</span>
+					</a></li>
+				</ul>
+			</div>
+			<div class="footer__column">
+				<h3 class="footer__title title-m">Помощь</h3>
+				<ul class="footer__list">
+					<li><a href="" class="link">
+						<span>Где мой билет?</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Частые вопросы</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Поддержка</span>
+					</a></li>
+					<li><a href="" class="link">
+						<span>Контакты</span>
+					</a></li>
+				</ul>
+			</div>
+			<div class="footer__column">
+				<div class="footer__icons">
+					<img src="../../WebstormProjects/kazan-travel/src/shared/assets/img/pay.svg" alt="">
+				</div>
+				<div class="footer__text"><a href="" target="_blank">Политика конфиденциальности</a></div>
+				<div class="footer__text"><a href="" target="_blank">Правовая информация</a></div>
+				<div class="footer__text">Copyright © 2025 «Казань Тревел»</div>
+			</div>
+		</div>
+	</div>
+</footer>		</div>
+<div id="popup" class="popup">
+	<div class="popup__content">
+		<div class="popup__body">	
+			<div class="popup__header">
+				<h1 id="popuptitle" class="form-page__title title"><span>Остались вопросы?</span></h1>
+				<button data-close type="button" class="popup__close close-popup"><span></span></button>
+			</div>
+			<p id="popuptext" class="popup__text text-m">Оставьте свои контактные данные <br>и мы подробно ответим на все. И расскажем еще больше!</p>
+			<div class="form-page__form form-main">
+<form action="" class="form__body">
+	<div class="form__row">
+		<div class="form__input-body input-body">
+			<input required id="fname" type="text" name="fname"  class="form__input">
+			<label for="fname" class="form__label">
+				<svg width="89" height="83" viewBox="0 0 89 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M79.8305 82.8469H8.93047C6.03047 82.8469 3.33047 81.2469 1.53047 78.3469C0.130469 76.0469 0.130469 72.6469 1.53047 69.7469L5.53047 61.5469C8.33047 55.9469 15.2305 52.4469 20.4305 52.0469C22.1305 51.9469 25.5305 51.2469 28.9305 50.4469C31.4305 49.8469 32.8305 49.4469 33.6305 49.1469C33.4305 48.4469 33.0305 47.6469 32.5305 46.9469C26.5305 42.2469 22.9305 34.3469 22.9305 25.8469C22.9305 11.8469 32.5305 0.546875 44.4305 0.546875C56.3305 0.546875 65.9305 11.9469 65.9305 25.8469C65.9305 34.3469 62.3305 42.2469 56.3305 46.9469C55.8305 47.6469 55.4305 48.3469 55.2305 49.0469C56.0305 49.3469 57.4305 49.7469 59.8305 50.3469C62.8305 51.0469 66.4305 51.6469 68.2305 51.8469C73.5305 52.3469 80.3305 55.6469 83.1305 61.2469L87.0305 69.1469C88.5305 72.1469 88.5305 75.9469 87.0305 78.2469C85.4305 81.1469 82.6305 82.8469 79.8305 82.8469ZM44.4305 4.64687C34.7305 4.64687 26.9305 14.2469 26.9305 25.9469C26.9305 33.3469 30.0305 40.0469 35.1305 44.0469C35.2305 44.1469 35.4305 44.2469 35.5305 44.4469C36.9305 46.2469 37.7305 48.2469 37.7305 50.3469C37.7305 50.9469 37.5305 51.5469 37.0305 51.9469C36.6305 52.2469 35.6305 53.1469 29.8305 54.5469C27.1305 55.1469 23.0305 55.9469 20.7305 56.1469C16.6305 56.5469 11.1305 59.3469 9.13047 63.4469L5.23047 71.6469C4.43047 73.3469 4.33047 75.3469 5.03047 76.4469C5.83047 77.7469 7.33047 79.0469 9.03047 79.0469H79.9305C81.6305 79.0469 83.1305 77.7469 83.9305 76.4469C84.5305 75.4469 84.6305 73.0469 83.7305 71.2469L79.8305 63.3469C77.8305 59.3469 72.3305 56.5469 68.2305 56.1469C66.2305 55.9469 62.4305 55.3469 59.2305 54.5469C53.4305 53.1469 52.4305 52.2469 52.0305 52.0469C51.6305 51.6469 51.3305 51.0469 51.3305 50.4469C51.3305 48.3469 52.1305 46.3469 53.5305 44.5469C53.6305 44.4469 53.7305 44.2469 53.9305 44.1469C59.0305 40.2469 62.1305 33.4469 62.1305 26.1469C61.9305 14.2469 54.1305 4.64687 44.4305 4.64687Z" fill="#131411"/>
+				</svg>
+				<span>Ваше имя</span>
+			</label>
+		</div>
+		<div class="form__input-body input-body">
+			<input required type="tel" id ="phone" name="phone" data-format="+7 000 000-00-00" placeholder="+7" class="form__input">
+			<label for="phone" class="form__label">
+				<svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M5.27199 8.77605C5.72331 9.96893 6.47124 10.9315 7.39598 11.5095C7.46364 11.551 7.53848 11.5689 7.61313 11.5616C7.68779 11.5543 7.75969 11.522 7.82176 11.4679L9.18337 10.294C9.24359 10.2421 9.31287 10.2105 9.38495 10.2019C9.45703 10.1933 9.52962 10.2082 9.59614 10.245L12.1435 11.6564C12.23 11.7039 12.3022 11.7865 12.3493 11.8917C12.3964 11.997 12.4157 12.1191 12.4044 12.2398C12.3239 13.0543 12.0165 13.8029 11.5398 14.3455C11.0631 14.8881 10.4497 15.1874 9.81458 15.1875C7.85288 15.1875 5.97152 14.18 4.58439 12.3867C3.19725 10.5934 2.41797 8.16111 2.41797 5.62498C2.418 4.80385 2.64954 4.01089 3.06924 3.39458C3.48894 2.77826 4.06801 2.38086 4.69803 2.27677C4.79136 2.26216 4.88584 2.28717 4.96723 2.34802C5.04861 2.40887 5.1125 2.50227 5.14926 2.61414L6.24192 5.91024C6.27018 5.9955 6.2817 6.08847 6.27544 6.18087C6.26918 6.27327 6.24535 6.36224 6.20606 6.43985L5.30126 8.22718C5.26008 8.30758 5.23573 8.40042 5.2306 8.49662C5.22547 8.59283 5.23973 8.6891 5.27199 8.77605V8.77605Z" stroke="#131411" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+				<span>Номер телефона</span>
+			</label>
+		</div>
+	</div>
+	<button type="submit" class="form__button button-black">Отправить заявку</button>
+	<div class="form__footer">
+		<p class="form__policy">Нажимая кнопку «Отправить заявку» вы соглашаетесь с нашей <a href="" target="_blank">политикой конфиденциальности</a></p>
+	</div>	
+</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="modalSuccess" class="popup">
+    <div class="popup__body">	
+		<div class="popup__header">
+        	<h2 class="content-form__title title"><span>Спасибо!</span></h2>
+			<button data-close type="button" class="popup__close close-popup"><span></span></button>
+		</div>
+        <p class="popup__text text-m">Ваша заявка принята.<br>Наши менеджеры свяжутся с Вами в ближайшее время.</p>
+    </div>
+</div><script src="js/swiper-bundle.min.js"></script>
+<script src="js/fancybox.umd.js"></script>
+<script src="js/imask.js"></script>
+<script src="js/air-datepicker.js"></script>
+<script src="js/nouislider.min.js"></script>
+<script src="js/main.js"></script>	
+	</body>
+</html>

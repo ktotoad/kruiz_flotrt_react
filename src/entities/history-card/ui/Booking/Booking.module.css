@@ -1,0 +1,66 @@
+.booking {
+  padding: 20px;
+}
+
+/** Внутри карточки «Мои круизы» — без дублирующих полей, фон задаёт родитель. */
+.bookingProfile {
+  padding: 0;
+  background: transparent;
+}
+
+.booking__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.booking__desc {
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.booking__list {
+  /* display: grid;
+  grid-template-columns: repeat(4, 1fr); */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.booking__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  flex-shrink: 1;
+  gap: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 1);
+  padding: 8px 12px;
+
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  cursor: pointer;
+}
+
+.booking__icon {
+  min-width: 18px;
+  min-height: 18px;
+}

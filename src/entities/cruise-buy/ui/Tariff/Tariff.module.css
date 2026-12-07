@@ -1,0 +1,70 @@
+.tariff {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.tariff__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tariff__label {
+  font-weight: 500;
+  font-style: Bold;
+  font-size: 10px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: #adb7c0;
+}
+
+.tariff__title {
+  font-weight: 500;
+  font-style: Black;
+  font-size: 12px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: #212a33;
+}
+
+.tariff__controls {
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  background: #f3f7fa;
+  border-radius: 14px;
+}
+
+.tariff__btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.decrement {
+  background-color: white;
+}
+
+.increment {
+  background: linear-gradient(302.5deg, #318eec -0.67%, #00d5ff 81.88%);
+}
+
+.tariff__count {
+  color: #212a33;
+  font-weight: 500;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}

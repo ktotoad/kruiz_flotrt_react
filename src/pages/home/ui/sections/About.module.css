@@ -1,0 +1,166 @@
+.about__list {
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+}
+
+.about__list .about__card:first-child {
+  background: radial-gradient(
+    311.2% 116.36% at 47.95% 40.07%,
+    #08cbfc 0%,
+    #212a33 100%
+  );
+  color: white;
+}
+
+.about__list .about__card:nth-child(2) {
+  border: 1px solid #318eec;
+  color: rgba(33, 42, 51, 1);
+}
+
+.about__list .about__card:nth-child(3) {
+  border: 1px solid rgba(232, 237, 242, 1);
+}
+
+.about__card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  border-radius: 80px;
+  gap: 20px;
+  border: 1px solid transparent;
+  transform: scale(1);
+  transition: all 0.3s ease-in-out;
+}
+
+
+.card__imageWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.card__imagePerson:first-child {
+  width: 100%;
+  height: 100%;
+  max-width: 95px;
+  max-height: 95px;
+
+  margin-right: -15px;
+}
+
+.card__imagePerson:last-child {
+  width: 100%;
+  height: 100%;
+  max-width: 95px;
+  max-height: 95px;
+
+  margin-left: -15px;
+}
+
+.card__title {
+  max-width: 100%;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.card__text {
+  font-weight: 400;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.card__bankList {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.card__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  background: linear-gradient(302.5deg, #318eec -0.67%, #00d5ff 81.88%);
+  border-radius: 22px;
+
+  color: rgba(255, 255, 255, 1);
+  font-weight: 600;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+
+  transition: all 0.3s ease-in-out;
+}
+
+.card__button:hover {
+  filter: brightness(0.95);
+  transition: all 0.3s ease-in-out;
+}
+
+.card__advantages {
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+}
+
+.card__advantage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.card__advantage .card__text {
+  max-width: 210px;
+  text-align: left;
+}
+
+@media (max-width: 1400px) {
+    .card {
+        padding: 20px;
+    }
+
+    .card__imagePerson {
+        width: 140px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .about__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card:first-child{
+        grid-column: span 2;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .about__list {
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+
+    .about__card:first-child{
+        grid-column: span 1;
+    }
+
+}

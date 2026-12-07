@@ -1,0 +1,148 @@
+.room {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 30px;
+  border-radius: 40px;
+  background: rgba(243, 247, 250, 1);
+}
+
+.room__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+  padding-left: 20px;
+}
+
+.room__card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 1);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 50px;
+}
+
+.details {
+  grid-column: span 7;
+  padding: 8px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.details__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.details__characteristics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.characteristic {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.characteristic__name {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.details__metrics {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.metrica {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(243, 247, 250, 1);
+  padding: 3px 9px;
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 110%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 10px 15px 10px;
+}
+
+.description__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.description__text {
+  max-width: 79%;
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+@media (max-width: 1200px) {
+  .info {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 992px) {
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .description__text {
+    max-width: 100%;
+    width: 100%;
+  }
+}

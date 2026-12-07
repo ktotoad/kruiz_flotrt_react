@@ -1,0 +1,142 @@
+.nights {
+  position: relative;
+  border-radius: 22px;
+  background: #f3f7fa;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.nights__label {
+  color: #adb7c0;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.nights__value {
+  color: #212a33;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.dropdown {
+  width: 100%;
+  position: absolute;
+  z-index: 999;
+  top: 100%;
+  left: 0;
+  margin-top: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 16px;
+  background: #f3f7fa;
+  box-shadow: 0px 1px 5px 0px #dbdbdb;
+  overflow: hidden;
+  /* Анимация */
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px) scale(1);
+  transition:
+    transform 0.3s ease-in-out,
+    margin 0.3s ease-in-out;
+}
+
+.dropdown.open {
+  margin-top: 10px;
+  padding: 20px;
+  width: 200%;
+  left: -50%;
+  max-height: 300px; /* лимит на скролл */
+  opacity: 1;
+  transform: translateY(0) scale(1.01);
+  transition:
+    transform 0.3s ease-in-out,
+    margin 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+
+.title {
+  color: #212a33;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  max-height: 50px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8edf2;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212a33;
+  border: 1px solid #e8edf2;
+  cursor: pointer;
+  transform: scale(1);
+  transition: 0.3s ease-in-out all;
+}
+
+.cell:hover {
+  transform: scale(1.1);
+  background: #def1ff;
+}
+
+.cell.inRange {
+  background: rgba(49, 142, 236, 0.15);
+  border-color: #def1ff;
+}
+
+.cell.selected {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  color: white;
+}
+
+@media (max-width: 1200px) {
+  .dropdown.open {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .dropdown.open {
+    left: -25%;
+    width: 150%;
+  }
+
+  .home.open {
+    left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .dropdown.open {
+    left: 0;
+    width: 200%;
+  }
+
+  .home.open {
+    width: 100%;
+  }
+
+  .home.open .cell {
+    max-height: 35px;
+  }
+}

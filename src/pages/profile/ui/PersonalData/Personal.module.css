@@ -1,0 +1,96 @@
+.personal {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.tabs {
+  margin-top: 20px;
+  min-height: 40px;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tab {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  padding: 10px 24px;
+  background: #f3f7fa;
+  color: #212a33;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.4s ease;
+}
+
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #212a33;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.tab:nth-child(1)::before {
+  transform-origin: right;
+}
+
+.tab:nth-child(2)::before {
+  transform-origin: left;
+}
+
+.tab.active {
+  color: white;
+}
+
+.tab.active::before {
+  transform: scaleX(1);
+}
+
+/*---------Form-------*/
+
+.tourists {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.tourists__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.tourists__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.saveError {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.button {
+  margin-top: 20px;
+}

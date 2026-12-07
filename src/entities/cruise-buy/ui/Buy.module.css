@@ -1,0 +1,73 @@
+.buy {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 40px;
+  background: rgba(243, 247, 250, 1);
+}
+
+.buy__title {
+  font-style: Black;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.title__gray {
+  color: rgba(173, 183, 192, 1);
+}
+
+.buy__button {
+  width: 100%;
+  padding: 28px 0;
+  border-radius: 22px;
+  background: linear-gradient(
+    -10.83deg,
+    rgba(49.17, 142.49, 235.82, 1),
+    rgba(0, 213.49, 255, 1)
+  );
+  color: rgba(255, 255, 255, 1);
+  font-style: Bold;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  cursor: pointer;
+}
+
+.buy__button:hover {
+  filter: brightness(1.01);
+}
+
+.buy__button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.buy__error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.buy__error:empty {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .buy{
+    position: -webkit-sticky; /* Для Safari */
+    position: sticky;
+    top: 108px;
+    z-index: 10;
+  }
+
+}

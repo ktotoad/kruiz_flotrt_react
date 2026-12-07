@@ -1,0 +1,397 @@
+.card {
+  border-radius: 28px;
+  border: 1px solid #e8edf2;
+  background: #fff;
+}
+
+.card__wrapper {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 40px;
+  padding: 10px 20px 10px 10px;
+  transition: 0.3s ease-in-out all;
+}
+
+.card__info {
+  grid-column: 6/13;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card__info_wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.card__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card__hero_info {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.card__hero_info_text {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+  /* 14.4px */
+}
+
+.card__hero_info_link {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
+  transition: 0.3s ease-in-out all;
+  cursor: pointer;
+}
+
+.card__hero_info_link:hover {
+  background: linear-gradient(303deg, #00d5ff -0.67%, #318eec 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: 0.3s ease-in-out all;
+}
+
+.card__hero_title {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.card__title {
+  color: #212a33;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+  /* 24px */
+}
+
+.card__rating {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: linear-gradient(-10.83deg,
+      rgba(49.17, 142.49, 235.82, 1),
+      rgba(0, 213.49, 255, 1));
+}
+
+.card__rating_value {
+  color: rgba(255, 255, 255, 1);
+  font-family: "Montserrat", sans-serif;
+  font-style: Black;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.card__info_wrapper .card__like_icon {
+  height: fit-content;
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  z-index: 1000;
+  stroke: white;
+}
+
+.card__like_icon {
+  color: transparent;
+  cursor: pointer;
+  transition: 0.3s ease-in-out all;
+}
+
+.card__like_icon:hover,
+.card__like_icon.active {
+  color: red;
+  stroke-opacity: 0;
+  transition: 0.3s ease-in-out all;
+}
+
+.card__info_body {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.card__button {
+  background: linear-gradient(302.5deg, #318eec -0.67%, #00d5ff 81.88%);
+  padding: 26px 20px;
+  border-radius: 22px;
+
+  color: rgba(255, 255, 255, 1);
+  font-weight: 600;
+  font-style: Bold;
+  font-size: 14px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  transition: all 0.3s ease-in-out;
+}
+
+.card__button:hover {
+  filter: brightness(1.1);
+}
+
+.card__info_footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.card__info_buttons_row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.card__info_rating {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.rating__mark {
+  padding: 7px;
+  border-radius: 10px;
+  background: linear-gradient(142.21deg,
+      rgb(113, 215, 102),
+      rgb(83, 185, 72) 100%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: 0.3s ease-in-out all;
+  width: max-content;
+}
+
+.rating__mark:hover {
+  /* background: linear-gradient(108deg, #53B948 0.44%, #71D766 81.79%); */
+  filter: brightness(1.1);
+  transition: 0.3s ease-in-out all;
+}
+
+.rating__value {
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%;
+}
+
+.rating__count {
+  color: #adb7c0;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+.card__info_row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.card__info_steamship_plate {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(243, 247, 250, 1);
+}
+
+.card__info_steamship_name {
+  color: rgba(33, 42, 51, 1);
+  font-family: "Montserrat", sans-serif;
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.card__info_price_block {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+.card__price {
+  color: #212a33;
+  text-align: right;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
+  /* 28.8px */
+}
+
+.card__more_btn {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  /* padding: var(--Space-12, 12px) var(--Space-16, 16px) 12px var(--Space-16, 16px); */
+  justify-content: center;
+  align-items: center;
+  gap: var(--Space-none, 0);
+  aspect-ratio: 1/1;
+  border-radius: 22px;
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  transition:
+    background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  will-change: transform, background;
+}
+
+.card__more_btn:hover {
+  background: linear-gradient(303deg, #212a33 -0.67%, #212a33 81.88%);
+}
+
+.card__more_btn.active {
+  background: linear-gradient(303deg, #212a33 -0.67%, #212a33 81.88%);
+  transform: rotate(180deg);
+}
+
+.card__more_btn_icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 1200px) {
+  .card__wrapper {
+    padding: 10px;
+  }
+
+  .card__swiper_wrapper,
+  .card__info {
+    grid-column: 1/13;
+  }
+
+
+
+  .ticket__info,
+  .ticket__details {
+    grid-column: 1/13;
+  }
+
+  .ticket__flight {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .card__swiper_wrapper,
+  .card__info {
+    max-width: 100dvw;
+    width: 100%;
+  }
+
+  .card__info_wrapper {
+    flex-direction: column;
+  }
+
+  .card__hero {
+    width: 100%;
+  }
+
+  .card__hero_title {
+    width: 100%;
+  }
+
+  .card__like_icon {
+    min-height: 25px;
+    min-width: 25px;
+  }
+
+  .card__hero-point {
+    display: none;
+  }
+
+  .card__info_body {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .card__button {
+    width: 100%;
+  }
+
+  .card__info_footer {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-end;
+  }
+
+  .card__info_row {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 576px) {
+  .card__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card__hero {}
+
+  .card__title {
+    max-width: 90%;
+    flex-shrink: 0;
+    white-space: normal;
+  }
+
+  .card__rating {
+    padding: 2px 5px;
+  }
+
+  .card__info-buttons-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,133 @@
+/**
+ * Карточка круиза на /profile/trips/cruise — оболочка и зона действий.
+ * Сетка и типографика тела карточки пока из HistoryCard.module.css (можно заменить целиком).
+ */
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 28px;
+  border: 1px solid rgba(232, 237, 242, 1);
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 8px 32px rgba(33, 42, 51, 0.07);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.shell:hover {
+  border-color: rgba(0, 213, 255, 0.45);
+  box-shadow: 0 12px 40px rgba(33, 42, 51, 0.1);
+}
+
+/* Выше специфичность, чем у одного класса из HistoryCard — чтобы отступы и рамка «мои круизы» не перебивались */
+.shell .body {
+  border: none;
+  border-radius: 0;
+  padding: 16px 20px 18px 16px;
+  gap: 18px;
+  box-shadow: none;
+}
+
+.shell .body:hover {
+  border: none;
+}
+
+.shell .body.cancelled::after {
+  border-radius: 0;
+}
+
+.actions {
+  border-top: 1px solid rgba(238, 242, 245, 1);
+  padding: 16px 20px 18px;
+  background: linear-gradient(180deg, rgba(250, 251, 253, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* Как в TourCard: крестик + иконка «избранное» в углу карточки */
+.controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.controls > * {
+  pointer-events: auto;
+}
+
+.deleteBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: rgb(173, 183, 192);
+  background: rgba(243, 247, 250, 1);
+  border: none;
+  border-radius: 50%;
+  padding: 5px;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+.deleteBtn:hover:not(:disabled) {
+  color: #e03a3a;
+}
+
+.deleteBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.deleteError {
+  color: #e03a3a;
+  font-size: 12px;
+  max-width: 140px;
+  line-height: 1.25;
+}
+
+.likeIcon {
+  color: transparent;
+  cursor: default;
+  flex-shrink: 0;
+  transition: color 0.3s ease, stroke-opacity 0.3s ease;
+}
+
+.likeIcon:hover {
+  color: #e03a3a;
+  stroke-opacity: 0;
+}
+
+@media (max-width: 576px) {
+  .controls {
+    top: 12px;
+    right: 10px;
+    gap: 8px;
+  }
+}
+
+/* Бейдж «N дн.» — не сжимать flex’ом и не переносить текст */
+.durationBadge {
+  flex-shrink: 0;
+  min-width: max-content;
+  padding: 4px 12px;
+  box-sizing: border-box;
+}
+
+.durationBadge__text {
+  white-space: nowrap;
+  line-height: 1.2;
+}

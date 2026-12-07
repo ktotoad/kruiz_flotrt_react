@@ -1,0 +1,281 @@
+.date-picker-wrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.date-picker-calendars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.date-picker-input {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  color: #212a33;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.date-picker-input:focus {
+  outline: none;
+}
+
+.date-picker-input::placeholder {
+  color: #adb7c0;
+}
+
+.date-picker-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -100%;
+  margin-top: 8px;
+  width: 630px;
+  background: #fff;
+  border: 1px solid #e8edf2;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.month-year {
+  font-size: 14px;
+  color: #212A33;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header (месяц/год + стрелки) */
+.date-picker-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #adb7c0;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-btn:hover {
+  color: #318eec;
+}
+
+.month-year-btn {
+  background: transparent;
+  border: none;
+  color: #212a33;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.month-year-btn:hover {
+  color: #00d5ff;
+}
+
+/* Дни недели */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #adb7c0;
+  text-align: center;
+}
+
+/* Сетка дней */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 0 12px 12px;
+}
+
+.date-picker-day {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212a33;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.date-picker-day:hover {
+  background-color: rgba(187, 187, 187, 0.6);
+}
+
+.date-picker-day.other-month {
+  color: #adb7c0;
+  opacity: 0.6;
+}
+
+.date-picker-day.today {
+  border: 2px solid #00d5ff;
+  color: #00d5ff;
+}
+
+.date-picker-day.in-range {
+  background: rgba(0, 213, 255, 0.15);
+}
+
+.date-picker-day.selected {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  color: white;
+  font-weight: 700;
+}
+
+/* Месяцы */
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.month-btn {
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #212a33;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.month-btn:hover {
+  background: #f3f7fa;
+}
+
+.month-btn.active {
+  color: #00d5ff;
+  font-weight: 900;
+}
+
+/* Годы */
+.years-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.year-btn {
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #212a33;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.year-btn:hover {
+  background: #f3f7fa;
+}
+
+.year-btn.active {
+  color: #00d5ff;
+  font-weight: 900;
+}
+
+.expired {
+  pointer-events: none;
+  cursor: none;
+}
+
+@media (max-width: 1200px) {
+  .date-picker-dropdown {
+    left: 0;
+    width: 630px;
+  }
+  .home {
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .date-picker-dropdown {
+    width: 630px;
+  }
+
+  .home {
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .date-picker-dropdown {
+    left: unset;
+    right: 0;
+    width: 200%;
+  }
+
+  .nav-btn  {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    font-weight: 500;
+  }
+
+  .home {
+    left: 0;
+  }
+
+  .date-picker-calendars {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 576px) {
+  .home {
+    width: 100%;
+  }
+}

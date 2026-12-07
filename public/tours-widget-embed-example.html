@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пример встраивания виджета туров</title>
+</head>
+<body>
+  <h1>Виджет поиска туров</h1>
+
+  <!-- Вариант 1: Конфиг через data-атрибуты -->
+  <div
+    id="tours-widget"
+    data-api-base="https://api.kuda.ru"
+    data-base-url="https://kuda.ru"
+  ></div>
+
+  <!-- Подключение: замените BASE_URL на ваш CDN или путь к файлам -->
+  <link rel="stylesheet" href="BASE_URL/tours-widget.css" />
+  <script src="BASE_URL/tours-widget.js"></script>
+
+  <!-- Вариант 2: Конфиг через JavaScript -->
+  <!--
+  <script>
+    window.__TOURS_WIDGET_CONFIG__ = {
+      apiBaseUrl: 'https://api.kuda.ru',
+      baseUrl: 'https://kuda.ru',
+      containerId: 'tours-widget'
+    };
+  </script>
+  <div id="tours-widget"></div>
+  <link rel="stylesheet" href="BASE_URL/tours-widget.css" />
+  <script src="BASE_URL/tours-widget.js"></script>
+  -->
+</body>
+</html>

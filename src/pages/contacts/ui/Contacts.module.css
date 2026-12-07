@@ -1,0 +1,293 @@
+.contacts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 100px;
+}
+
+.hero {
+  margin: 0 auto;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__title {
+  color: #080808;
+  font-weight: 300;
+  font-size: 45px;
+  line-height: 45px;
+  letter-spacing: 0%;
+  margin-bottom: 30px;
+}
+
+.hero__description {
+  color: #9b9b9b;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 50px;
+  letter-spacing: 0%;
+  margin-bottom: 15px;
+}
+
+.hero__tel {
+  color: #111111;
+  font-weight: 300;
+  font-size: 80px;
+  letter-spacing: -1%;
+  padding-bottom: 35px;
+  transition-property: color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+
+  &:hover {
+    color: #00d5ff;
+  }
+}
+
+
+
+.details,
+.social__icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.details {
+  gap: 32px;
+}
+
+.social__icons {
+  gap: 15px;
+}
+.social__icon a {
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #00000033;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  background: #fff;
+}
+
+.social__icon a:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+.social__icon:nth-child(1) a:hover {
+  background: #0088cc;
+}
+
+.social__icon:nth-child(2) a:hover {
+  background: #ff0000;
+}
+
+.social__icon:nth-child(3) a:hover {
+  background: #0077ff;
+}
+
+.social__icon:nth-child(4) a:hover {
+  background: #25d366;
+}
+
+.social__icon a:hover svg path {
+  fill: #fff;
+  transition: fill 0.2s ease;
+}
+
+.social__icon a:active {
+  transform: translateY(-1px) scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+.email {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.help {
+  padding: 40px 95px 50px;
+  border-radius: 55px;
+  background: #f3f7fa;
+}
+
+.help__inner {
+  margin-bottom: 30px;
+}
+
+.help__title {
+  color: #2f8cf3;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.help__text {
+  color: #000;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.help__header {
+}
+
+.help__headerWrap {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-left: -15px;
+  margin-bottom: 25px;
+}
+
+.help__logo {
+  flex-shrink: 0;
+}
+
+.help__image {
+  width: 180px;
+  height: 150px;
+  object-fit: contain;
+  margin-top: -100px;
+}
+
+.help__inner {
+  flex: 1;
+  min-width: 0;
+}
+
+.help__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.help__form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 991px) {
+  .help__form {
+    flex-direction: column;
+  }
+  .hero__title {
+    font-size: 38px;
+    margin-bottom: 24px;
+  }
+
+  .hero__description {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .hero__tel {
+    font-size: 64px;
+    padding-bottom: 28px;
+  }
+
+  .contacts {
+    gap: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .help {
+    padding: 40px 50px 50px;
+  }
+  .help__headerWrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .help__image {
+    margin-top: -80px;
+  }
+
+  .help__bottom {
+    flex-direction: column;
+  }
+
+  .hero__title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .hero__description {
+    font-size: 22px;
+    margin-bottom: 5px;
+  }
+
+  .hero__tel {
+    font-size: 48px;
+    padding-bottom: 20px;
+  }
+
+  .details {
+    gap: 15px;
+  }
+
+  .social__icons {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .help__image {
+    margin-top: -55px;
+  }
+
+  .help__inner {
+    margin-bottom: 0;
+  }
+  .help {
+    padding: 20px 30px 40px;
+    border-radius: 35px;
+  }
+
+  .help__title {
+    font-size: 25px;
+  }
+
+  .help__text {
+    font-size: 16px;
+  }
+
+  .hero__title {
+    font-size: 22px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .hero__description {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .hero__tel {
+    font-size: 25px;
+  }
+
+  .details {
+    flex-direction: column;
+  }
+
+  .contacts {
+    gap: 50px;
+  }
+}

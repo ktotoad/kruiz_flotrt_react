@@ -1,0 +1,48 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.option {
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #212a33;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.option:hover {
+  background: rgba(49, 142, 236, 0.08);
+  
+}
+
+.option.active {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(49, 142, 236, 0.2);
+}
+
+.text {
+  flex: 1;
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.option.active .arrow {
+  opacity: 1;
+}

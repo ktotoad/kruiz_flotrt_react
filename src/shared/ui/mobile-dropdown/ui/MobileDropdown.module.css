@@ -1,0 +1,60 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9998;
+  transition: opacity 0.3s ease;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 0 20px;
+  overscroll-behavior: contain;
+}
+
+.grabber {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.grabberHandle {
+  width: 48px;
+  height: 5px;
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+.title {
+  padding: 0 20px 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #212a33;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}

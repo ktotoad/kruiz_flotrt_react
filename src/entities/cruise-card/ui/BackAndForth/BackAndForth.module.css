@@ -1,0 +1,124 @@
+.back_and_forth {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 22px;
+  background: rgba(243, 247, 250, 1);
+}
+
+.date {
+  width: 100%;
+  max-width: 100px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 2px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 1);
+}
+
+.date__value {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 14px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.date__time {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.date__info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+}
+
+.date__info_text {
+  font-weight: 500;
+  font-style: Bold;
+  font-size: 12px;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.date__info_cabin {
+  font-weight: 600;
+}
+
+.nights {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.strip {
+  height: 2px;
+  border-radius: 22px;
+  background: var(--unnamed, rgba(173, 183, 192, 1));
+  opacity: 0.4;
+  width: 100%;
+}
+
+.trip {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.trip__text {
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+@media (max-width: 576px) {
+  .back_and_forth {
+    flex-direction: row;
+  }
+
+  .date {
+    width: 65%;
+    max-width: 100%;
+  }
+
+
+
+  .trip__text,
+  .date__info_text {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+}

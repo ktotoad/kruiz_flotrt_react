@@ -1,0 +1,105 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border: 1px solid rgba(232, 237, 242, 1);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 1);
+}
+
+.about__header {
+  width: 100%;
+  padding: 30px 50px 0 50px;
+}
+
+.about__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.about__footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0 50px 30px 50px;
+}
+
+.about__description, .hiddenContent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: justify;
+}
+
+.about__description strong, .about__description h3{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  text-align: justify;
+}
+
+
+.hiddenContent {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 
+    max-height 1s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.5s ease-out 0.1s,
+    transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hiddenContent.expanded {
+  max-height: 5000px; /* большой запас, чтобы вместить любой текст */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about__btn_more {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(243, 247, 250, 1);
+  padding: 11.5px 23.5px;
+
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+
+  transition: 0.2s ease-in-out all;
+}
+
+.about__btn_more:hover, .about__btn_more.expanded {
+    background: #212a33;
+    color: white;
+    transition: 0.2s ease-in-out all;
+}
+
+@media (max-width: 768px) {
+  .about__header {
+    padding: 25px 25px 0 25px;
+  }
+  .about__footer {
+    padding: 0 25px 15px 25px;
+  }
+}

@@ -1,0 +1,29 @@
+.breadcrumbs, .breadcrumbWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  
+}
+
+.breadcrumbs {
+    padding-bottom: 20px;
+}
+
+.breadcrumbLink {
+  color: rgba(173, 183, 192, 1);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-align: left;
+  text-decoration: none;
+  text-transform: lowercase;
+  transition: 0.3s ease-in-out all;
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+  transition: 0.3s ease-in-out all;
+}

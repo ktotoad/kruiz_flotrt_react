@@ -1,0 +1,67 @@
+.social__icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+}
+
+.social__icon a {
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #00000033;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  background: #fff;
+}
+
+.social__icon a:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+.telegram:hover {
+  background: #0088cc;
+}
+
+.youtube:hover {
+  background: #ff0000;
+}
+
+.vk:hover {
+  background: #0077ff;
+}
+
+.whatsapp:hover {
+  background: #25d366;
+}
+
+.max:hover {
+  background: 
+    /* Основной линейный градиент (id="c" + id="a") */
+    linear-gradient(140deg, 
+      #4cf 0%, 
+      #53e 66%, 
+      #93d 100%
+    ),
+    
+    /* Радиальный градиент с прозрачностью (id="d" + id="b") */
+    radial-gradient(
+      circle at 20% 30%, 
+      rgba(0, 0, 255, 0.9) 0%, 
+      rgba(0, 0, 255, 0) 60%
+    );
+}
+
+.social__icon a:hover svg path {
+  fill: #fff;
+  transition: fill 0.2s ease;
+}
+
+.social__icon a:active {
+  transform: translateY(-1px) scale(0.97);
+  transition: transform 0.1s ease;
+}

@@ -1,0 +1,21 @@
+.layout {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 80px;
+    margin-top: 8px;
+}
+
+@media (max-width: 1400px) {
+  .layout {
+    gap: 70px;
+  }
+}
+
+@media (max-width:992px) {
+  .layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+}
+}

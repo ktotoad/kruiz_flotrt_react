@@ -1,0 +1,39 @@
+.favorites {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.favorites__title, .favorites__empty {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.favorites__subtitle {
+    color: gray;
+}
+
+.favorites__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.favorites__section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.favorites__section-title {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.favorites__loading {
+    color: gray;
+}
+
+.favorites__list--cruises {
+    margin: 0;
+}

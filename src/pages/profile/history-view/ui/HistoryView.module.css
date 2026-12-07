@@ -1,0 +1,232 @@
+.final {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.success__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.success__wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.succes__plate {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 24px;
+  border-radius: 16px;
+  background: rgba(33, 42, 51, 1);
+
+  color: rgba(255, 255, 255, 1); 
+  font-style: Black;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.tourOperator {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.tourOperator__icon {
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(243, 247, 250, 1);
+}
+
+.tourOperator__image {
+  max-height: 22px;
+}
+
+.tourOperator__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tourOperator__name {
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.tourOperator__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.success__desc {
+  max-width: 560px;
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.success__buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.button__print {
+  position: relative;
+  background: transparent;
+  color: rgba(33, 42, 51, 1);
+}
+
+/* Градиентный бордер */
+.button__print::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 1px; /* толщина бордера */
+  background: linear-gradient(
+    -10.83deg,
+    rgba(49.17, 142.49, 235.82, 1),
+    rgba(0, 213.49, 255, 1)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 992px) {
+  .button__print {
+    flex: 1;
+  }
+}
+
+/*-------------Booking---------------*/
+
+.booking {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.booking__desc {
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.booking__list {
+  /* display: grid;
+  grid-template-columns: repeat(4, 1fr); */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.booking__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 16px;
+  background: rgba(243, 247, 250, 1);
+  padding: 10px 15px;
+
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  cursor: pointer;
+}
+
+.booking__icon {
+  min-width: 22px;
+  min-height: 22px;
+}
+
+/*-----Данные персон*/
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.person__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+@media (max-width: 576px) {
+  .booking__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking__item {
+    grid-column: span 1;
+  }
+}

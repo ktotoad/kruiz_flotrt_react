@@ -1,0 +1,12 @@
+.aside {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+@media (max-width: 1200px) {
+  .aside {
+    grid-column: span 4;
+  }
+}

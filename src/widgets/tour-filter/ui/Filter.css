@@ -1,0 +1,739 @@
+.filter {
+  padding-bottom: 30px;
+}
+
+.filter__wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border-radius: 28px;
+  border: 1px solid #e8edf2;
+  background: #fff;
+}
+
+.filter__head {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: minmax(78px, 1fr);
+  gap: 5px;
+
+  border-radius: 28px;
+  border: 1px solid #00D5FF;
+  background: #fff;
+  padding: 5px;
+}
+
+/* .filter__head-left {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  height: 100%;
+}
+
+.filter__tab {
+  background: #f3f7fa;
+  position: relative;
+  cursor: pointer;
+}
+
+.filter__tab:first-child {
+  border-radius: 22px 0 0 22px;
+  width: 50%;
+}
+
+.filter__tab:nth-child(2) {
+  border-radius: 0 22px 22px 0;
+  width: 50%;
+}
+
+.filter__tab--active {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  color: #fff;
+}
+
+.filter__tab-text {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  color: #212a33;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.filter__tab--active .filter__tab-text {
+  color: #fff;
+}
+
+.filter__tab-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+} */
+
+.filter__head-left {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  height: 100%;
+}
+
+.filter__tab {
+  background: #f3f7fa;
+  position: relative;
+  cursor: pointer;
+  flex: 1;
+  /* равная ширина */
+  transition:
+    background-size 0.3s ease,
+    color 0.3s ease;
+  background-image: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+  overflow: hidden;
+}
+
+.filter__tab:first-child {
+  border-radius: 22px 0 0 22px;
+  background-position: right center;
+}
+
+.filter__tab:nth-child(2) {
+  border-radius: 0 22px 22px 0;
+}
+
+.filter__tab--active {
+  background-size: 100% 100%;
+  color: #fff;
+}
+
+/* Плавный переход цвета текста и иконки */
+.filter__tab-text,
+.filter__tab-icon svg {
+  transition: color 0.4s ease;
+  fill: currentColor;
+}
+
+.filter__tab-text {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  color: #212a33;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.filter__tab--active .filter__tab-text {
+  color: #fff;
+}
+
+.filter__tab-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.filter .filter__param {
+  position: relative;
+  grid-column: span 2;
+  border-radius: 22px;
+  background: #f3f7fa;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+.filter__param-label {
+  color: #adb7c0;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+  /* 16.8px */
+}
+
+.filter__param-value {
+  color: #212a33;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
+  /* 21.6px */
+}
+
+.filter__body {
+  padding-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.filter__row {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: minmax(40px, 1fr);
+  gap: 5px;
+  padding: 5px;
+}
+
+.filter__item {
+  border-radius: 16px;
+  background: #f3f7fa;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  cursor: pointer;
+  transform: scale(1);
+  transition: 0.3s ease-in-out all;
+}
+
+.filter__item--stars {
+  grid-column: span 3;
+  margin-left: 25px;
+}
+
+.filter__stars {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+/* Кнопка-звезда */
+.filter__star-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Тусклый цвет по умолчанию */
+.filter__star-btn svg {
+  color: #adb7c0;
+  transition: color 0.3s ease;
+}
+
+/* Active — полный цвет */
+.filter__star-btn.active svg {
+  color: #212a33;
+}
+
+/* Hover — меняем на полный цвет для кнопки и всех предыдущих */
+.filter__stars .filter__star-btn:hover~.filter__star-btn svg {
+  color: #adb7c0;
+  /* сброс последующих */
+}
+
+.filter__stars .filter__star-btn:hover svg,
+.filter__stars .filter__star-btn:hover~.filter__star-btn.active svg {
+  color: #212a33;
+  /* заливка на hover + предыдущие */
+}
+
+/* Фиксация active при клике */
+.filter__star-btn.active svg {
+  color: #212a33 !important;
+  /* приоритет */
+}
+
+.filter__item--select {
+  grid-column: span 2;
+}
+
+.filter__item--select:last-child {
+  grid-column: span 4;
+  margin-right: 25px;
+}
+
+.filter__item-label {
+  padding: 10px 0;
+  color: #212a33;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 120%;
+  /* 19.2px */
+}
+
+.filter__item--checkboxes:first-child {
+  grid-column: span 3;
+  margin-left: 25px;
+}
+
+.filter__checkbox-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 12px 0;
+  max-height: 166px;
+  overflow-y: auto;
+  /* scrollbar-color: #6969dd #e0e0e0;
+    scrollbar-width: thin; */
+}
+
+/* Стилизация всей полосы прокрутки (дорожка + ползунок) */
+.filter__checkbox-group::-webkit-scrollbar {
+  width: 4px;
+  /* Ширина скроллбара */
+}
+
+/* Дорожка скроллбара */
+.filter__checkbox-group::-webkit-scrollbar-track {
+  background: white;
+  width: 10px;
+  border-radius: 10px;
+  /* Скругляем углы дорожки */
+}
+
+/* Ползунок скроллбара */
+.filter__checkbox-group::-webkit-scrollbar-thumb {
+  background: #adb7c0;
+  border-radius: 10px;
+  /* Скругляем углы ползунка */
+}
+
+/* При наведении на ползунок */
+.filter__checkbox-group::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.filter__checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.filter__checkbox-text {
+  color: #212a33;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 120%;
+  /* 16.8px */
+}
+
+.filter__checkbox-default {
+  font-weight: 500;
+}
+
+/*-------- Кастомный чекбокс------- */
+.filter__checkbox-input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #dbe4ed;
+  border-radius: 6px;
+  background: #fff;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.filter__checkbox-input:hover {
+  border-color: #318eec;
+}
+
+.filter__checkbox-input:checked {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  border-color: rgba(49, 142, 236, 0.2);
+}
+
+.filter__checkbox-input::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 10px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6' fill='none'%3E%3Cpath d='M0.75 2.63667L2.63667 4.52333L6.41667 0.75' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.filter__checkbox-input:checked::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.filter__checkbox-input:focus-visible {
+  outline: none;
+}
+
+/*-------- Кастомный чекбокс------- */
+
+.filter__item--search {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.search__head {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search__head-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.search .filter__checkbox-group {
+  margin: 0 0 12px 0 !important;
+  max-height: 138px;
+  height: 100%;
+}
+
+.filter__input {
+  width: 100%;
+  color: #adb7c0;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+  /* 16.8px */
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.filter__item--budget {
+  grid-column: span 4;
+  margin-right: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.filter__extras {
+  display: flex;
+  flex-direction: row;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.filter__item--submit {
+  background-color: transparent;
+}
+
+.filter__submit-btn {
+  display: flex;
+  width: 100%;
+  height: fit-content;
+  padding: 28px 0;
+  justify-content: center;
+  align-items: center;
+  gap: var(--Space-none, 0);
+  border-radius: 22px;
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+  /* 21.6px */
+}
+
+.filter__more-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  margin: 0 5px;
+  border-radius: 16px;
+  background: rgba(243, 247, 250, 1);
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  transition: 0.3s ease-in-out all;
+}
+
+.filter__mobile-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.filter__mobile-reset-btn {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 22px;
+  background: #e8edf2;
+  color: #5f6b76;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.filter__submit-btn--mobile {
+  flex: 1;
+  min-height: 48px;
+  padding: 14px 0;
+}
+
+@media (max-width: 1200px) {
+  .filter__head {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, minmax(78px, 1fr));
+  }
+
+  .filter__head_mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    border-radius: 28px;
+    border: 1px solid #00D5FF;
+    background: #fff;
+    padding: 5px;
+    margin-bottom: 20px;
+  }
+
+  .filter__head_mobile .filter__param {
+    position: relative;
+    height: 78px;
+    border-radius: 22px;
+    background: #f3f7fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    cursor: pointer;
+  }
+
+  .filter__head-left {
+    grid-column: span 2;
+  }
+
+  .filter__row:nth-child(1) {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .filter__item--stars {
+    grid-column: span 4;
+  }
+
+  .filter__item--select {
+    grid-column: span 4;
+  }
+
+  .filter__item--select:nth-child(3) {
+    margin-right: 25px;
+  }
+
+  .filter__item--select:nth-child(4) {
+    margin-left: 25px;
+  }
+
+  .filter__item--select:nth-child(4),
+  .filter__item--select:nth-child(5) {
+    grid-column: span 6;
+  }
+
+  .filter__row--bottom {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .filter__item--search {
+    margin-right: 25px;
+  }
+
+  .filter__item--checkboxes {
+    margin-left: 25px;
+  }
+
+  .filter__item--checkboxes,
+  .filter__item--search,
+  .filter__item--checkboxes,
+  .filter__item--budget {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 992px) {
+
+  .filter__item--select:nth-child(3),
+  .filter__item--select:last-child {
+    margin-right: 10px;
+  }
+
+  .filter__item--select:nth-child(4),
+  .filter__item--stars {
+    margin-left: 10px;
+  }
+
+  .filter__item--budget {
+    width: 100%;
+  }
+
+  .filter__item--search,
+  .filter__item--budget {
+    margin-right: 10px;
+  }
+
+  .filter__item--checkboxes:first-child {
+    margin-left: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter__wrapper {
+    gap: 10px;
+  }
+
+  .filter__body {
+    padding-bottom: 0;
+  }
+
+  .filter__head-mobile {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    margin: 0 5px;
+  }
+
+  .filter__head-mobile .filter__param {
+    grid-column: span 1;
+  }
+
+  .filter__head {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(1, minmax(78px, 1fr));
+  }
+
+  .filter__row:nth-child(1) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .filter__row--bottom {
+    gap: 5px;
+  }
+
+  .filter__item--checkboxes {
+    grid-column: span 6;
+  }
+
+  .filter__item--checkboxes:nth-child(1) {
+    grid-column: span 6;
+    grid-row: 1/2;
+  }
+
+  .filter__item--search {
+    grid-column: span 6;
+    grid-row: 3/4;
+  }
+
+  .filter__item--checkboxes:nth-child(2) {
+    grid-column: span 6;
+    grid-row: 2/3;
+  }
+
+  .filter__item--budget {
+    grid-column: span 6;
+    grid-row: 5/6;
+  }
+
+  .filter__item--select:nth-child(3),
+  .filter__item--select:last-child {
+    margin-right: 5px;
+    grid-column: span 4;
+  }
+
+  .filter__item--select:nth-child(4),
+  .filter__item--stars {
+    margin-left: 5px;
+    grid-column: span 4;
+  }
+
+  .filter__item--select:nth-child(4),
+  .filter__item--select:nth-child(5) {
+    grid-column: span 4;
+  }
+
+  .filter__item {
+    margin: 0 5px;
+  }
+
+  .filter__row--bottom {
+    grid-template-rows: 1fr;
+  }
+
+  .filter__btn--wrapper {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+  }
+
+  .filter__more-btn {
+    grid-column: span 1;
+    font-size: 18px;
+  }
+
+  .filter__btn--wrapper .filter__item--select {
+    grid-column: span 1;
+  }
+
+  .budget__dropdown {
+    right: 0;
+    left: unset;
+    width: 200%;
+    max-width: 200%;
+  }
+
+  .budget__dropdown.open {
+    width: calc(100dvw - 54px);
+    max-width: calc(100dvw - 54px);
+    left: 25px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  /* .filter__head {
+    grid-template-rows: repeat(6, minmax(78px, 1fr));
+  } */
+
+  .filter__head-left,
+  .filter__param:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .filter .filter__param {
+    grid-column: span 4;
+  }
+
+  .filter__more-btn,
+  .filter__btn--wrapper .filter__item--select .filter__item-label {
+    font-size: 13px;
+  }
+}

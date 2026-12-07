@@ -1,0 +1,63 @@
+.cabins {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  border-radius: 40px;
+  background: rgba(243, 247, 250, 1);
+  padding: 30px;
+}
+
+.cabins__header {
+  width: 100%;
+  padding: 0 20px;
+}
+
+.cabins__title {
+  color: rgba(33, 42, 51, 1);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 120%;
+  text-align: left;
+}
+
+.group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.group__header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 10px;
+}
+
+.group__title {
+  color: rgba(33, 42, 51, 1);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 120%;
+}
+
+.group__price {
+  color: rgba(129, 140, 153, 1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.group__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .cabins {
+    padding: 15px;
+  }
+}

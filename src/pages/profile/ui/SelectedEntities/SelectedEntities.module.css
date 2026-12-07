@@ -1,0 +1,49 @@
+.entities {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.entities__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.entities__text {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.entities__back_to_search {
+  color: var(--unnamed, rgba(255, 255, 255, 1));
+
+font-style: Bold;
+font-size: 16px;
+font-weight: 500;
+line-height: 120%;
+letter-spacing: 0%;
+text-align: center;
+
+/* Автолейаут */
+width: fit-content;
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: var(--Space-12, 12px) var(--Space-16, 16px) 12px var(--Space-16, 16px);
+
+
+  border-radius: 22px;
+background: var(--Акцентный, linear-gradient(-10.83deg, rgba(49.17, 142.49, 235.82, 1),rgba(0, 213.49, 255, 1)));
+}

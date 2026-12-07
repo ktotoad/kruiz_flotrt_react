@@ -1,0 +1,58 @@
+.successfulPayment {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 30px;
+}
+
+.successfulPayment__content {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  justify-content: space-between;
+}
+
+.successfulPayment__image {
+  grid-column: span 3;
+  width: 100%;
+}
+
+.successfulPayment__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.successfulPayment__text {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .successfulPayment {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .successfulPayment__image {
+    order: -1;
+  }
+
+  .successfulPayment__image img {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,117 @@
+.results-toolbar {
+  padding-bottom: 30px;
+}
+
+.results-toolbar__container,
+.results-toolbar__right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap ;
+  gap: 30px;
+}
+
+.results-toolbar__left {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+
+.results-toolbar__map-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 17.5px;
+  border-radius: 16px;
+  background: #f3f7fa;
+  color: #212a33;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight:500;
+  line-height: 120%; /* 19.2px */
+}
+
+.results-toolbar__count,
+.results-toolbar__action-btn {
+  color: #adb7c0;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%; /* 16.8px */
+}
+
+.results-toolbar__action-btn {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+}
+
+.results-toolbar__action-btn--price {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%; /* 16.8px */
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .results-toolbar__container {
+    
+    
+  }
+
+  .results-toolbar__right {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    
+  }
+
+  .results-toolbar__count, .results-toolbar__action-btn {
+    grid-column: span 1;
+  }
+  
+}
+
+@media (max-width: 576px) {
+  .results-toolbar__left {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .results-toolbar__right {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .results-toolbar__count {
+    grid-column: span 4;
+    grid-row: 2/3;
+    justify-self: center;
+  }
+
+  .results-toolbar__sort-btn .filter__item-label, .results-toolbar__map-btn {
+    
+    font-size: 10px;
+  }
+
+  .results-toolbar__sort-btn, .results-toolbar__map-btn {
+    grid-column: span 1;
+    justify-content: space-between;
+    width: 100%;
+}
+
+ .results-toolbar__action-btn {
+    grid-column: span 2;
+  }
+}
+
+

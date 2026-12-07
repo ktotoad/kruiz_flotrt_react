@@ -1,0 +1,348 @@
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 1);
+}
+
+.card__body {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  align-items: start;
+  gap: 15px;
+}
+
+.card__info {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 10px;
+}
+
+.card__title_row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.card__title {
+  color: rgba(33, 42, 51, 1);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 120%;
+}
+
+.card__code {
+  color: rgba(129, 140, 153, 1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(86, 97, 109, 1);
+  line-height: 140%;
+}
+
+.card__meta_item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card__description {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  text-align: left;
+}
+
+.card__description_wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card__description_full {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(33, 42, 51, 1);
+}
+
+.card__description_full_content {
+  display: block;
+  min-height: 1em;
+}
+
+.card__description_full_content,
+.card__description_full_content * {
+  color: inherit;
+  opacity: 1;
+  visibility: visible;
+}
+
+.card__description_full_content p {
+  margin: 0 0 0.5em;
+  display: block;
+}
+
+.card__description_full_content p:last-child {
+  margin-bottom: 0;
+}
+
+.card__description_link {
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: underline;
+  padding-bottom: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: 0.2s ease-in-out all;
+  border: none;
+  font: inherit;
+  text-align: left;
+}
+
+.card__description_link:hover {
+  opacity: 0.85;
+}
+
+.card__slider {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.photos_link {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  background: linear-gradient(303deg, #318eec -0.67%, #00d5ff 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: 0.2s ease-in-out opacity;
+}
+
+.photos_link:hover {
+  opacity: 0.7;
+}
+
+/* Amenities */
+.amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(86, 97, 109, 1);
+  line-height: 1.2;
+}
+
+.amenity__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amenity__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Tariffs */
+.tariffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.tariff_tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(173, 183, 192, 0.3);
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s ease-in-out all;
+}
+
+.tariff_tab:hover {
+  border-color: rgba(49, 142, 236, 0.4);
+}
+
+.tariff_tab_active {
+  border-color: rgba(49, 142, 236, 1);
+  background: rgba(49, 142, 236, 0.06);
+}
+
+.tariff_tab_name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(33, 42, 51, 1);
+  line-height: 120%;
+}
+
+.tariff_tab_price {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(129, 140, 153, 1);
+  line-height: 120%;
+}
+
+/* Footer */
+.card__footer {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-left: 10px;
+}
+
+.footer__price {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.price {
+  color: rgba(33, 42, 51, 1);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.price__value {
+  font-weight: 700;
+}
+
+.clarification {
+  color: rgba(33, 42, 51, 1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.tariff_name {
+  color: rgba(129, 140, 153, 1);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.footer__actions {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn_cabins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 1.5px solid rgba(173, 183, 192, 0.4);
+  background: transparent;
+  padding: 13.5px 16px;
+  color: rgba(33, 42, 51, 1);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 120%;
+  text-align: center;
+  transition: 0.2s ease-in-out all;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn_cabins:hover {
+  border-color: rgba(49, 142, 236, 0.5);
+}
+
+.btn_cabins_open {
+  border-color: rgba(33, 42, 51, 0.6);
+  background: rgba(33, 42, 51, 0.04);
+}
+
+.btn_select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(
+    -10.83deg,
+    rgba(49.17, 142.49, 235.82, 1),
+    rgba(0, 213.49, 255, 1)
+  );
+  padding: 13.5px 20px;
+  color: rgba(255, 255, 255, 1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+  text-align: center;
+  transition: 0.2s ease-in-out all;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn_select:hover {
+  opacity: 0.9;
+}
+
+.btn_selected {
+  background: rgba(33, 42, 51, 1);
+}
+
+@media (max-width: 768px) {
+  .card__info {
+    grid-column: span 11;
+  }
+
+  .card__slider {
+    grid-column: span 11;
+  }
+
+  .footer__price {
+    grid-column: span 11;
+  }
+
+  .footer__actions {
+    grid-column: span 11;
+    flex-direction: column;
+  }
+}

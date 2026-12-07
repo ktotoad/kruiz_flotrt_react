@@ -1,0 +1,86 @@
+.buyer {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px;
+  border: 1px solid rgba(232, 237, 242, 1);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 1);
+}
+
+.buyer__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.buyer__info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.buyer__dataList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.buyer__data:first-child {
+  grid-column: span 2;
+}
+
+.buyer__infoRow:last-child .buyer__data {
+    grid-column: span 4;
+}
+
+.buyer__data {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.buyer__dataLabel {
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.buyer__dataValue {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .buyer__dataList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .buyer__dataList {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .buyer__data:first-child {
+  grid-column: span 1;
+}
+
+.buyer__infoRow:last-child .buyer__data {
+    grid-column: span 1;
+}
+}
