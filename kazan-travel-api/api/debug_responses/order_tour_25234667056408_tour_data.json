@@ -1,0 +1,60 @@
+{
+  "id": "25234667056408",
+  "name": "Turkey Antalya KZN Тариф «Промо»",
+  "operator": {
+    "id": 25,
+    "name": "FUN&SUN (TUI)"
+  },
+  "date": "08.06.2026",
+  "nights": 7,
+  "flightNights": 0,
+  "price": 107695,
+  "fuelCharge": 14480,
+  "currency": "RUB",
+  "placement": "2 взрослых",
+  "adults": 2,
+  "childs": 0,
+  "meal": {
+    "id": 3,
+    "name": "BB",
+    "fullName": "BB - Только завтрак"
+  },
+  "roomType": "standard",
+  "roomId": 759124,
+  "isCharter": true,
+  "flightPlace": 2,
+  "hotelPlace": 2,
+  "isPromo": true,
+  "hotel": {
+    "id": 65881,
+    "name": "AGON HOTEL",
+    "category": 3,
+    "type": 0,
+    "country": {
+      "id": 4,
+      "name": "Турция"
+    },
+    "region": {
+      "id": 22,
+      "name": "Кемер",
+      "countryId": 4
+    },
+    "subRegion": {
+      "id": 221,
+      "name": "Кемер - центр",
+      "regionId": 22
+    },
+    "rating": 3.5,
+    "common": {
+      "latitude": 36.596409,
+      "longitude": 30.564488
+    }
+  },
+  "departure": {
+    "id": 10,
+    "name": "Казань"
+  },
+  "hotelDescription": "1 250 м&#178;. Отель с сезонным открытым бассейном, рестораном и баром расположен в городе Кемер. Скромные номера с кондиционером и телевизором. Прогулка до моря займет 10-15 минут. Подойдет для экономичной поездки.",
+  "picture": "https://static.tourvisor.ru/hotel_pics/verybig/4/agon-hotel-1209500.jpg",
+  "operatorLink": "https://b2b.fstravel.com/search_tour?STATEINC=18803&TOWNFROMINC=265062&HOTELS=400635&CHECKIN_BEG=20260608&CHECKIN_END=20260608&NIGHTS_FROM=7&NIGHTS_TILL=7&ADULT=2&CHILD=0&DOLOAD=1&utm_source=tourvisor"
+}

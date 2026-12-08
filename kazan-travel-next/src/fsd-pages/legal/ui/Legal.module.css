@@ -1,0 +1,15 @@
+.legal {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.legal__title {
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.legal__text {
+    font-size: 25px;
+    text-align: justify;
+}

@@ -1,0 +1,60 @@
+{
+  "id": "12223439834555",
+  "name": "Antalya (Kazan) Promo Price 2S",
+  "operator": {
+    "id": 12,
+    "name": "Pegas Touristik"
+  },
+  "date": "06.07.2026",
+  "nights": 6,
+  "flightNights": 1,
+  "price": 147493,
+  "fuelCharge": 18656,
+  "currency": "RUB",
+  "placement": "2 взрослых",
+  "adults": 2,
+  "childs": 0,
+  "meal": {
+    "id": 9,
+    "name": "UAI",
+    "fullName": "UAI - Ультра Все Включено"
+  },
+  "roomType": "стандартный номер",
+  "roomId": 796489,
+  "isCharter": true,
+  "flightPlace": 0,
+  "hotelPlace": 2,
+  "isPromo": true,
+  "hotel": {
+    "id": 1046,
+    "name": "ALDER GARDEN HOTEL (EX. ELDAR GARDEN)",
+    "category": 4,
+    "type": 0,
+    "country": {
+      "id": 4,
+      "name": "Турция"
+    },
+    "region": {
+      "id": 22,
+      "name": "Кемер",
+      "countryId": 4
+    },
+    "subRegion": {
+      "id": 220,
+      "name": "Гойнюк",
+      "regionId": 22
+    },
+    "rating": 4.2,
+    "common": {
+      "latitude": 36.659151,
+      "longitude": 30.555041
+    }
+  },
+  "departure": {
+    "id": 10,
+    "name": "Казань"
+  },
+  "hotelDescription": "27 000 м&#178;. Отель находится в курортном поселке Гёйнюк. Предлагает своим гостям размещение в комфортабельных номерах, открытые бассейны для взрослых и детей, мини-клуб, анимационные программы, питание по концепции «ультра все включено».",
+  "picture": "https://static.tourvisor.ru/hotel_pics/verybig/4/belvista-hotel-102212563.jpg",
+  "operatorLink": "https://agency.pegast.ru/PackageBooking/Construct?id=wJxeLyS4Xi%2F3ul4vW0BxJQZpXS%2FRol4vKaReL2KlXi95pl4vmHnPNmu%2FXi9csV4vgI5eL46sXi9rxaAlBlGh0DKwXi%2BcR8QWwLJeL9WzXi8MtV4vQ7ZeL3q3Xi%2BYT8QWtrleLx%2B7Xi9WvF4vjb1eL8S%2BXi%2F7v14vMMFeL3fYXi%2B%2B2V4v"
+}

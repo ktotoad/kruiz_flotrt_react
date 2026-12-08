@@ -1,0 +1,49 @@
+.tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.tabs__list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(243, 247, 250, 1);
+  color: rgba(33, 42, 51, 1);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.tab.active, .tab:hover {
+  background: rgba(33, 42, 51, 1);
+  color: rgba(255, 255, 255, 1);
+  transition: all 0.2s ease-in-out;
+}
+
+.tab__name {
+  padding: 10px 20px;
+  font-style: Bold;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}

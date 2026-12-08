@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install deps (includes devDependencies)
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# Copy sources
+COPY . .
+
+ENV NEXT_TELEMETRY_DISABLED=1
+
+EXPOSE 5173
+
+# Keep nginx proxy_pass unchanged (still points to :5173)
+CMD ["npm", "run", "dev", "--", "-H", "0.0.0.0", "-p", "5173"]
+

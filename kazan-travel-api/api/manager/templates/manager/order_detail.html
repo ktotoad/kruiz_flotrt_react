@@ -1,0 +1,248 @@
+{% extends "manager/base.html" %}
+{% load i18n %}
+
+{% block title %}Заявка #{{ order.id }} — Панель менеджера{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 12px;">
+  <a href="{% url 'manager:tour-order-list' %}" class="btn btn-secondary">&larr; К списку туров</a>
+  <span style="margin-left: 12px;">Заявка #{{ order.id }}</span>
+</div>
+
+<form method="post" action="">
+  {% csrf_token %}
+
+  <div class="card">
+    <h2>Заявка (TourOrder)</h2>
+    <p class="card-block-title">Основные данные заявки: пользователь, даты, статус, способ оформления, выбранные услуги.</p>
+    {{ order_form.non_field_errors }}
+    <div class="form-grid">
+      <div class="form-group">
+        <label>ID</label>
+        <input type="text" value="{{ order.id }}" disabled>
+      </div>
+      {% for field in order_form %}
+        <div class="form-group {% if field.errors %}has-error{% endif %}">
+          {{ field.label_tag }}
+          {{ field }}
+          {{ field.errors }}
+          {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Плательщик (OrderPayer)</h2>
+    <p class="card-block-title">ФИО, контакты и паспортные данные плательщика заказа.</p>
+    {{ payer_form.non_field_errors }}
+    <div class="form-grid">
+      {% for field in payer_form %}
+        <div class="form-group {% if field.errors %}has-error{% endif %}">
+          {{ field.label_tag }}
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Участники (OrderTraveler)</h2>
+    <p class="card-block-title">Участники поездки: порядок, тип (взрослый/ребёнок), ФИО, паспорт, контакты.</p>
+    {{ traveler_formset.management_form }}
+    <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Удалить</th>
+          <th>№</th>
+          <th>Тип</th>
+          <th>Пол</th>
+          <th>Фамилия</th>
+          <th>Имя</th>
+          <th>Дата рожд.</th>
+          <th>Гражданство</th>
+          <th>Телефон</th>
+          <th>Email</th>
+          <th>Адрес</th>
+          <th>Паспорт</th>
+          <th>Выдача</th>
+          <th>Действует до</th>
+          <th>Кем выдан</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for form in traveler_formset %}
+          <tr class="formset-row {% if form.DELETE.value %}delete{% endif %}">
+            <td>{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}{% if form.DELETE %}{{ form.DELETE }}{% endif %}</td>
+            <td>{{ form.position }}</td>
+            <td>{{ form.traveler_type }}</td>
+            <td>{{ form.gender }}</td>
+            <td>{{ form.last_name }}</td>
+            <td>{{ form.first_name }}</td>
+            <td>{{ form.birth_date }}</td>
+            <td>{{ form.citizenship }}</td>
+            <td>{{ form.phone }}</td>
+            <td>{{ form.email }}</td>
+            <td>{{ form.address }}</td>
+            <td>{{ form.passport_series_number }}</td>
+            <td>{{ form.passport_issue_date }}</td>
+            <td>{{ form.passport_valid_until }}</td>
+            <td>{{ form.passport_issued_by }}</td>
+          </tr>
+          {% if form.non_field_errors %}<tr><td colspan="15">{{ form.non_field_errors }}</td></tr>{% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Данные тура (TourOrderDetail)</h2>
+    <p class="card-block-title">Параметры тура: название, отель, регион, дата, ночи, цена, питание, размещение.</p>
+    {{ detail_form.non_field_errors }}
+    <div class="form-grid form-grid-detail">
+      {% for field in detail_form %}
+        <div class="form-group {% if field.name == 'hotel_description' %}form-group-full{% endif %} {% if field.errors %}has-error{% endif %}">
+          {{ field.label_tag }}
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Вариант перелёта (TourOrderFlight)</h2>
+    <p class="card-block-title">Даты и время перелёта туда/обратно, цена и топливный сбор. Ниже — сегменты перелёта.</p>
+    {{ flight_form.non_field_errors }}
+    <div class="form-grid">
+      {% for field in flight_form %}
+        <div class="form-group {% if field.errors %}has-error{% endif %}">
+          {{ field.label_tag }}
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if segment_formset %}
+      <h3 style="margin-top: 20px; font-size: 0.95rem;">Сегменты перелёта (TourOrderFlightSegment)</h3>
+      <p class="card-block-title">Вылет/прилёт по каждому сегменту, маршрут, рейс, авиакомпания, багаж.</p>
+      {{ segment_formset.management_form }}
+      <div class="table-wrap" style="margin-top: 12px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Удалить</th>
+            <th>№</th>
+            <th>Вылет дата</th>
+            <th>Вылет время</th>
+            <th>Прилёт дата</th>
+            <th>Прилёт время</th>
+            <th>Откуда</th>
+            <th>Куда</th>
+            <th>Рейс</th>
+            <th>Авиакомпания</th>
+            <th>Багаж</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for form in segment_formset %}
+            <tr class="formset-row">
+              <td>{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}{% if form.DELETE %}{{ form.DELETE }}{% endif %}</td>
+              <td>{{ form.position }}</td>
+              <td>{{ form.departure_date }}</td>
+              <td>{{ form.departure_time }}</td>
+              <td>{{ form.arrival_date }}</td>
+              <td>{{ form.arrival_time }}</td>
+              <td>{{ form.departure_place }}</td>
+              <td>{{ form.arrival_place }}</td>
+              <td>{{ form.flight_number }}</td>
+              <td>{{ form.company_name }}</td>
+              <td>{{ form.baggage }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      <a href="{% url 'manager:tour-order-list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+  </div>
+</form>
+
+<div class="card">
+  <h2>История (OrderHistory) — только просмотр</h2>
+  <p class="card-block-title">Кто и когда создал или изменил заявку и данные участников.</p>
+  {% if history %}
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Время</th>
+        <th>Кто</th>
+        <th>Действие</th>
+        <th>Участник</th>
+        <th>Изменения</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in history %}
+      <tr>
+        <td>{{ h.at_time|date:"d.m.Y H:i:s" }}</td>
+        <td>{{ h.user.get_username|default:"—" }}</td>
+        <td>{{ h.get_action_display }}</td>
+        <td>{{ h.order_traveler|default:"—" }}</td>
+        <td>{{ h.changes|default:"—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>Нет записей истории.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Оплаты (Payment) — только просмотр</h2>
+  <p class="card-block-title">Платежи по заявке: сумма, статус в шлюзе, даты.</p>
+  {% if payments %}
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>orderNumber</th>
+        <th>Сумма (коп.)</th>
+        <th>orderId в шлюзе</th>
+        <th>Статус в шлюзе</th>
+        <th>Создан</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in payments %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.order_number }}</td>
+        <td>{{ p.amount }}</td>
+        <td>{{ p.gateway_order_id|default:"—" }}</td>
+        <td>{{ p.get_gateway_status_display }}</td>
+        <td>{{ p.created_at|date:"d.m.Y H:i:s" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>Нет оплат.</p>
+  {% endif %}
+</div>
+{% endblock %}

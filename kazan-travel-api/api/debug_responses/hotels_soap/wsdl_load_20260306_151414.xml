@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="shortcut icon" type="image/x-icon" href="https://test.nexta.systems/skins/default/images/favicons/starliner/favicon.ico"/>
+<link rel="icon" type="image/png" href="https://test.nexta.systems/skins/default/images/favicons/starliner/favicon-32x32.png"/>
+<link rel="apple-touch-icon" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon.png"/>
+<link rel="apple-touch-icon" sizes="57x57" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-57x57.png"/>
+<link rel="apple-touch-icon" sizes="72x72" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-72x72.png"/>
+<link rel="apple-touch-icon" sizes="76x76" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-76x76.png"/>
+<link rel="apple-touch-icon" sizes="114x114" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-114x114.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-120x120.png"/>
+<link rel="apple-touch-icon" sizes="144x144" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-144x144.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-180x180.png"/>
+<link rel="apple-touch-icon" sizes="260x260" href="https://test.nexta.systems/skins/default/images/favicons/starliner/apple-touch-icon-260x260.png"/>    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <title>Unknown request method GET / NEXTA</title>
+    <meta http-equiv="Expires" content="0"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Cache-Control" content="no-cache"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <script type="text/javascript" src="https://yandex.st/jquery/1.11.1/jquery.min.js"></script>
+    
+<link rel="stylesheet" href="/assetic/default_common_css.css?v=183051" type="text/css" />
+        <script
+        type="text/javascript">!window.jQuery && document.write(unescape('%3Cscript src="/lib/jQuery/1.11.1/jquery.min.js"%3E%3C/script%3E'))</script>
+    <script type="text/javascript">
+    let REVISION = 183051;
+    let anonim_mode = false; // для просмотра некоторых страниц без авторизации, причём везде false у нас
+    let SUPPORT_PHONES_STR = '';
+    let WEBSOCKET_ENABLED = '';
+
+    let is_login = false;
+    let site_url = 'https://test.nexta.systems';
+    let site_domain = 'test.nexta.systems'.replace(/http(?:|s):\/\//, '');
+    let REQUEST_URI = '';
+    let IMAGES = site_url + '/skins/default/images';
+
+    let language = 'ru';
+    let language_names = {ru: "Русский",en: "English",zh: "中国",ua: "Український",ka: "ქართველი",pl: "Тестовый",az: "Azərbaycan",sw: "Суахили тестовый",uz: "Оʻzbek tili"};
+    let default_lang = 'RU';
+
+    let SKIN = 'default';
+    let PROGRAM_NAME = 'NEXTA';
+    let CLIENTSIDE_LOG_PLUGIN = 0;
+
+    let BROADCAST_DELAY = 10;
+    let BROADCAST_OPTIONS = {};
+    let PROGRAM_LOGOTYPE = 'https://test.nexta.systems/skins/default/images/program_logo/logo_nexta.png';
+
+    let PAGESIZE = 30;
+    let HOTEL_VERSION = 1;
+    let CONFIGTYPE = 'local'
+
+    let LOADER = new Image();
+    /* LOADER.src = IMAGES + '/ajax-loader.gif';
+    let IMG_LOADER = '<img src="' + LOADER.src + '" alt="Загрузка" style="vertical-align:middle"/>'; */
+
+    let LOADER_LIGHT = new Image();
+    /* LOADER_LIGHT.src = IMAGES + '/ajax-loader-light.gif';
+    let IMG_LOADER_LIGHT = '<img src="' + LOADER_LIGHT.src + '" alt="Загрузка" style="vertical-align:middle"/>'; */
+
+    let SPINNER = '<svg class="spinnerUI"><circle class="path" cx="12" cy="12" r="11"/></svg>';
+    let SPINNERSM = '<svg class="spinnerUI spinnerUI-small"><circle class="path" cx="8" cy="8" r="7"/></svg>';
+    let SPINNERWHITE = '<svg class="spinnerUI spinnerUI-white"><circle class="path" cx="12" cy="12" r="11"/></svg>';
+
+    let currencySymbol = '<i class="rub">р.</i>';
+
+    
+    let BACKGROUND_LOGIN = ["\/skins\/default\/images\/bg\/1.jpg","\/skins\/default\/images\/bg\/2.jpg","\/skins\/default\/images\/bg\/3.jpg","\/skins\/default\/images\/bg\/4.jpg","\/skins\/default\/images\/bg\/5.jpg","\/skins\/default\/images\/bg\/6.jpg","\/skins\/default\/images\/bg\/7.jpg","\/skins\/default\/images\/bg\/8.jpg","\/skins\/default\/images\/bg\/9.jpg"];
+    let YANDEX_MAP = true;
+</script>
+    <script type="text/javascript">
+        var companyFilial = 0;
+        var anonim_mode = false;
+    </script>
+    
+<script type="text/javascript" src="/lib/jQuery/jquery-migrate-1.2.1.min.js?v=183051"></script>
+<script type="text/javascript" src="/lib/jQuery/modal/jquery.impromptu.js?v=183051"></script>
+<script type="text/javascript" src="/modules/logs/scripts/html2canvas.js?v=183051"></script>
+<script type="text/javascript" src="/modules/logs/scripts/capture.js?v=183051"></script>
+<script type="text/javascript" src="/assetic/default_common_js.js?v=183051"></script><script type="text/javascript" src="/assetic/default_common_js__WEBSOCKET_ENABLED_.js"></script>
+    <script type="text/javascript" src="/lib/jQuery/modal/jquery.impromptu.js"></script>
+
+</head>
+<body class="theme-default" style="background: #fff;">
+
+            <div class="error-page-container d-flex align-items-center py-3 h-100">
+            <div class="container d-flex align-items-center h-100">
+                <div class="error-page d-flex align-items-center bg-transparent w-100 h-100">
+                    <div class="error-page__ico d-flex justify-content-center">
+                        <div class="mascot">
+                            <img src="https://test.nexta.systems/skins/default/images/bg/errors/hmm.png" alt=""/>
+                        </div>
+                    </div>
+                    <div class="error-page__desc d-flex align-content-center">
+                        <div class="error-code">ошибка 0</div>
+                        <h1>Все ошибаются. <br/>Ведь даже на карандашах есть ластики.</h1>
+                        <p>Unknown request method GET</p>
+                        <div class="buttons">
+                                                            <a href="/" class="btn btn-default btn-lg">На главную</a>
+                                                        <input type="button" class="btn btn-default btn-lg support-window-button"
+                                   value="Сообщить в поддержку">
+                        </div>
+                    </div>
+                                            <div class="debug-panel mt-4">
+                            <p>File:</p>
+                            <pre>/var/www/jenkins/workspace/test.nexta.systems/system/Router.php:91</pre>
+                                                        <p>Trace:</p>
+                            <pre>#0 /var/www/jenkins/workspace/test.nexta.systems/system/Registry.php(1011): Router->delegate()
+#1 /var/www/jenkins/workspace/test.nexta.systems/index.php(52): Registry->run()
+#2 {main}</pre>
+                                                                                                <br>
+                                    <h2 class="alert alert- text-break">0                                        . Unknown request method GET</h2>
+                                    <p>File:</p>
+                                    <pre>/var/www/jenkins/workspace/test.nexta.systems/controllers/Api.php:150</pre>
+                                                                        <p>Trace:</p>
+                                    <pre>#0 /var/www/jenkins/workspace/test.nexta.systems/controllers/Api.php(89): Api->connectSoap()
+#1 /var/www/jenkins/workspace/test.nexta.systems/system/Router.php(76): Api->connect()
+#2 /var/www/jenkins/workspace/test.nexta.systems/system/Registry.php(1011): Router->delegate()
+#3 /var/www/jenkins/workspace/test.nexta.systems/index.php(52): Registry->run()
+#4 {main}</pre>
+                                                                                    </div>
+                                    </div>
+            </div>
+        </div>
+    </body>
+</html>

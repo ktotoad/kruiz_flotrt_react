@@ -1,0 +1,459 @@
+{
+  "flights": [
+    {
+      "forward": [
+        {
+          "number": "SU000",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "06.06.2026",
+            "time": "00:00",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": ""
+            }
+          },
+          "arrival": {
+            "date": "06.06.2026",
+            "time": "00:00",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": ""
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "SU000",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "13.06.2026",
+            "time": "00:00",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": ""
+            }
+          },
+          "arrival": {
+            "date": "13.06.2026",
+            "time": "00:00",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": ""
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "06.06.2026",
+      "dateBackward": "13.06.2026",
+      "price": {
+        "value": 97972,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 0,
+        "currency": "RUB"
+      },
+      "isDefault": true
+    },
+    {
+      "forward": [
+        {
+          "number": "SU794",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "06.06.2026",
+            "time": "11:20",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "06.06.2026",
+            "time": "16:10",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "SU795",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "13.06.2026",
+            "time": "05:50",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "13.06.2026",
+            "time": "10:10",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "06.06.2026",
+      "dateBackward": "13.06.2026",
+      "price": {
+        "value": 113132,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 0,
+        "currency": "RUB"
+      },
+      "isDefault": false
+    },
+    {
+      "forward": [
+        {
+          "number": "SU794",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "06.06.2026",
+            "time": "11:20",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "06.06.2026",
+            "time": "16:10",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "SU745",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "13.06.2026",
+            "time": "22:25",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "14.06.2026",
+            "time": "03:10 +1",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "06.06.2026",
+      "dateBackward": "13.06.2026",
+      "price": {
+        "value": 113132,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 0,
+        "currency": "RUB"
+      },
+      "isDefault": false
+    },
+    {
+      "forward": [
+        {
+          "number": "SU744",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "06.06.2026",
+            "time": "16:50",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "06.06.2026",
+            "time": "21:30",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "SU795",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "13.06.2026",
+            "time": "05:50",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "13.06.2026",
+            "time": "10:10",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "06.06.2026",
+      "dateBackward": "13.06.2026",
+      "price": {
+        "value": 113132,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 0,
+        "currency": "RUB"
+      },
+      "isDefault": false
+    },
+    {
+      "forward": [
+        {
+          "number": "SU744",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "06.06.2026",
+            "time": "16:50",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "06.06.2026",
+            "time": "21:30",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "SU745",
+          "company": {
+            "id": "SU",
+            "name": "Аэрофлот",
+            "thumb": "https://tourvisor.ru/pics/aircompany/SU.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/SU.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "13.06.2026",
+            "time": "22:25",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "14.06.2026",
+            "time": "03:10 +1",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "06.06.2026",
+      "dateBackward": "13.06.2026",
+      "price": {
+        "value": 113132,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 0,
+        "currency": "RUB"
+      },
+      "isDefault": false
+    }
+  ],
+  "info": {
+    "surcharges": null,
+    "flags": {
+      "noTransfer": true,
+      "noInsurance": true,
+      "noFlight": false,
+      "noMeal": false
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,10 @@
+/**
+ * Минимальный слой для Next.js: не задаём шрифты/цвета body (это делает style.css).
+ * Tailwind подключается в @/shared/styles/fonts.css.
+ */
+
+/* lightgallery css можно подключать только из глобального слоя,
+ * иначе Next падает на импорте css внутри клиентского компонента. */
+@import "lightgallery/css/lightgallery.css";
+@import "lightgallery/css/lg-zoom.css";
+@import "lightgallery/css/lg-thumbnail.css";

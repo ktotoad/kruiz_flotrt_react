@@ -1,0 +1,115 @@
+{
+  "flights": [
+    {
+      "forward": [
+        {
+          "number": "ZF3015",
+          "company": {
+            "id": "ZF",
+            "name": "Azur Air",
+            "thumb": "https://tourvisor.ru/pics/aircompany/ZF.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/ZF.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "08.06.2026",
+            "time": "13:45",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "08.06.2026",
+            "time": "18:30",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": [
+            {
+              "name": "Топливный сбор: Топливный сбор Туда Azur Air",
+              "amount": 80,
+              "currency": "EUR"
+            }
+          ],
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "ZF3016",
+          "company": {
+            "id": "ZF",
+            "name": "Azur Air",
+            "thumb": "https://tourvisor.ru/pics/aircompany/ZF.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/ZF.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "15.06.2026",
+            "time": "07:20",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "15.06.2026",
+            "time": "11:45",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": [
+            {
+              "name": "Топливный сбор: Топливный сбор Обратно Azur Air",
+              "amount": 80,
+              "currency": "EUR"
+            }
+          ],
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "08.06.2026",
+      "dateBackward": "15.06.2026",
+      "price": {
+        "value": 107695,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 14480,
+        "currency": "RUB"
+      },
+      "isDefault": true
+    }
+  ],
+  "info": {
+    "surcharges": null,
+    "flags": {
+      "noTransfer": false,
+      "noInsurance": false,
+      "noFlight": false,
+      "noMeal": false
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,98 @@
+.buy__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info__wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.room__price {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.room__price_value {
+  color: #212a33;
+  font-weight: 500;
+  font-style: Black;
+  font-size: 24px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: right;
+}
+
+.room__price_text {
+  color: #212a33;
+  font-weight: 500;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.guarantee {
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 1);
+}
+
+.guarantee__text {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.price__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.price {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(33, 42, 51, 0.08);
+}
+
+.price__name {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.price__value {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: right;
+}

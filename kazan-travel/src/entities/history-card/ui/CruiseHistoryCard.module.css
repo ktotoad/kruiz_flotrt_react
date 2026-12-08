@@ -1,0 +1,12 @@
+/* Бейдж «N дн.» — шире и с большим горизонтальным паддингом, без переноса текста */
+.durationBadge {
+  flex-shrink: 0;
+  min-width: max-content;
+  padding: 5px 16px;
+  box-sizing: border-box;
+}
+
+.durationBadge__text {
+  white-space: nowrap;
+  line-height: 1.2;
+}

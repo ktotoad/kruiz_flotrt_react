@@ -1,0 +1,153 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  
+  gap: 12px;
+}
+
+.title {
+    max-width: 90%;
+  font-size: clamp(24px, 5vw, 36px);
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: left;
+  margin: 0;
+}
+
+.ratingBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #212a33;
+  border-radius: 10px;
+  color: white;
+  font-size: clamp(12px, 2vw, 14px);
+  font-weight: bold;
+}
+
+.starIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.ratingValue {
+  line-height: 1;
+}
+
+.detailsGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.infoGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.5vw, 16px);
+}
+
+.ratingInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ratingMark {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #212a33;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.ratingIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.ratingValueSmall {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ratingCount {
+  font-size: 13px;
+  color: #adb7c0;
+  font-weight: 500;
+}
+
+.addressBadge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  background: #f3f7fa;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #212a33;
+  font-weight: 500;
+}
+
+.locationIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.addressText {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.separator {
+  font-size: 10px;
+  font-weight: bold;
+  color: #adb7c0;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+
+}
+
+@media (max-width: 576px) {
+  /* .titleGroup {
+    flex-direction: column;
+    align-items: flex-start;
+  } */
+  .title {
+    font-size: 22px;
+  }
+
+  .detailsGroup {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actionButtons {
+    margin-left: 0;
+    margin-top: 12px;
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "13222704695939",
+  "name": "Moscow Nha Trang PROMO",
+  "operator": {
+    "id": 13,
+    "name": "Anex"
+  },
+  "date": "19.07.2026",
+  "nights": 7,
+  "flightNights": 0,
+  "price": 220323,
+  "fuelCharge": 12461,
+  "currency": "RUB",
+  "placement": "2 взрослых",
+  "adults": 2,
+  "childs": 0,
+  "meal": {
+    "id": 3,
+    "name": "BB",
+    "fullName": "BB - Только завтрак"
+  },
+  "roomType": "superior twin (no window)",
+  "roomId": 2331323,
+  "isCharter": true,
+  "flightPlace": 2,
+  "hotelPlace": 1,
+  "isPromo": true,
+  "hotel": {
+    "id": 64769,
+    "name": "EMERALD BAY HOTEL & SPA",
+    "category": 4,
+    "type": 0,
+    "country": {
+      "id": 16,
+      "name": "Вьетнам"
+    },
+    "region": {
+      "id": 87,
+      "name": "Нячанг",
+      "countryId": 16
+    },
+    "subRegion": {
+      "id": 570,
+      "name": "Нячанг - центр",
+      "regionId": 87
+    },
+    "rating": 4.5,
+    "common": {
+      "latitude": 12.2260373,
+      "longitude": 109.1999402
+    }
+  },
+  "departure": {
+    "id": 1,
+    "name": "Москва"
+  },
+  "hotelDescription": "13 000 м&#178;. Спа-отель в городе Нячанг, рядом с Центром парусного спорта. Все номера были спроектированы в различном дизайнерском решении на любой вкус, оснащены необходимыми удобствами. Для гостей работает ресторан азиатской кухни.",
+  "picture": "https://static.tourvisor.ru/hotel_pics/verybig/16/64769-51918701.jpg",
+  "operatorLink": "https://agent.anextour.ru/search/tour?ADULT=2&CHECKIN_BEG=20260719&CHECKIN_END=20260719&CHILD=0&CURRENCY=1&FILTER=1&FREIGHT=1&MOMENT_CONFIRM=0&NIGHTMIN=7&NIGHTMAX=7&COMFORTABLE_SEATS=0&COSTMAX=&COSTMIN=&PARTITION_PRICE=&PRICE_PAGE=1&RECONPAGE=200&REGULAR=True&SORT_TYPE=0&STATEINC=166&THE_BEST_AT_TOP=True&WITHOUT_PROMO=0&CHARTER=True&HOTELLIST=22727&TOWNFROM=moskva"
+}

@@ -1,0 +1,57 @@
+{% extends "manager/base.html" %}
+
+{% block title %}Туры — Панель менеджера{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Туры</h2>
+  <p class="card-block-title">Список заявок на туры: ID, тур, пользователь, статус, даты.</p>
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>tour_id</th>
+        <th>Пользователь</th>
+        <th>Обновил</th>
+        <th>Статус</th>
+        <th>Дата туда</th>
+        <th>Дата обратно</th>
+        <th>Создан</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td><a href="{% url 'manager:tour-order-detail' order.pk %}">{{ order.id }}</a></td>
+        <td>{{ order.tour_id }}</td>
+        <td>{{ order.user.get_username|default:order.user_id }}</td>
+        <td>{{ order.updated_by.get_username|default:"—" }}</td>
+        <td>{{ order.get_status_display }}</td>
+        <td>{{ order.date_departure|date:"d.m.Y"|default:"—" }}</td>
+        <td>{{ order.date_return|date:"d.m.Y"|default:"—" }}</td>
+        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="8" style="text-align: center; padding: 24px;">Нет заявок.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}
+  <div class="form-actions" style="margin-top: 16px;">
+    {% if page_obj.has_previous %}
+      <a class="btn btn-secondary" href="?page=1">Первая</a>
+      <a class="btn btn-secondary" href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+    <span style="align-self: center;">Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a class="btn btn-secondary" href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+      <a class="btn btn-secondary" href="?page={{ page_obj.paginator.num_pages }}">Последняя</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,6402 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+      "title": "API агента Biletion",
+      "description": "<img src='/images/biletion_saas_main_flow.png'>",
+      "version": "1.0"
+    },
+    "paths": {
+      "/api/Auth/login": {
+        "post": {
+          "tags": [
+            "Аутентификация"
+          ],
+          "summary": "Аутентификация и генерация JWT токена",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "description": "Данные для входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialsModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/U1JsonWebToken"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Auth/tokens/{token}/refresh": {
+        "post": {
+          "tags": [
+            "Аутентификация"
+          ],
+          "summary": "Обновление JWT токена с помощью Refresh токена",
+          "parameters": [
+            {
+              "name": "token",
+              "in": "path",
+              "description": "Refresh токен",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/U1JsonWebToken"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Auth/tokens/{token}/revoke": {
+        "post": {
+          "tags": [
+            "Аутентификация"
+          ],
+          "summary": "Отзыв Refresh токена",
+          "parameters": [
+            {
+              "name": "token",
+              "in": "path",
+              "description": "Refresh токен",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EmptyResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Balance": {
+        "get": {
+          "tags": [
+            "Баланс"
+          ],
+          "summary": "Получение баланса",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BalanceResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Balance/history": {
+        "get": {
+          "tags": [
+            "Баланс"
+          ],
+          "summary": "Получение истории баланса",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AgentBalanceMovementModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Citizenships": {
+        "get": {
+          "tags": [
+            "Справочник гражданств"
+          ],
+          "summary": "Получение списка гражданств",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CitizenshipSimpleDictionaryListModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/IdentityDocuments": {
+        "get": {
+          "tags": [
+            "Справочник удостоверений личности"
+          ],
+          "summary": "Получение списка удостоверений личности",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/IdentityDocumentSimpleDictionaryListModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Localities": {
+        "get": {
+          "tags": [
+            "Справочник населенных пунктов"
+          ],
+          "summary": "Получение списка населенных пунктов",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LocalityListModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/List": {
+        "get": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Получение списка заявок",
+          "parameters": [
+            {
+              "name": "DateFrom",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "DateTo",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "StateIds",
+              "in": "query",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerOrderListModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/Get/{id}": {
+        "get": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Получение детализированной заявки",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "description": "Идентификатор заявки",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerOrderGetModel"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/GetEstimatedTravelTime/{tripId}/{departureStopId}/{arrivalStopId}": {
+        "get": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Получение примерного времени пути на промежутке рейса",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EstimatedTravelTimeModel"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/Create": {
+        "post": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Создание заявки",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "description": "Заявка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPassengerOrderEditModel"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerOrderGetModel"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/Cancel/{orderId}": {
+        "post": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Отмена заявки",
+          "parameters": [
+            {
+              "name": "orderId",
+              "in": "path",
+              "description": "Идентификатор заявки",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/GetEstimatedSumForOrderByFilter/{tripId}": {
+        "post": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Получение суммы стоимости заявки по фильтру",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "description": "Информация о пассажирах",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimatedPriceOrderModelByFilter"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PriceModel"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Orders/GetEstimatedSumForOrderByBirthdays/{tripId}": {
+        "post": {
+          "tags": [
+            "Заявки"
+          ],
+          "summary": "Получение суммы стоимости заявки",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "description": "Информация о пассажирах",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimatedPriceOrderModelByBirthdays"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PriceModelByBirthdays"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Payments/ConfirmPaymentForOrder/{id}": {
+        "post": {
+          "tags": [
+            "Оплаты"
+          ],
+          "summary": "Подтверждение оплаты",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "description": "Идентификатор заявки",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ResultResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/RouteStops/{tripId}": {
+        "get": {
+          "tags": [
+            "Справочник остановок рейса"
+          ],
+          "summary": "Получение остановок рейса",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "query",
+              "description": "Идентификатор остановки отправления",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "query",
+              "description": "Идентификатор остановки назначения",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerRouteStopListModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Sex": {
+        "get": {
+          "tags": [
+            "Справочник полов"
+          ],
+          "summary": "Получение списка полов",
+          "parameters": [
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SexEnumItem"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/Search": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Поиск рейсов",
+          "parameters": [
+            {
+              "name": "SearchType",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "$ref": "#/components/schemas/SearchType"
+              }
+            },
+            {
+              "name": "SortBy",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "$ref": "#/components/schemas/SortBy"
+              }
+            },
+            {
+              "name": "TimeFrom",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "BusStopFromId",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "BusStopToId",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "TimeTo",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "RegistrationPlace",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "$ref": "#/components/schemas/UserRegistrationPlace"
+              }
+            },
+            {
+              "name": "StoreStatistics",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "IsNearestSearch",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "TripType",
+              "in": "query",
+              "description": "Тип рейса",
+              "schema": {
+                "$ref": "#/components/schemas/TripType"
+              }
+            },
+            {
+              "name": "LocalityFromId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "LocalityToId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "DateFrom",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "DateTo",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "PassengersCount",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "LuggageCount",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "AdultsCount",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "ChildrenAges",
+              "in": "query",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            {
+              "name": "IsAnonymousTicketSearch",
+              "in": "query",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "OriginCompanyId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerTripListModelPaginatedListResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/Get/{id}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Получение рейса",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "SearchType",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "$ref": "#/components/schemas/SearchType"
+              }
+            },
+            {
+              "name": "SortBy",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "$ref": "#/components/schemas/SortBy"
+              }
+            },
+            {
+              "name": "TimeFrom",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "BusStopFromId",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "BusStopToId",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "TimeTo",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "RegistrationPlace",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "$ref": "#/components/schemas/UserRegistrationPlace"
+              }
+            },
+            {
+              "name": "StoreStatistics",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "IsNearestSearch",
+              "in": "query",
+              "description": "Передавать не нужно",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "TripType",
+              "in": "query",
+              "description": "Тип рейса",
+              "schema": {
+                "$ref": "#/components/schemas/TripType"
+              }
+            },
+            {
+              "name": "LocalityFromId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "LocalityToId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "DateFrom",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "DateTo",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "PassengersCount",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "LuggageCount",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "AdultsCount",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "ChildrenAges",
+              "in": "query",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            {
+              "name": "IsAnonymousTicketSearch",
+              "in": "query",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "OriginCompanyId",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerTripGetModel"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/GetMaxPassengerCount/{tripId}/{departureStopId}/{arrivalStopId}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Получение максимального кол-ва пассажирских мест на промежутке рейса",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MaxPassengerCountResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/GetMaxLuggageCount/{tripId}/{departureStopId}/{arrivalStopId}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Получение максимального кол-ва багажных мест на промежутке рейса",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "path",
+              "description": "Идентификатор рейса",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MaxLuggageCountResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/GetLayout/{tripId}/{departureStopId}/{arrivalStopId}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Получение схемы мест рейса",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "query",
+              "description": "Идентификатор рейса",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "tripId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PassengerTripSeatingListModel"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/SetSeatReserved/{tripId}/{departureStopId}/{arrivalStopId}/{seatId}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Забронировать место",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "query",
+              "description": "Идентификатор рейса",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "seatId",
+              "in": "path",
+              "description": "Идентификатор места",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "tripId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EmptyResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/UnsetSeatReserved/{tripId}/{departureStopId}/{arrivalStopId}/{seatId}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Снять бронирование места",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "query",
+              "description": "Идентификатор рейса",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "seatId",
+              "in": "path",
+              "description": "Идентификатор места",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "tripId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EmptyResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/Trips/CheckSeatIsReserved/{tripId}/{departureStopId}/{arrivalStopId}/{seatId}": {
+        "get": {
+          "tags": [
+            "Рейсы"
+          ],
+          "summary": "Проверка на занятость места",
+          "parameters": [
+            {
+              "name": "tripId",
+              "in": "query",
+              "description": "Идентификатор рейса",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "seatId",
+              "in": "path",
+              "description": "Идентификатор места",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "departureStopId",
+              "in": "path",
+              "description": "Идентификатор остановки отправления",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "arrivalStopId",
+              "in": "path",
+              "description": "Идентификатор остановки назначения",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "tripId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "companyId",
+              "in": "header",
+              "description": "Идентификатор компании",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Операция успешно выполнена",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/IsReservedResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Некорректный запрос",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Не найдено",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Внутренняя ошибка сервера",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProblemDetails"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "AgentBalanceMovementModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "orderId": {
+              "type": "string",
+              "nullable": true
+            },
+            "originCompanyId": {
+              "type": "string",
+              "nullable": true
+            },
+            "tripId": {
+              "type": "string",
+              "nullable": true
+            },
+            "operationReason": {
+              "$ref": "#/components/schemas/ClientBalanceOperationReason"
+            },
+            "operationReasonName": {
+              "type": "string",
+              "nullable": true,
+              "readOnly": true
+            },
+            "externalComment": {
+              "type": "string",
+              "nullable": true
+            },
+            "agentOperationType": {
+              "$ref": "#/components/schemas/ClientBalanceOperationType"
+            },
+            "agentOperationTypeName": {
+              "type": "string",
+              "nullable": true,
+              "readOnly": true
+            },
+            "agentAmount": {
+              "type": "number",
+              "format": "double"
+            },
+            "agentTotalAmount": {
+              "type": "number",
+              "format": "double"
+            },
+            "agentAmountAfterTransaction": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        },
+        "AgentBalanceMovementModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AgentBalanceMovementModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "AgentEstimatedPricePassengerRequestModel": {
+          "type": "object",
+          "properties": {
+            "birthday": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "isSendInfo": {
+              "type": "boolean"
+            },
+            "useLoyaltyPoints": {
+              "type": "boolean"
+            },
+            "useBalance": {
+              "type": "boolean"
+            },
+            "luggages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/LuggageRequestModel"
+              },
+              "nullable": true
+            },
+            "seatId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "lastName": {
+              "type": "string",
+              "nullable": true
+            },
+            "firstName": {
+              "type": "string",
+              "nullable": true
+            },
+            "patronymic": {
+              "type": "string",
+              "nullable": true
+            },
+            "email": {
+              "type": "string",
+              "nullable": true
+            },
+            "phoneNumber": {
+              "type": "string",
+              "nullable": true
+            },
+            "sex": {
+              "$ref": "#/components/schemas/Sex"
+            },
+            "citizenshipId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentTypeId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentSeries": {
+              "type": "string",
+              "nullable": true
+            },
+            "identityDocumentNumber": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "AgentPassengerOrderEditModel": {
+          "type": "object",
+          "properties": {
+            "tripId": {
+              "type": "string",
+              "description": "Рейс",
+              "nullable": true
+            },
+            "busStopFromId": {
+              "type": "integer",
+              "description": "Откуда",
+              "format": "int64",
+              "nullable": true
+            },
+            "busStopToId": {
+              "type": "integer",
+              "description": "Куда",
+              "format": "int64",
+              "nullable": true
+            },
+            "orderOwnerEmail": {
+              "type": "string",
+              "description": "Электронная почта владельца заявки",
+              "nullable": true
+            },
+            "orderOwnerPhoneNumber": {
+              "type": "string",
+              "description": "Номер владельца заявки",
+              "nullable": true
+            },
+            "orderOwnerLastname": {
+              "type": "string",
+              "description": "Фамилия владельца заявки",
+              "nullable": true
+            },
+            "orderOwnerFirstname": {
+              "type": "string",
+              "description": "Имя владельца заявки",
+              "nullable": true
+            },
+            "orderOwnerPatronymic": {
+              "type": "string",
+              "description": "Отчество владельца заявки",
+              "nullable": true
+            },
+            "useLoyaltyPoints": {
+              "type": "boolean",
+              "description": "Оплата баллами"
+            },
+            "useBalance": {
+              "type": "boolean",
+              "description": "Оплата балансом"
+            },
+            "balanceToSpent": {
+              "type": "number",
+              "description": "Баланс",
+              "format": "double",
+              "nullable": true
+            },
+            "passengers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AgentEstimatedPricePassengerRequestModel"
+              },
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "description": "Объект создания заявки"
+        },
+        "ApplicationUser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "nullable": true
+            },
+            "userName": {
+              "type": "string",
+              "nullable": true
+            },
+            "email": {
+              "type": "string",
+              "nullable": true
+            },
+            "firstName": {
+              "type": "string",
+              "nullable": true
+            },
+            "lastName": {
+              "type": "string",
+              "nullable": true
+            },
+            "patronymic": {
+              "type": "string",
+              "nullable": true
+            },
+            "displayName": {
+              "type": "string",
+              "nullable": true
+            },
+            "display": {
+              "type": "string",
+              "nullable": true,
+              "readOnly": true
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "phoneNumber": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "AvailableLuggageTypeModel": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "typeId": {
+              "$ref": "#/components/schemas/PackageTypeEnum"
+            }
+          },
+          "additionalProperties": false
+        },
+        "BalanceResponse": {
+          "type": "object",
+          "properties": {
+            "balance": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        },
+        "BenefitDocument": {
+          "required": [
+            "authorOfRecentChanges",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "iconName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "Citizenship": {
+          "required": [
+            "authorOfRecentChanges",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "iconName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "CitizenshipSimpleDictionaryListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "iconName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "CitizenshipSimpleDictionaryListModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CitizenshipSimpleDictionaryListModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "Client": {
+          "required": [
+            "authorOfRecentChanges",
+            "firstName",
+            "lastName"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "firstName": {
+              "minLength": 1,
+              "type": "string",
+              "description": "Имя"
+            },
+            "lastName": {
+              "minLength": 1,
+              "type": "string",
+              "description": "Фамилия"
+            },
+            "middleName": {
+              "type": "string",
+              "description": "Отчество",
+              "nullable": true
+            },
+            "email": {
+              "type": "string",
+              "description": "Электронная почта",
+              "nullable": true
+            },
+            "birthday": {
+              "type": "string",
+              "description": "Дата рождения",
+              "format": "date-time",
+              "nullable": true
+            },
+            "sex": {
+              "$ref": "#/components/schemas/Sex"
+            },
+            "comment": {
+              "type": "string",
+              "description": "Комментарий",
+              "nullable": true
+            },
+            "isBlacklisted": {
+              "type": "boolean",
+              "description": "В черном списке?"
+            },
+            "registrationDate": {
+              "type": "string",
+              "description": "Дата регистрации",
+              "format": "date-time"
+            },
+            "password": {
+              "maxLength": 32,
+              "type": "string",
+              "description": "Пароль",
+              "nullable": true
+            },
+            "citizenship": {
+              "$ref": "#/components/schemas/Citizenship"
+            },
+            "citizenshipId": {
+              "type": "integer",
+              "description": "Гражданство",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentType": {
+              "$ref": "#/components/schemas/IdentityDocument"
+            },
+            "identityDocumentTypeId": {
+              "type": "integer",
+              "description": "Тип документов удостоверяющих личность",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentSeries": {
+              "type": "string",
+              "description": "Серия документов удостоверяющих личность",
+              "nullable": true
+            },
+            "identityDocumentNumber": {
+              "type": "string",
+              "description": "Номер документа удостоверяющего личность",
+              "nullable": true
+            },
+            "birthPlace": {
+              "type": "string",
+              "description": "Место рождения",
+              "nullable": true
+            },
+            "isChild": {
+              "type": "boolean",
+              "description": "Является ребёнком"
+            },
+            "isDeleted": {
+              "type": "boolean"
+            },
+            "phoneNumbers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ClientPhoneNumber"
+              },
+              "description": "Телефоны клиента",
+              "nullable": true
+            },
+            "benefitDocuments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ClientBenefitDocument"
+              },
+              "description": "Льготные документы клиента",
+              "nullable": true
+            },
+            "addresses": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ClientAddress"
+              },
+              "description": "Адреса клиента",
+              "nullable": true
+            },
+            "user": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "userId": {
+              "type": "string",
+              "nullable": true
+            },
+            "loyaltyPoints": {
+              "type": "integer",
+              "description": "Баллы лояльности",
+              "format": "int32"
+            },
+            "balance": {
+              "type": "number",
+              "description": "Баланс",
+              "format": "double"
+            },
+            "smsNotificationsEnabled": {
+              "type": "boolean",
+              "description": "Уведомления по СМС"
+            },
+            "emailNotificationsEnabled": {
+              "type": "boolean",
+              "description": "Уведомления по Email"
+            },
+            "pushNotificationsEnabled": {
+              "type": "boolean",
+              "description": "PUSH уведомления"
+            },
+            "outerId": {
+              "type": "string",
+              "description": "Id в бд заказчика",
+              "format": "uuid",
+              "nullable": true
+            },
+            "oldPassword": {
+              "type": "string",
+              "description": "Старый пароль",
+              "nullable": true
+            },
+            "ageRange": {
+              "$ref": "#/components/schemas/PassengerAgeRangeType"
+            },
+            "badCancellationCounter": {
+              "type": "integer",
+              "description": "Счетчик плохих отмен",
+              "format": "int32"
+            },
+            "isDisallowedToPayInCash": {
+              "type": "boolean",
+              "description": "Клиент может оплатить только онлайн",
+              "readOnly": true
+            },
+            "registrationPlace": {
+              "$ref": "#/components/schemas/UserRegistrationPlace"
+            },
+            "authorOfRecentChangesId": {
+              "type": "string",
+              "nullable": true
+            },
+            "agentId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "description": "Клиент"
+        },
+        "ClientAddress": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "client": {
+              "$ref": "#/components/schemas/Client"
+            },
+            "city": {
+              "$ref": "#/components/schemas/Locality"
+            },
+            "street": {
+              "$ref": "#/components/schemas/Street"
+            },
+            "housing": {
+              "type": "string",
+              "description": "дом",
+              "nullable": true
+            },
+            "building": {
+              "type": "string",
+              "description": "Корпус",
+              "nullable": true
+            },
+            "apartment": {
+              "type": "string",
+              "description": "Квартира",
+              "nullable": true
+            },
+            "porch": {
+              "type": "string",
+              "description": "Подъезд",
+              "nullable": true
+            },
+            "doorCode": {
+              "type": "string",
+              "description": "Код домофона",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "description": "Адрес"
+        },
+        "ClientBalanceOperationReason": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "ClientBalanceOperationType": {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "ClientBenefitDocument": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "client": {
+              "$ref": "#/components/schemas/Client"
+            },
+            "type": {
+              "$ref": "#/components/schemas/BenefitDocument"
+            },
+            "number": {
+              "type": "string",
+              "description": "номер",
+              "nullable": true
+            },
+            "validFromDate": {
+              "type": "string",
+              "description": "Действителен с",
+              "format": "date-time"
+            },
+            "validUntilDate": {
+              "type": "string",
+              "description": "Действителен до",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Льготный документ"
+        },
+        "ClientBenefitDocumentListModel": {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "integer",
+              "description": "Клиент",
+              "format": "int64"
+            },
+            "typeId": {
+              "type": "integer",
+              "description": "Тип документа",
+              "format": "int64"
+            },
+            "number": {
+              "type": "string",
+              "description": "номер",
+              "nullable": true
+            },
+            "validFromDate": {
+              "type": "string",
+              "description": "Действителен с",
+              "format": "date-time"
+            },
+            "validUntilDate": {
+              "type": "string",
+              "description": "Действителен до",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "integer",
+              "description": "Идентификатор",
+              "format": "int64"
+            },
+            "client": {
+              "type": "string",
+              "description": "Клиент",
+              "nullable": true
+            },
+            "type": {
+              "type": "string",
+              "description": "Тип документа",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ClientPhoneNumber": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "client": {
+              "$ref": "#/components/schemas/Client"
+            },
+            "type": {
+              "$ref": "#/components/schemas/PhoneType"
+            },
+            "number": {
+              "type": "string",
+              "description": "Номер телефона",
+              "nullable": true
+            },
+            "isDefault": {
+              "type": "boolean",
+              "description": "По умолчанию"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Адрес"
+        },
+        "Coordinates": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "format": "double"
+            },
+            "longitude": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        },
+        "Country": {
+          "required": [
+            "authorOfRecentChanges",
+            "currency",
+            "name",
+            "shortCode"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "shortCode": {
+              "minLength": 1,
+              "type": "string",
+              "description": "Трехсимвольный короткий код страны (RUS, USA и тд)"
+            },
+            "phoneCode": {
+              "type": "string",
+              "description": "Телефонный код страны",
+              "nullable": true
+            },
+            "currency": {
+              "$ref": "#/components/schemas/Currency"
+            },
+            "cities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Locality"
+              },
+              "description": "Города",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "description": "Страна"
+        },
+        "CredentialsModel": {
+          "type": "object",
+          "properties": {
+            "userName": {
+              "type": "string",
+              "nullable": true
+            },
+            "password": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "Currency": {
+          "required": [
+            "authorOfRecentChanges",
+            "isDefault",
+            "name",
+            "shortName"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "shortName": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "currencyCode": {
+              "type": "string",
+              "nullable": true
+            },
+            "isDefault": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "Direction": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "District": {
+          "required": [
+            "authorOfRecentChanges",
+            "city",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "city": {
+              "$ref": "#/components/schemas/Locality"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Район"
+        },
+        "DriverLuggageModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Id",
+              "format": "int64"
+            },
+            "order": {
+              "type": "string",
+              "description": "Заказ",
+              "nullable": true
+            },
+            "orderId": {
+              "type": "string",
+              "nullable": true
+            },
+            "passenger": {
+              "type": "string",
+              "description": "Пассажир",
+              "nullable": true
+            },
+            "passengerId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "tariff": {
+              "type": "string",
+              "description": "Тариф",
+              "nullable": true
+            },
+            "tariffId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "packageType": {
+              "type": "string",
+              "description": "Тип посылки",
+              "nullable": true
+            },
+            "packageTypeId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "description": {
+              "type": "string",
+              "description": "Описание",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "DriverPassengerListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Идентификатор",
+              "format": "int64"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Сумма",
+              "format": "currency"
+            },
+            "isPaid": {
+              "type": "boolean",
+              "description": "Оплачено?"
+            },
+            "isFreeTrip": {
+              "type": "boolean",
+              "description": "Бесплатная поездка"
+            },
+            "isSeated": {
+              "type": "boolean",
+              "description": "Прибыл на посадку"
+            },
+            "status": {
+              "$ref": "#/components/schemas/PassengerStatus"
+            },
+            "fullName": {
+              "type": "string",
+              "description": "Клиент",
+              "nullable": true
+            },
+            "shortName": {
+              "type": "string",
+              "description": "Клиент",
+              "nullable": true
+            },
+            "isChild": {
+              "type": "boolean",
+              "description": "Является ребёнком"
+            },
+            "tariff": {
+              "type": "string",
+              "description": "Тариф",
+              "nullable": true
+            },
+            "seating": {
+              "type": "string",
+              "description": "Место",
+              "nullable": true
+            },
+            "paidAmount": {
+              "type": "number",
+              "description": "Оплачено",
+              "format": "currency"
+            },
+            "leftAmount": {
+              "type": "number",
+              "description": "Всего оплачено",
+              "format": "double",
+              "readOnly": true
+            },
+            "paidCashAmount": {
+              "type": "number",
+              "description": "Оплачено наличными",
+              "format": "currency"
+            },
+            "paidCashlessAmount": {
+              "type": "number",
+              "description": "Оплачено безналичными",
+              "format": "currency"
+            },
+            "isPaidCash": {
+              "type": "boolean",
+              "description": "Оплачено наличными",
+              "readOnly": true
+            },
+            "isPaidCashless": {
+              "type": "boolean",
+              "description": "Оплачено безналичными",
+              "readOnly": true
+            },
+            "paidDate": {
+              "type": "string",
+              "description": "Дата оплаты",
+              "format": "date-time",
+              "nullable": true
+            },
+            "refundAmount": {
+              "type": "number",
+              "description": "Возвращено",
+              "format": "currency"
+            },
+            "phoneNumberId": {
+              "type": "integer",
+              "description": "Номер телефона",
+              "format": "int64",
+              "nullable": true
+            },
+            "phoneNumber": {
+              "type": "string",
+              "description": "Номер телефона",
+              "nullable": true
+            },
+            "email": {
+              "type": "string",
+              "description": "Электронная почта",
+              "nullable": true
+            },
+            "clientId": {
+              "type": "integer",
+              "description": "Клиент",
+              "format": "int64"
+            },
+            "citizenship": {
+              "type": "string",
+              "description": "Гражданство",
+              "nullable": true
+            },
+            "identityDocument": {
+              "type": "string",
+              "description": "Тип документов удостоверяющих личность",
+              "nullable": true
+            },
+            "identityDocumentId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentSeries": {
+              "type": "string",
+              "description": "Серия документов удостоверяющих личность",
+              "nullable": true
+            },
+            "identityDocumentNumber": {
+              "type": "string",
+              "description": "Номер документа удостоверяющего личность",
+              "nullable": true
+            },
+            "gender": {
+              "type": "string",
+              "description": "Пол",
+              "nullable": true
+            },
+            "birthday": {
+              "type": "string",
+              "description": "День рождения",
+              "nullable": true
+            },
+            "totalAmount": {
+              "type": "number",
+              "description": "Всего оплачено",
+              "format": "currency",
+              "readOnly": true
+            },
+            "luggageAmount": {
+              "type": "number",
+              "description": "Стоимость багажа в билете",
+              "format": "double"
+            },
+            "amountWithoutLuggage": {
+              "type": "number",
+              "description": "Цена билета без багажей",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountRate": {
+              "type": "number",
+              "format": "double"
+            },
+            "amountWithDiscount": {
+              "type": "number",
+              "description": "Оставшаяся сумма с учётом скидки (old)",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountRateForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "amountWithDiscountForMoney": {
+              "type": "number",
+              "description": "Оставшаяся сумма с учётом скидки для денег",
+              "format": "double",
+              "readOnly": true
+            },
+            "amountWithDiscountForLoyaltyPoints": {
+              "type": "number",
+              "description": "Оставшаяся сумма с учётом скидки для баллов",
+              "format": "double",
+              "readOnly": true
+            },
+            "ageRange": {
+              "$ref": "#/components/schemas/PassengerAgeRangeType"
+            },
+            "isSendInfo": {
+              "type": "boolean",
+              "description": "Отмечен номер пассажира для отправки смс?"
+            },
+            "statusName": {
+              "type": "string",
+              "nullable": true,
+              "readOnly": true
+            },
+            "isPaidWithLoyaltyPoints": {
+              "type": "boolean",
+              "description": "Оплаченно баллами?"
+            },
+            "paidAmountWithoutDiscount": {
+              "type": "number",
+              "format": "double"
+            },
+            "citizenshipId": {
+              "type": "integer",
+              "description": "Гражданство",
+              "format": "int64",
+              "nullable": true
+            },
+            "sex": {
+              "$ref": "#/components/schemas/Sex"
+            },
+            "client": {
+              "$ref": "#/components/schemas/Client"
+            },
+            "spentBalance": {
+              "type": "number",
+              "format": "double"
+            },
+            "spentLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "onlineAmount": {
+              "type": "number",
+              "format": "double"
+            },
+            "offlineAmount": {
+              "type": "number",
+              "format": "double"
+            },
+            "benefitDocuments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ClientBenefitDocumentListModel"
+              },
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "EmptyResponse": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Пустой ответ"
+        },
+        "EstimatedPriceOrderModelByBirthdays": {
+          "type": "object",
+          "properties": {
+            "busStopFromId": {
+              "type": "integer",
+              "description": "Остановка посадки",
+              "format": "int64"
+            },
+            "busStopToId": {
+              "type": "integer",
+              "description": "Остановка высадки",
+              "format": "int64"
+            },
+            "passengers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EstimatedPricePassengerRequestModel"
+              },
+              "description": "Пассажиры",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "EstimatedPriceOrderModelByFilter": {
+          "type": "object",
+          "properties": {
+            "busStopFromId": {
+              "type": "integer",
+              "description": "Остановка посадки",
+              "format": "int64"
+            },
+            "busStopToId": {
+              "type": "integer",
+              "description": "Остановка высадки",
+              "format": "int64"
+            },
+            "adultsCount": {
+              "type": "integer",
+              "description": "Кол-во взрослых",
+              "format": "int32"
+            },
+            "childrenAges": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "description": "Возраста детей",
+              "nullable": true
+            },
+            "luggageCount": {
+              "type": "integer",
+              "description": "Кол-во багажа",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "EstimatedPricePassengerRequestModel": {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "birthday": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "isSendInfo": {
+              "type": "boolean"
+            },
+            "useLoyaltyPoints": {
+              "type": "boolean"
+            },
+            "useBalance": {
+              "type": "boolean"
+            },
+            "luggages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/LuggageRequestModel"
+              },
+              "nullable": true
+            },
+            "seatId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "EstimatedPricePassengerResponseModel": {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "birthday": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "isSendInfo": {
+              "type": "boolean"
+            },
+            "useLoyaltyPoints": {
+              "type": "boolean"
+            },
+            "useBalance": {
+              "type": "boolean"
+            },
+            "price": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountedPriceForLoyaltyPoints": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountRateForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountedPriceForMoney": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            },
+            "priceWithLuggage": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountedPriceWithLuggageForLoyaltyPoints": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountedPriceWithLuggageForMoney": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            },
+            "luggages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/LuggageResponseModel"
+              },
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "EstimatedTravelTimeModel": {
+          "type": "object",
+          "properties": {
+            "departureTime": {
+              "type": "string",
+              "description": "Время отбытия",
+              "format": "date-time"
+            },
+            "arrivalTime": {
+              "type": "string",
+              "description": "Время прибытия",
+              "format": "date-time"
+            },
+            "travelTime": {
+              "type": "string",
+              "description": "Время в пути",
+              "format": "date-span"
+            },
+            "timezoneTo": {
+              "type": "string",
+              "description": "Часовой пояс куда",
+              "nullable": true
+            },
+            "timezoneToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFrom": {
+              "type": "string",
+              "description": "Часовой пояс откуда",
+              "nullable": true
+            },
+            "timezoneFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "departureAddress": {
+              "type": "string",
+              "description": "Адрес остановки отбытия",
+              "nullable": true
+            },
+            "destinationAddress": {
+              "type": "string",
+              "description": "Адрес остановки прибытия",
+              "nullable": true
+            },
+            "routeDistanceKm": {
+              "type": "integer",
+              "description": "Длина маршрута, км",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Модель времени поездки"
+        },
+        "IdentityDocument": {
+          "required": [
+            "authorOfRecentChanges",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "iconName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "IdentityDocumentSimpleDictionaryListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "iconName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "IdentityDocumentSimpleDictionaryListModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/IdentityDocumentSimpleDictionaryListModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "IsReservedResponse": {
+          "type": "object",
+          "properties": {
+            "isReserved": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "Locality": {
+          "required": [
+            "authorOfRecentChanges",
+            "localityType",
+            "name",
+            "regionDistrict",
+            "timezone"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "regionDistrict": {
+              "$ref": "#/components/schemas/RegionDistrict"
+            },
+            "regionDistrictId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "localityType": {
+              "$ref": "#/components/schemas/LocalityType"
+            },
+            "localityTypeId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezone": {
+              "$ref": "#/components/schemas/Timezone"
+            },
+            "timezoneId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "shortCode": {
+              "type": "string",
+              "description": "Трехсимвольный короткий код города (KZN, MSK и тд)",
+              "nullable": true
+            },
+            "phoneCode": {
+              "type": "string",
+              "description": "Телефонный код города",
+              "nullable": true
+            },
+            "isMerged": {
+              "type": "boolean",
+              "description": "Объединён"
+            },
+            "aliasNames": {
+              "type": "string",
+              "description": "Дополнительные названия",
+              "nullable": true
+            },
+            "mainLocality": {
+              "$ref": "#/components/schemas/Locality"
+            },
+            "mainLocalityId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "description": "Населённый пункт"
+        },
+        "LocalityListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "nullable": true
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "shortCode": {
+              "type": "string",
+              "description": "Трехсимвольный короткий код города (KZN, MSK и тд).",
+              "nullable": true
+            },
+            "phoneCode": {
+              "type": "string",
+              "description": "Телефонный код города",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "LocalityListModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/LocalityListModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "LocalityType": {
+          "required": [
+            "authorOfRecentChanges",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "shortName": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "LuggageRequestModel": {
+          "type": "object",
+          "properties": {
+            "typeId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "LuggageResponseModel": {
+          "type": "object",
+          "properties": {
+            "typeId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isLuggageIncluded": {
+              "type": "boolean"
+            },
+            "price": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountedPriceForLoyaltyPoints": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountRateForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountedPriceForMoney": {
+              "type": "number",
+              "format": "double",
+              "readOnly": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "MaxLuggageCountResponse": {
+          "type": "object",
+          "properties": {
+            "maxLuggageCount": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "MaxPassengerCountResponse": {
+          "type": "object",
+          "properties": {
+            "maxPassengerCount": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PackageTypeEnum": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "PassengerAgeRangeType": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "PassengerOrderGetModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Идентификатор",
+              "nullable": true
+            },
+            "orderNumber": {
+              "type": "string",
+              "nullable": true
+            },
+            "trip": {
+              "type": "string",
+              "description": "Рейс",
+              "nullable": true
+            },
+            "tripId": {
+              "type": "string",
+              "nullable": true
+            },
+            "tripDate": {
+              "type": "string",
+              "description": "Дата рейса",
+              "format": "date-time"
+            },
+            "tripStatus": {
+              "$ref": "#/components/schemas/TripStatusesConstants"
+            },
+            "tripStatusName": {
+              "type": "string",
+              "nullable": true,
+              "readOnly": true
+            },
+            "route": {
+              "type": "string",
+              "description": "Маршрут",
+              "nullable": true
+            },
+            "routeId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "busName": {
+              "type": "string",
+              "description": "Название автобуса",
+              "nullable": true
+            },
+            "busLicensePlate": {
+              "type": "string",
+              "nullable": true
+            },
+            "busShortName": {
+              "type": "string",
+              "description": "Название автобуса, короткое",
+              "nullable": true
+            },
+            "client": {
+              "type": "string",
+              "description": "Клиент",
+              "nullable": true
+            },
+            "creationTime": {
+              "type": "string",
+              "description": "Время создания",
+              "format": "date-time"
+            },
+            "cancellationTime": {
+              "type": "string",
+              "description": "Время отмены",
+              "format": "date-time",
+              "nullable": true
+            },
+            "departureTime": {
+              "type": "string",
+              "description": "Время отбытия",
+              "format": "date-time"
+            },
+            "arrivalTime": {
+              "type": "string",
+              "description": "Время прибытия",
+              "format": "date-time"
+            },
+            "travelTime": {
+              "type": "string",
+              "description": "Время в пути",
+              "format": "date-span"
+            },
+            "seatingNumbers": {
+              "type": "string",
+              "description": "Время прибытия",
+              "nullable": true
+            },
+            "phoneNumber": {
+              "type": "string",
+              "description": "телефон",
+              "nullable": true
+            },
+            "email": {
+              "type": "string",
+              "description": "Электронная почта",
+              "nullable": true
+            },
+            "startingPointId": {
+              "type": "integer",
+              "description": "Адрес",
+              "format": "int64",
+              "nullable": true
+            },
+            "startingPoint": {
+              "type": "string",
+              "nullable": true
+            },
+            "startingPointCity": {
+              "type": "string",
+              "nullable": true
+            },
+            "startingPointDescription": {
+              "type": "string",
+              "nullable": true
+            },
+            "destinationId": {
+              "type": "integer",
+              "description": "пункт назначения",
+              "format": "int64",
+              "nullable": true
+            },
+            "destination": {
+              "type": "string",
+              "nullable": true
+            },
+            "destinationCity": {
+              "type": "string",
+              "nullable": true
+            },
+            "destinationDescription": {
+              "type": "string",
+              "nullable": true
+            },
+            "state": {
+              "type": "string",
+              "description": "Состояние заявки пассажира",
+              "nullable": true
+            },
+            "stateId": {
+              "type": "integer",
+              "description": "Состояние заявки пассажира",
+              "format": "int64"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Сумма заказа",
+              "format": "currency"
+            },
+            "paidAmount": {
+              "type": "number",
+              "description": "Оплачено",
+              "format": "currency"
+            },
+            "paidCashAmount": {
+              "type": "number",
+              "description": "Оплачено наличными",
+              "format": "currency"
+            },
+            "paidCashlessAmount": {
+              "type": "number",
+              "description": "Оплачено безналичными",
+              "format": "currency"
+            },
+            "paidDate": {
+              "type": "string",
+              "description": "Дата оплаты",
+              "format": "date-time",
+              "nullable": true
+            },
+            "refundAmount": {
+              "type": "number",
+              "description": "Возвращено",
+              "format": "currency"
+            },
+            "leftAmount": {
+              "type": "number",
+              "description": "Всего оплачено",
+              "format": "double",
+              "readOnly": true
+            },
+            "busCurrentCoordinates": {
+              "$ref": "#/components/schemas/Coordinates"
+            },
+            "passengers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DriverPassengerListModel"
+              },
+              "nullable": true
+            },
+            "luggage": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DriverLuggageModel"
+              },
+              "nullable": true
+            },
+            "passengerCount": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isFreeTrip": {
+              "type": "boolean"
+            },
+            "comment": {
+              "type": "string",
+              "nullable": true
+            },
+            "allPassengersArrived": {
+              "type": "boolean"
+            },
+            "waitingForPassengers": {
+              "type": "boolean"
+            },
+            "routeDistanceKm": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "customerName": {
+              "type": "string",
+              "nullable": true
+            },
+            "spentLoyaltyPoints": {
+              "type": "integer",
+              "description": "Потраченные баллы",
+              "format": "int32"
+            },
+            "fullCashlessAmount": {
+              "type": "number",
+              "description": "Разница сумм со скидкой",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountAmount": {
+              "type": "number",
+              "description": "Сумма с учётом скидки",
+              "format": "double"
+            },
+            "discountDifferenceAmount": {
+              "type": "number",
+              "description": "Разница сумм со скидкой",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountRate": {
+              "type": "number",
+              "format": "double"
+            },
+            "leftAmountWithDiscount": {
+              "type": "number",
+              "format": "double"
+            },
+            "canCancelOrder": {
+              "type": "boolean"
+            },
+            "canRestoreOrder": {
+              "type": "boolean"
+            },
+            "identityDocumentType": {
+              "type": "string",
+              "description": "Тип документа клиента",
+              "nullable": true
+            },
+            "identityDocumentTypeId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentSeries": {
+              "type": "string",
+              "description": "Серия документа клиента",
+              "nullable": true
+            },
+            "identityDocumentNumber": {
+              "type": "string",
+              "description": "Номер документа клиента",
+              "nullable": true
+            },
+            "isExcludedFromNotifications": {
+              "type": "boolean",
+              "description": "Исключен из уведомлений",
+              "nullable": true
+            },
+            "countryFrom": {
+              "type": "string",
+              "description": "Страна откуда",
+              "nullable": true
+            },
+            "countryFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryTo": {
+              "type": "string",
+              "description": "Страна куда",
+              "nullable": true
+            },
+            "countryToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionFrom": {
+              "type": "string",
+              "description": "Регион откуда",
+              "nullable": true
+            },
+            "regionFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionTo": {
+              "type": "string",
+              "description": "Регион куда",
+              "nullable": true
+            },
+            "regionToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFrom": {
+              "type": "string",
+              "description": "Часовой пояс откуда",
+              "nullable": true
+            },
+            "timezoneFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneTo": {
+              "type": "string",
+              "description": "Часовой пояс куда",
+              "nullable": true
+            },
+            "timezoneToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "carrier": {
+              "type": "string",
+              "description": "Заказчик",
+              "nullable": true
+            },
+            "customer": {
+              "type": "string",
+              "nullable": true
+            },
+            "isPaymentAvailable": {
+              "type": "boolean",
+              "description": "Можно ли оплатить",
+              "readOnly": true
+            },
+            "whereFrom": {
+              "$ref": "#/components/schemas/UserRegistrationPlace"
+            },
+            "whereFromName": {
+              "type": "string",
+              "description": "Место регистрации",
+              "nullable": true,
+              "readOnly": true
+            },
+            "isBalanceUsed": {
+              "type": "boolean"
+            },
+            "discountRateForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "leftAmountWithDiscountForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "spentLoyaltyPointsAmount": {
+              "type": "number",
+              "format": "double"
+            },
+            "isLoyaltyPointsPaymentAvailable": {
+              "type": "boolean",
+              "description": "Оплата баллами на рейсах"
+            },
+            "isPreorderWithoutPaymentAvailable": {
+              "type": "boolean",
+              "description": "Бронирование без предоплаты"
+            },
+            "departureAddress": {
+              "type": "string",
+              "description": "Адрес остановки отбытия",
+              "nullable": true
+            },
+            "destinationAddress": {
+              "type": "string",
+              "description": "Адрес остановки прибытия",
+              "nullable": true
+            },
+            "isAvibusOrder": {
+              "type": "boolean",
+              "description": "Является заявкой Авибус"
+            },
+            "externalComment": {
+              "type": "string",
+              "description": "Внешний Комментарий",
+              "nullable": true
+            },
+            "sellerType": {
+              "$ref": "#/components/schemas/SellerType"
+            },
+            "sellerTypeName": {
+              "type": "string",
+              "description": "Название системы продажи билетов",
+              "nullable": true,
+              "readOnly": true
+            },
+            "seatingAssignmentType": {
+              "$ref": "#/components/schemas/TripSeatingAssignmentType"
+            },
+            "originCompanyId": {
+              "type": "integer",
+              "description": "Компания, которой принадлежит заявка",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerOrderListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Идентификатор",
+              "nullable": true
+            },
+            "orderNumber": {
+              "type": "string",
+              "nullable": true
+            },
+            "trip": {
+              "type": "string",
+              "description": "Рейс",
+              "nullable": true
+            },
+            "tripId": {
+              "type": "string",
+              "nullable": true
+            },
+            "tripDate": {
+              "type": "string",
+              "description": "Дата рейса",
+              "format": "date-time"
+            },
+            "tripStatus": {
+              "$ref": "#/components/schemas/TripStatusesConstants"
+            },
+            "tripStatusName": {
+              "type": "string",
+              "nullable": true,
+              "readOnly": true
+            },
+            "route": {
+              "type": "string",
+              "description": "Маршрут",
+              "nullable": true
+            },
+            "routeId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "busName": {
+              "type": "string",
+              "description": "Название автобуса",
+              "nullable": true
+            },
+            "busLicensePlate": {
+              "type": "string",
+              "nullable": true
+            },
+            "busShortName": {
+              "type": "string",
+              "description": "Название автобуса, короткое",
+              "nullable": true
+            },
+            "client": {
+              "type": "string",
+              "description": "Клиент",
+              "nullable": true
+            },
+            "creationTime": {
+              "type": "string",
+              "description": "Время создания",
+              "format": "date-time"
+            },
+            "cancellationTime": {
+              "type": "string",
+              "description": "Время отмены",
+              "format": "date-time",
+              "nullable": true
+            },
+            "departureTime": {
+              "type": "string",
+              "description": "Время отбытия",
+              "format": "date-time"
+            },
+            "arrivalTime": {
+              "type": "string",
+              "description": "Время прибытия",
+              "format": "date-time"
+            },
+            "travelTime": {
+              "type": "string",
+              "description": "Время в пути",
+              "format": "date-span"
+            },
+            "seatingNumbers": {
+              "type": "string",
+              "description": "Время прибытия",
+              "nullable": true
+            },
+            "phoneNumber": {
+              "type": "string",
+              "description": "телефон",
+              "nullable": true
+            },
+            "email": {
+              "type": "string",
+              "description": "Электронная почта",
+              "nullable": true
+            },
+            "startingPointId": {
+              "type": "integer",
+              "description": "Адрес",
+              "format": "int64",
+              "nullable": true
+            },
+            "startingPoint": {
+              "type": "string",
+              "nullable": true
+            },
+            "startingPointCity": {
+              "type": "string",
+              "nullable": true
+            },
+            "startingPointDescription": {
+              "type": "string",
+              "nullable": true
+            },
+            "destinationId": {
+              "type": "integer",
+              "description": "пункт назначения",
+              "format": "int64",
+              "nullable": true
+            },
+            "destination": {
+              "type": "string",
+              "nullable": true
+            },
+            "destinationCity": {
+              "type": "string",
+              "nullable": true
+            },
+            "destinationDescription": {
+              "type": "string",
+              "nullable": true
+            },
+            "state": {
+              "type": "string",
+              "description": "Состояние заявки пассажира",
+              "nullable": true
+            },
+            "stateId": {
+              "type": "integer",
+              "description": "Состояние заявки пассажира",
+              "format": "int64"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Сумма заказа",
+              "format": "currency"
+            },
+            "paidAmount": {
+              "type": "number",
+              "description": "Оплачено",
+              "format": "currency"
+            },
+            "paidCashAmount": {
+              "type": "number",
+              "description": "Оплачено наличными",
+              "format": "currency"
+            },
+            "paidCashlessAmount": {
+              "type": "number",
+              "description": "Оплачено безналичными",
+              "format": "currency"
+            },
+            "paidDate": {
+              "type": "string",
+              "description": "Дата оплаты",
+              "format": "date-time",
+              "nullable": true
+            },
+            "refundAmount": {
+              "type": "number",
+              "description": "Возвращено",
+              "format": "currency"
+            },
+            "leftAmount": {
+              "type": "number",
+              "description": "Всего оплачено",
+              "format": "double",
+              "readOnly": true
+            },
+            "busCurrentCoordinates": {
+              "$ref": "#/components/schemas/Coordinates"
+            },
+            "passengers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DriverPassengerListModel"
+              },
+              "nullable": true
+            },
+            "luggage": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DriverLuggageModel"
+              },
+              "nullable": true
+            },
+            "passengerCount": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isFreeTrip": {
+              "type": "boolean"
+            },
+            "comment": {
+              "type": "string",
+              "nullable": true
+            },
+            "allPassengersArrived": {
+              "type": "boolean"
+            },
+            "waitingForPassengers": {
+              "type": "boolean"
+            },
+            "routeDistanceKm": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "customerName": {
+              "type": "string",
+              "nullable": true
+            },
+            "spentLoyaltyPoints": {
+              "type": "integer",
+              "description": "Потраченные баллы",
+              "format": "int32"
+            },
+            "fullCashlessAmount": {
+              "type": "number",
+              "description": "Разница сумм со скидкой",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountAmount": {
+              "type": "number",
+              "description": "Сумма с учётом скидки",
+              "format": "double"
+            },
+            "discountDifferenceAmount": {
+              "type": "number",
+              "description": "Разница сумм со скидкой",
+              "format": "double",
+              "readOnly": true
+            },
+            "discountRate": {
+              "type": "number",
+              "format": "double"
+            },
+            "leftAmountWithDiscount": {
+              "type": "number",
+              "format": "double"
+            },
+            "canCancelOrder": {
+              "type": "boolean"
+            },
+            "canRestoreOrder": {
+              "type": "boolean"
+            },
+            "identityDocumentType": {
+              "type": "string",
+              "description": "Тип документа клиента",
+              "nullable": true
+            },
+            "identityDocumentTypeId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "identityDocumentSeries": {
+              "type": "string",
+              "description": "Серия документа клиента",
+              "nullable": true
+            },
+            "identityDocumentNumber": {
+              "type": "string",
+              "description": "Номер документа клиента",
+              "nullable": true
+            },
+            "isExcludedFromNotifications": {
+              "type": "boolean",
+              "description": "Исключен из уведомлений",
+              "nullable": true
+            },
+            "countryFrom": {
+              "type": "string",
+              "description": "Страна откуда",
+              "nullable": true
+            },
+            "countryFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryTo": {
+              "type": "string",
+              "description": "Страна куда",
+              "nullable": true
+            },
+            "countryToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionFrom": {
+              "type": "string",
+              "description": "Регион откуда",
+              "nullable": true
+            },
+            "regionFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionTo": {
+              "type": "string",
+              "description": "Регион куда",
+              "nullable": true
+            },
+            "regionToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFrom": {
+              "type": "string",
+              "description": "Часовой пояс откуда",
+              "nullable": true
+            },
+            "timezoneFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneTo": {
+              "type": "string",
+              "description": "Часовой пояс куда",
+              "nullable": true
+            },
+            "timezoneToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "carrier": {
+              "type": "string",
+              "description": "Заказчик",
+              "nullable": true
+            },
+            "customer": {
+              "type": "string",
+              "nullable": true
+            },
+            "isPaymentAvailable": {
+              "type": "boolean",
+              "description": "Можно ли оплатить",
+              "readOnly": true
+            },
+            "whereFrom": {
+              "$ref": "#/components/schemas/UserRegistrationPlace"
+            },
+            "whereFromName": {
+              "type": "string",
+              "description": "Место регистрации",
+              "nullable": true,
+              "readOnly": true
+            },
+            "isBalanceUsed": {
+              "type": "boolean"
+            },
+            "discountRateForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "leftAmountWithDiscountForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "spentLoyaltyPointsAmount": {
+              "type": "number",
+              "format": "double"
+            },
+            "isLoyaltyPointsPaymentAvailable": {
+              "type": "boolean",
+              "description": "Оплата баллами на рейсах"
+            },
+            "isPreorderWithoutPaymentAvailable": {
+              "type": "boolean",
+              "description": "Бронирование без предоплаты"
+            },
+            "departureAddress": {
+              "type": "string",
+              "description": "Адрес остановки отбытия",
+              "nullable": true
+            },
+            "destinationAddress": {
+              "type": "string",
+              "description": "Адрес остановки прибытия",
+              "nullable": true
+            },
+            "isAvibusOrder": {
+              "type": "boolean",
+              "description": "Является заявкой Авибус"
+            },
+            "externalComment": {
+              "type": "string",
+              "description": "Внешний Комментарий",
+              "nullable": true
+            },
+            "sellerType": {
+              "$ref": "#/components/schemas/SellerType"
+            },
+            "sellerTypeName": {
+              "type": "string",
+              "description": "Название системы продажи билетов",
+              "nullable": true,
+              "readOnly": true
+            },
+            "seatingAssignmentType": {
+              "$ref": "#/components/schemas/TripSeatingAssignmentType"
+            },
+            "originCompanyId": {
+              "type": "integer",
+              "description": "Компания, которой принадлежит заявка",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerOrderListModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PassengerOrderListModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerRouteStopListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Id",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "description": "Наименование",
+              "nullable": true
+            },
+            "indexNumber": {
+              "type": "integer",
+              "description": "Порядковый номер",
+              "format": "int32"
+            },
+            "route": {
+              "type": "string",
+              "description": "Маршрут движения",
+              "nullable": true
+            },
+            "routeId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "busStop": {
+              "type": "string",
+              "description": "Остановка",
+              "nullable": true
+            },
+            "busStopId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "canDropPassenger": {
+              "type": "boolean",
+              "description": "Может высадить пассажира"
+            },
+            "canTakePassenger": {
+              "type": "boolean",
+              "description": "Может посадить пассажира"
+            },
+            "localityId": {
+              "type": "integer",
+              "description": "Населённый пункт",
+              "format": "int64"
+            },
+            "locality": {
+              "type": "string",
+              "description": "Населённый пункт",
+              "nullable": true
+            },
+            "description": {
+              "type": "string",
+              "description": "Описание",
+              "nullable": true
+            },
+            "address": {
+              "type": "string",
+              "description": "Адрес остановки",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerRouteStopListModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PassengerRouteStopListModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerStatus": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "PassengerTripGetModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Идентификатор",
+              "nullable": true
+            },
+            "number": {
+              "type": "string",
+              "description": "Номер",
+              "nullable": true
+            },
+            "externalComment": {
+              "type": "string",
+              "description": "Внешний Комментарий",
+              "nullable": true
+            },
+            "carrier": {
+              "type": "string",
+              "description": "Заказчик",
+              "nullable": true
+            },
+            "customer": {
+              "type": "string",
+              "nullable": true
+            },
+            "localityFrom": {
+              "type": "string",
+              "description": "Откуда",
+              "nullable": true
+            },
+            "localityFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionDistrictFrom": {
+              "type": "string",
+              "description": "Рег. район",
+              "nullable": true
+            },
+            "regionDistrictFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionFrom": {
+              "type": "string",
+              "description": "Регион",
+              "nullable": true
+            },
+            "regionFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryFrom": {
+              "type": "string",
+              "description": "Страна откуда",
+              "nullable": true
+            },
+            "countryFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFrom": {
+              "type": "string",
+              "description": "Часовой пояс откуда",
+              "nullable": true
+            },
+            "timezoneFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFromOffset": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "localityTo": {
+              "type": "string",
+              "description": "Куда",
+              "nullable": true
+            },
+            "localityToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionDistrictTo": {
+              "type": "string",
+              "description": "Рег. район",
+              "nullable": true
+            },
+            "regionDistrictToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionTo": {
+              "type": "string",
+              "description": "Регион",
+              "nullable": true
+            },
+            "regionToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryTo": {
+              "type": "string",
+              "description": "Страна куда",
+              "nullable": true
+            },
+            "countryToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneTo": {
+              "type": "string",
+              "description": "Часовой пояс куда",
+              "nullable": true
+            },
+            "timezoneToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneToOffset": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "status": {
+              "type": "string",
+              "description": "Статус",
+              "nullable": true
+            },
+            "statusId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "tripTime": {
+              "type": "string",
+              "description": "Время рейса",
+              "nullable": true,
+              "readOnly": true
+            },
+            "tripDay": {
+              "type": "string",
+              "description": "День рейса",
+              "nullable": true,
+              "readOnly": true
+            },
+            "tripDate": {
+              "type": "string",
+              "description": "Дата рейса",
+              "format": "date-time"
+            },
+            "arrivalDate": {
+              "type": "string",
+              "description": "Дата рейса",
+              "format": "date-time"
+            },
+            "travelTime": {
+              "type": "string",
+              "description": "Время в пути",
+              "format": "date-span"
+            },
+            "route": {
+              "type": "string",
+              "description": "маршрут",
+              "nullable": true
+            },
+            "routeId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "busName": {
+              "type": "string",
+              "description": "Автобус",
+              "nullable": true
+            },
+            "busShortName": {
+              "type": "string",
+              "nullable": true
+            },
+            "busLicensePlate": {
+              "type": "string",
+              "nullable": true
+            },
+            "cost": {
+              "type": "number",
+              "description": "Стоимость",
+              "format": "double"
+            },
+            "estimatedCost": {
+              "type": "number",
+              "description": "Стоимость",
+              "format": "double",
+              "readOnly": true
+            },
+            "busCurrentCoordinates": {
+              "$ref": "#/components/schemas/Coordinates"
+            },
+            "seatingInfo": {
+              "$ref": "#/components/schemas/SeatingInfo"
+            },
+            "routeDistanceKm": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isExcludedFromNotifications": {
+              "type": "boolean",
+              "description": "Исключен из уведомлений",
+              "nullable": true
+            },
+            "startTime": {
+              "type": "string",
+              "description": "Время рейса",
+              "format": "date-time"
+            },
+            "collectionTime": {
+              "type": "string",
+              "description": "Время сбора",
+              "format": "date-time"
+            },
+            "isLoyaltyPointsPaymentAvailable": {
+              "type": "boolean",
+              "description": "Оплата баллами на рейсах"
+            },
+            "isPreorderWithoutPaymentAvailable": {
+              "type": "boolean",
+              "description": "Бронирование без предоплаты"
+            },
+            "isSearchCostWithDiscount": {
+              "type": "boolean",
+              "description": "Цена в поиске со скидкой"
+            },
+            "isForbidAddSameClientToOrder": {
+              "type": "boolean",
+              "description": "Запретить добавление в заявку одного и того же пассажира"
+            },
+            "isAvibusTrip": {
+              "type": "boolean",
+              "description": "Является рейсом Авибус"
+            },
+            "departureAddress": {
+              "type": "string",
+              "description": "Адрес остановки отбытия",
+              "nullable": true
+            },
+            "destinationAddress": {
+              "type": "string",
+              "description": "Адрес остановки прибытия",
+              "nullable": true
+            },
+            "sellerType": {
+              "$ref": "#/components/schemas/SellerType"
+            },
+            "sellerTypeName": {
+              "type": "string",
+              "description": "Название системы продажи билетов",
+              "nullable": true,
+              "readOnly": true
+            },
+            "seatingAssignmentType": {
+              "$ref": "#/components/schemas/TripSeatingAssignmentType"
+            },
+            "isSeatingSelectionAvailable": {
+              "type": "boolean",
+              "description": "Доступен выбор посадочных мест"
+            },
+            "isAdditionalTrip": {
+              "type": "boolean",
+              "description": "Дополнительный рейс"
+            },
+            "originCompanyId": {
+              "type": "integer",
+              "description": "Компания, которой принадлежит рейс",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerTripListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Идентификатор",
+              "nullable": true
+            },
+            "number": {
+              "type": "string",
+              "description": "Номер",
+              "nullable": true
+            },
+            "externalComment": {
+              "type": "string",
+              "description": "Внешний Комментарий",
+              "nullable": true
+            },
+            "carrier": {
+              "type": "string",
+              "description": "Заказчик",
+              "nullable": true
+            },
+            "customer": {
+              "type": "string",
+              "nullable": true
+            },
+            "localityFrom": {
+              "type": "string",
+              "description": "Откуда",
+              "nullable": true
+            },
+            "localityFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionDistrictFrom": {
+              "type": "string",
+              "description": "Рег. район",
+              "nullable": true
+            },
+            "regionDistrictFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionFrom": {
+              "type": "string",
+              "description": "Регион",
+              "nullable": true
+            },
+            "regionFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryFrom": {
+              "type": "string",
+              "description": "Страна откуда",
+              "nullable": true
+            },
+            "countryFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFrom": {
+              "type": "string",
+              "description": "Часовой пояс откуда",
+              "nullable": true
+            },
+            "timezoneFromId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneFromOffset": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "localityTo": {
+              "type": "string",
+              "description": "Куда",
+              "nullable": true
+            },
+            "localityToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionDistrictTo": {
+              "type": "string",
+              "description": "Рег. район",
+              "nullable": true
+            },
+            "regionDistrictToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "regionTo": {
+              "type": "string",
+              "description": "Регион",
+              "nullable": true
+            },
+            "regionToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryTo": {
+              "type": "string",
+              "description": "Страна куда",
+              "nullable": true
+            },
+            "countryToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneTo": {
+              "type": "string",
+              "description": "Часовой пояс куда",
+              "nullable": true
+            },
+            "timezoneToId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "timezoneToOffset": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "status": {
+              "type": "string",
+              "description": "Статус",
+              "nullable": true
+            },
+            "statusId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "tripTime": {
+              "type": "string",
+              "description": "Время рейса",
+              "nullable": true,
+              "readOnly": true
+            },
+            "tripDay": {
+              "type": "string",
+              "description": "День рейса",
+              "nullable": true,
+              "readOnly": true
+            },
+            "tripDate": {
+              "type": "string",
+              "description": "Дата рейса",
+              "format": "date-time"
+            },
+            "arrivalDate": {
+              "type": "string",
+              "description": "Дата рейса",
+              "format": "date-time"
+            },
+            "travelTime": {
+              "type": "string",
+              "description": "Время в пути",
+              "format": "date-span"
+            },
+            "route": {
+              "type": "string",
+              "description": "маршрут",
+              "nullable": true
+            },
+            "routeId": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "busName": {
+              "type": "string",
+              "description": "Автобус",
+              "nullable": true
+            },
+            "busShortName": {
+              "type": "string",
+              "nullable": true
+            },
+            "busLicensePlate": {
+              "type": "string",
+              "nullable": true
+            },
+            "cost": {
+              "type": "number",
+              "description": "Стоимость",
+              "format": "double"
+            },
+            "estimatedCost": {
+              "type": "number",
+              "description": "Стоимость",
+              "format": "double",
+              "readOnly": true
+            },
+            "busCurrentCoordinates": {
+              "$ref": "#/components/schemas/Coordinates"
+            },
+            "seatingInfo": {
+              "$ref": "#/components/schemas/SeatingInfo"
+            },
+            "routeDistanceKm": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isExcludedFromNotifications": {
+              "type": "boolean",
+              "description": "Исключен из уведомлений",
+              "nullable": true
+            },
+            "startTime": {
+              "type": "string",
+              "description": "Время рейса",
+              "format": "date-time"
+            },
+            "collectionTime": {
+              "type": "string",
+              "description": "Время сбора",
+              "format": "date-time"
+            },
+            "isLoyaltyPointsPaymentAvailable": {
+              "type": "boolean",
+              "description": "Оплата баллами на рейсах"
+            },
+            "isPreorderWithoutPaymentAvailable": {
+              "type": "boolean",
+              "description": "Бронирование без предоплаты"
+            },
+            "isSearchCostWithDiscount": {
+              "type": "boolean",
+              "description": "Цена в поиске со скидкой"
+            },
+            "isForbidAddSameClientToOrder": {
+              "type": "boolean",
+              "description": "Запретить добавление в заявку одного и того же пассажира"
+            },
+            "isAvibusTrip": {
+              "type": "boolean",
+              "description": "Является рейсом Авибус"
+            },
+            "departureAddress": {
+              "type": "string",
+              "description": "Адрес остановки отбытия",
+              "nullable": true
+            },
+            "destinationAddress": {
+              "type": "string",
+              "description": "Адрес остановки прибытия",
+              "nullable": true
+            },
+            "sellerType": {
+              "$ref": "#/components/schemas/SellerType"
+            },
+            "sellerTypeName": {
+              "type": "string",
+              "description": "Название системы продажи билетов",
+              "nullable": true,
+              "readOnly": true
+            },
+            "seatingAssignmentType": {
+              "$ref": "#/components/schemas/TripSeatingAssignmentType"
+            },
+            "isSeatingSelectionAvailable": {
+              "type": "boolean",
+              "description": "Доступен выбор посадочных мест"
+            },
+            "isAdditionalTrip": {
+              "type": "boolean",
+              "description": "Дополнительный рейс"
+            },
+            "originCompanyId": {
+              "type": "integer",
+              "description": "Компания, которой принадлежит рейс",
+              "format": "int64"
+            },
+            "initialBusStopName": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerTripListModelPaginatedListResult": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PassengerTripListModel"
+              },
+              "nullable": true
+            },
+            "count": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PassengerTripSeatingListModel": {
+          "type": "object",
+          "properties": {
+            "currentQueueNumber": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "seatings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SeatingListModel"
+              },
+              "nullable": true
+            },
+            "threshold": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PhoneType": {
+          "required": [
+            "authorOfRecentChanges",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "smsAvailable": {
+              "type": "boolean",
+              "description": "СМС доступно?"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Тип телефонов"
+        },
+        "PlaceType": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "PriceModel": {
+          "type": "object",
+          "properties": {
+            "price": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountedPriceForLoyaltyPoints": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountRateForMoney": {
+              "type": "number",
+              "format": "double"
+            },
+            "discountedPriceForMoney": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false
+        },
+        "PriceModelByBirthdays": {
+          "type": "object",
+          "properties": {
+            "availableLuggageTypes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AvailableLuggageTypeModel"
+              },
+              "nullable": true
+            },
+            "isLuggageAvailable": {
+              "type": "boolean",
+              "readOnly": true
+            },
+            "passengers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EstimatedPricePassengerResponseModel"
+              },
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ProblemDetails": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "nullable": true
+            },
+            "title": {
+              "type": "string",
+              "nullable": true
+            },
+            "status": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "detail": {
+              "type": "string",
+              "nullable": true
+            },
+            "instance": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": { }
+        },
+        "Region": {
+          "required": [
+            "authorOfRecentChanges",
+            "country",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "country": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "countryId": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Регионы"
+        },
+        "RegionDistrict": {
+          "required": [
+            "authorOfRecentChanges",
+            "name",
+            "region"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "region": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "regionId": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Региональные районы"
+        },
+        "ResultResponse": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean",
+              "description": "Успех?"
+            },
+            "message": {
+              "type": "string",
+              "description": "Описание ошибки",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "description": "Модель результата запроса"
+        },
+        "SearchType": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "SeatingInfo": {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "empty": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "busy": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "reserved": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "confirmed": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "paid": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "SeatingListModel": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "Идентификатор",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string",
+              "description": "Наименование",
+              "nullable": true
+            },
+            "floor": {
+              "type": "integer",
+              "description": "Этаж",
+              "format": "int32"
+            },
+            "description": {
+              "type": "string",
+              "description": "Описание",
+              "nullable": true
+            },
+            "availableForSale": {
+              "type": "boolean",
+              "description": "Доступен для продажи"
+            },
+            "availableForKids": {
+              "type": "boolean",
+              "description": "Доступен для детей"
+            },
+            "availableForKidsAge": {
+              "type": "integer",
+              "description": "Доступен для детей с...",
+              "format": "int32"
+            },
+            "placeEquippedForDisabledPeople": {
+              "type": "boolean",
+              "description": "Место оборудовано для инвалидов"
+            },
+            "direction": {
+              "$ref": "#/components/schemas/Direction"
+            },
+            "tripId": {
+              "type": "string",
+              "description": "Рейс",
+              "nullable": true
+            },
+            "seatId": {
+              "type": "string",
+              "description": "Занятое место",
+              "nullable": true,
+              "readOnly": true
+            },
+            "seatIdLong": {
+              "type": "integer",
+              "description": "Занятое место",
+              "format": "int64",
+              "readOnly": true
+            },
+            "isReserved": {
+              "type": "boolean",
+              "description": "бронь?"
+            },
+            "isBusy": {
+              "type": "boolean",
+              "description": "Занято?"
+            },
+            "seatNumber": {
+              "type": "string",
+              "description": "Номер в виде текста",
+              "nullable": true
+            },
+            "number": {
+              "type": "integer",
+              "description": "Номер места",
+              "format": "int32"
+            },
+            "column": {
+              "type": "integer",
+              "description": "Колонна",
+              "format": "int32"
+            },
+            "row": {
+              "type": "integer",
+              "description": "Ряд",
+              "format": "int32"
+            },
+            "tripSeatId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "placeType": {
+              "$ref": "#/components/schemas/PlaceType"
+            },
+            "seatingStatus": {
+              "$ref": "#/components/schemas/SeatingStatus"
+            },
+            "queueNumber": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            },
+            "modelId": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false
+        },
+        "SeatingStatus": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "SellerType": {
+          "enum": [
+            0,
+            1,
+            2,
+            -2,
+            -1
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "Sex": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "SexEnumItem": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/components/schemas/Sex"
+            },
+            "value": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "SortBy": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "Street": {
+          "required": [
+            "authorOfRecentChanges",
+            "city",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "district": {
+              "$ref": "#/components/schemas/District"
+            },
+            "city": {
+              "$ref": "#/components/schemas/Locality"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Улица"
+        },
+        "Timezone": {
+          "required": [
+            "authorOfRecentChanges",
+            "name",
+            "offset"
+          ],
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "creationTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "changedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexNumber": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "authorOfRecentChanges": {
+              "$ref": "#/components/schemas/ApplicationUser"
+            },
+            "offset": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "additionalProperties": false
+        },
+        "TripSeatingAssignmentType": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "integer",
+          "format": "int32"
+        },
+        "TripStatusesConstants": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "type": "integer",
+          "format": "int64"
+        },
+        "TripType": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "type": "integer",
+          "description": "Тип рейса",
+          "format": "int32"
+        },
+        "U1JsonWebToken": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "nullable": true
+            },
+            "roles": {
+              "type": "string",
+              "nullable": true
+            },
+            "accessToken": {
+              "type": "string",
+              "nullable": true
+            },
+            "refreshToken": {
+              "type": "string",
+              "nullable": true
+            },
+            "expires": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "additionalProperties": false
+        },
+        "UserRegistrationPlace": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "securitySchemes": {
+        "Bearer": {
+          "type": "apiKey",
+          "description": "Authorization: Bearer {token}",
+          "name": "Authorization",
+          "in": "header"
+        }
+      }
+    },
+    "security": [
+      {
+        "Bearer": [ ]
+      }
+    ]
+  }

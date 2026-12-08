@@ -1,0 +1,33 @@
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+.swiper :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.swiper :global(.swiper-slide) {
+  height: auto;
+  display: flex;
+}
+
+.empty,
+.error {
+  text-align: center;
+  padding: 40px 20px;
+  color: #adb7c0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.error {
+  color: #e03a3a;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}

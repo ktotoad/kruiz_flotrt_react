@@ -1,0 +1,165 @@
+{% extends "manager/base.html" %}
+
+{% block title %}Круиз #{{ order.id }} — Панель менеджера{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 12px;">
+  <a href="{% url 'manager:cruise-order-list' %}" class="btn btn-secondary">&larr; К списку круизов</a>
+  <span style="margin-left: 12px;">Заявка на круиз #{{ order.id }}</span>
+</div>
+
+<div class="card">
+  <h2>Заявка (CruiseOrder)</h2>
+  <p class="card-block-title">Основные данные: пользователь, cruise_id, даты, статус, способ оформления.</p>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>ID</label>
+      <input type="text" value="{{ order.id }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>cruise_id</label>
+      <input type="text" value="{{ order.cruise_id }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Пользователь</label>
+      <input type="text" value="{{ order.user.get_username|default:order.user_id }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Обновил</label>
+      <input type="text" value="{{ order.updated_by.get_username|default:'—' }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Статус</label>
+      <input type="text" value="{{ order.get_status_display }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Способ оформления</label>
+      <input type="text" value="{{ order.get_payment_type_display|default:'—' }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Посещаемые страны</label>
+      <input type="text" value="{{ order.visited_countries|join:', '|default:'—' }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Валюта</label>
+      <input type="text" value="{{ order.currency }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Дата туда</label>
+      <input type="text" value="{{ order.date_departure|date:'d.m.Y'|default:'—' }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Дата обратно</label>
+      <input type="text" value="{{ order.date_return|date:'d.m.Y'|default:'—' }}" disabled>
+    </div>
+    <div class="form-group">
+      <label>Создан</label>
+      <input type="text" value="{{ order.created_at|date:'d.m.Y H:i' }}" disabled>
+    </div>
+  </div>
+</div>
+
+{% if payer %}
+<div class="card">
+  <h2>Плательщик (OrderPayer)</h2>
+  <p class="card-block-title">ФИО, контакты и паспортные данные плательщика.</p>
+  <div class="form-grid">
+    <div class="form-group"><label>Фамилия</label><input type="text" value="{{ payer.last_name }}" disabled></div>
+    <div class="form-group"><label>Имя</label><input type="text" value="{{ payer.first_name }}" disabled></div>
+    <div class="form-group"><label>Телефон</label><input type="text" value="{{ payer.phone }}" disabled></div>
+    <div class="form-group"><label>Email</label><input type="text" value="{{ payer.email }}" disabled></div>
+    <div class="form-group"><label>Паспорт</label><input type="text" value="{{ payer.passport_series_number }}" disabled></div>
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Участники (OrderTraveler)</h2>
+  <p class="card-block-title">Участники поездки.</p>
+  {% if travelers %}
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Тип</th>
+        <th>ФИО</th>
+        <th>Телефон</th>
+        <th>Email</th>
+        <th>Паспорт</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in travelers %}
+      <tr>
+        <td>{{ t.position }}</td>
+        <td>{{ t.get_traveler_type_display }}</td>
+        <td>{{ t.last_name }} {{ t.first_name }}</td>
+        <td>{{ t.phone|default:"—" }}</td>
+        <td>{{ t.email|default:"—" }}</td>
+        <td>{{ t.passport_series_number|default:"—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p style="color: var(--text-muted);">Нет участников.</p>
+  {% endif %}
+</div>
+
+{% if detail %}
+<div class="card">
+  <h2>Данные круиза (CruiseOrderDetail)</h2>
+  <p class="card-block-title">Снимок круиза на момент заявки.</p>
+  <div class="form-grid form-grid-detail">
+    <div class="form-group"><label>Название</label><input type="text" value="{{ detail.beautiful_name|default:detail.name }}" disabled></div>
+    <div class="form-group"><label>Маршрут (кратко)</label><input type="text" value="{{ detail.route_short }}" disabled></div>
+    <div class="form-group"><label>Дата начала</label><input type="text" value="{{ detail.date_start|date:'d.m.Y H:i'|default:'—' }}" disabled></div>
+    <div class="form-group"><label>Дата окончания</label><input type="text" value="{{ detail.date_end|date:'d.m.Y H:i'|default:'—' }}" disabled></div>
+    <div class="form-group"><label>Дней / ночей</label><input type="text" value="{% if detail.days %}{{ detail.days }} д. / {{ detail.nights }} н.{% else %}—{% endif %}" disabled></div>
+    <div class="form-group"><label>Цена (итог)</label><input type="text" value="{% if detail.price %}{{ detail.price }} ₽{% else %}—{% endif %}" disabled></div>
+    <div class="form-group form-group-full"><label>Маршрут (полный)</label><textarea disabled rows="3">{{ detail.route }}</textarea></div>
+  </div>
+</div>
+{% endif %}
+
+{% if selected_services %}
+<div class="card">
+  <h2>Выбранные доп. услуги</h2>
+  <ul>
+    {% for s in selected_services %}
+    <li>{{ s.name }}{% if s.price_number %} — {{ s.price_number }} ₽{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if payments %}
+<div class="card">
+  <h2>Оплаты</h2>
+  <div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Сумма</th>
+        <th>Статус в шлюзе</th>
+        <th>Создан</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in payments %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.amount }} коп.</td>
+        <td>{{ p.get_gateway_status_display }}</td>
+        <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,97 @@
+.contacts {
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: flex-end;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 40px;
+  background: rgba(243, 247, 250, 1);
+}
+
+.contacts__logo {
+  width: 180px;
+  height: 151px;
+  margin-top: -40px;
+}
+
+.contacts__logoImage {
+  max-width: 100%;
+}
+
+.contacts__desc {
+  color: rgba(33, 42, 51, 1);
+  font-style: Bold;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 130%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.contacts__tel {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 130%;
+  letter-spacing: 0%;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.messengers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.messenger {
+  display: flex;
+  justify-content: center;
+  border-radius: 16px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.messenger__link {
+    margin: 0 auto;
+    width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.messenger__name {
+  color: rgba(255, 255, 255, 1);
+  font-style: Black;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+@media (max-width:992px) {
+    .contacts {
+        width: 100%;
+    }
+    .messengers {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 576px) {
+    .messengers {
+        flex-direction: column;
+    }
+}

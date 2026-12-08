@@ -1,0 +1,44 @@
+.tourOperator {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.tourOperator__icon {
+  padding: 10px 12px;
+  border: 1px solid rgba(232, 237, 242, 1);
+border-radius: 16px;
+
+}
+
+.tourOperator__image {
+  max-height: 24px;
+  width: 50px;
+  object-fit: cover;
+}
+
+.tourOperator__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tourOperator__name {
+  color: rgba(173, 183, 192, 1);
+  font-style: Bold;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 140%;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.tourOperator__title {
+  color: rgba(33, 42, 51, 1);
+  font-style: Black;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 140%;
+  letter-spacing: 0%;
+  text-align: left;
+}

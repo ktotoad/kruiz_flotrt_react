@@ -1,0 +1,230 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  border: 1px solid #e8edf2;
+  background: #fff;
+  transition: 0.3s ease-in-out all;
+  /* NB: overflow НЕ скрываем — иначе обрезаются стрелки слайдера фоток,
+     которые по дизайну (как в `entities/tour-card`) выходят на половину
+     за пределы изображения. Скругление верхних углов картинки делаем
+     на самом `.card__swiper` ниже. */
+}
+
+.card:hover {
+  box-shadow: 0 4px 18px rgba(33, 42, 51, 0.08);
+}
+
+.swiper {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  /* overflow visible, чтобы стрелки могли вылезать за пределы */
+}
+
+/* Скругляем верхние углы самого изображения (Swiper уже имеет
+   overflow:hidden, поэтому фотка чисто клипуется и совпадает со скруглением
+   карточки) и фиксируем высоту, чтобы в слайдере не «прыгали» пропорции. */
+.swiper :global(.card__swiper) {
+  border-radius: 22px 22px 0 0;
+}
+
+.swiper :global(.card__swiper__image) {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.swiper :global(.card__swiper-slide),
+.swiper :global(.card__swiper__body) {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+.like {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: 0.3s ease-in-out all;
+  color: transparent;
+}
+
+.like svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.like:hover,
+.like.likeActive {
+  color: #ff3b30;
+  stroke-opacity: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 16px;
+  flex: 1 1 auto;
+}
+
+.meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #adb7c0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.metaDot {
+  font-size: 12px;
+  color: #adb7c0;
+  line-height: 120%;
+}
+
+.metaLink {
+  background: linear-gradient(303deg, #222D75 -0.67%, #222D75 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.3s ease-in-out all;
+}
+
+.metaLink:hover {
+  background: linear-gradient(303deg, #222D75 -0.67%, #222D75 81.88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.titleRow {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.title {
+  color: #212a33;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+  border-bottom: 1px solid transparent;
+  transition: 0.3s ease-in-out all;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title:hover {
+  border-bottom: 1px solid #212a33;
+}
+
+.titleBadge {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+  min-width: 38px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #212a33;
+}
+
+.titleBadge svg {
+  display: block;
+}
+
+.titleBadgeValue {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 100%;
+}
+
+.description {
+  color: #212a33;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 140%;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+  gap: 8px;
+}
+
+.rating {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: linear-gradient(142.21deg, rgb(113, 215, 102), rgb(83, 185, 72) 100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ratingValue {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 100%;
+}
+
+.price {
+  color: #212a33;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 120%;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .title {
+    font-size: 15px;
+  }
+
+  .price {
+    font-size: 15px;
+  }
+}

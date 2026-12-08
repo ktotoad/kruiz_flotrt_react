@@ -1,0 +1,115 @@
+{
+  "flights": [
+    {
+      "forward": [
+        {
+          "number": "ZF2903",
+          "company": {
+            "id": "ZF",
+            "name": "Azur Air",
+            "thumb": "https://tourvisor.ru/pics/aircompany/ZF.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/ZF.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "08.06.2026",
+            "time": "01:15",
+            "port": {
+              "id": "VKO",
+              "name": "Москва, Внуково ",
+              "shortName": "Внуково",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "08.06.2026",
+            "time": "14:40",
+            "port": {
+              "id": "HKT",
+              "name": "Пхукет, Таиланд",
+              "shortName": "Пхукет",
+              "timeZone": "+07:00"
+            }
+          },
+          "fuelCharges": [
+            {
+              "name": "Топливный сбор: Топливный сбор Туда AZUR Azur Air",
+              "amount": 40,
+              "currency": "USD"
+            }
+          ],
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "ZF2902",
+          "company": {
+            "id": "ZF",
+            "name": "Azur Air",
+            "thumb": "https://tourvisor.ru/pics/aircompany/ZF.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/ZF.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "15.06.2026",
+            "time": "09:40",
+            "port": {
+              "id": "HKT",
+              "name": "Пхукет, Таиланд",
+              "shortName": "Пхукет",
+              "timeZone": "+07:00"
+            }
+          },
+          "arrival": {
+            "date": "15.06.2026",
+            "time": "15:45",
+            "port": {
+              "id": "VKO",
+              "name": "Москва, Внуково ",
+              "shortName": "Внуково",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": [
+            {
+              "name": "Топливный сбор: Топливный сбор Обратно AZUR Azur Air",
+              "amount": 40,
+              "currency": "USD"
+            }
+          ],
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 0,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "08.06.2026",
+      "dateBackward": "15.06.2026",
+      "price": {
+        "value": 223176,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 6280,
+        "currency": "RUB"
+      },
+      "isDefault": true
+    }
+  ],
+  "info": {
+    "surcharges": null,
+    "flags": {
+      "noTransfer": false,
+      "noInsurance": false,
+      "noFlight": false,
+      "noMeal": false
+    }
+  },
+  "error": null
+}

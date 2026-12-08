@@ -1,0 +1,83 @@
+/* .modal {
+    height: 100%;
+    position: absolute;
+    z-index: 1000;
+    top: 0;
+    transform: translateX(-50%) translateZ(10%);
+    left: 50%;
+    background: white;
+    border: 1px solid var(--light-gray);
+    border-radius: 8em;
+} */
+
+/* NewsModal.css */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal__wrapper {
+  position: relative;
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 5vh auto;
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+}
+
+.modal__img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.modal__content {
+  margin-top: 16px;
+}
+
+.modal__meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.modal__title {
+  margin: 0 0 16px;
+}
+
+.modal__text {
+  line-height: 1.6;
+  color: #333;
+}

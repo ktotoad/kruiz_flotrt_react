@@ -1,0 +1,60 @@
+{
+  "id": "1865508401789",
+  "name": "Туры в Анталию Аэрофлот",
+  "operator": {
+    "id": 18,
+    "name": "Biblioglobus"
+  },
+  "date": "31.05.2026",
+  "nights": 6,
+  "flightNights": 0,
+  "price": 111477,
+  "fuelCharge": 0,
+  "currency": "RUB",
+  "placement": "2 взрослых",
+  "adults": 2,
+  "childs": 0,
+  "meal": {
+    "id": 9,
+    "name": "UAI",
+    "fullName": "UAI - Ультра Все Включено"
+  },
+  "roomType": "standard villa",
+  "roomId": 1337025,
+  "isCharter": true,
+  "flightPlace": 0,
+  "hotelPlace": 1,
+  "isPromo": false,
+  "hotel": {
+    "id": 16766,
+    "name": "NOXINN CLUB (EX. MISAL HOTEL SPA & RESORT)",
+    "category": 5,
+    "type": 0,
+    "country": {
+      "id": 4,
+      "name": "Турция"
+    },
+    "region": {
+      "id": 19,
+      "name": "Аланья",
+      "countryId": 4
+    },
+    "subRegion": {
+      "id": 188,
+      "name": "Конаклы",
+      "regionId": 19
+    },
+    "rating": 3.8,
+    "common": {
+      "latitude": 36.57961,
+      "longitude": 31.890572
+    }
+  },
+  "departure": {
+    "id": 10,
+    "name": "Казань"
+  },
+  "hotelDescription": "12 000 м&#178;. Отель с компактной территорией в пешей доступности от песчано-галечного пляжа. Есть открытые и крытый бассейны, SPA-центр с турецкой баней и сауной. Проводятся анимационные программы, для маленьких гостей открыт детский клуб. Рекомендуется для семейного отдыха.",
+  "picture": "https://static.tourvisor.ru/hotel_pics/verybig/4/club-konakli-hotel1-102310100.jpg",
+  "operatorLink": "https://www.bgoperator.ru/price.shtml?action=price&tid=211&flt=100411293179&flt2=100510345650&data=31.05.2026&d2=31.05.2026&f7=6&p=0150419900.0150419900&F4=102626024967&id_price=121110036364"
+}

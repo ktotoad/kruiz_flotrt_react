@@ -1,0 +1,15 @@
+{
+  "auth": {
+    "login": "tavs",
+    "psw": "SAca2yQad8HIKY",
+    "terminal": "tavs_test",
+    "represent_id": "784614"
+  },
+  "company_id": 28425,
+  "city_id": 1,
+  "filter_data": {
+    "start_Date": "06.03.2026",
+    "finish_Date": "20.03.2026",
+    "max_persons": "1"
+  }
+}

@@ -1,0 +1,1 @@
+export { LegalDocParagraphs } from "./LegalDocParagraphs";

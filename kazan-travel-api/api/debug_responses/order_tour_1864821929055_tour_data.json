@@ -1,0 +1,60 @@
+{
+  "id": "1864821929055",
+  "name": "Туры в Анталию Аэрофлот",
+  "operator": {
+    "id": 18,
+    "name": "Biblioglobus"
+  },
+  "date": "06.06.2026",
+  "nights": 7,
+  "flightNights": 0,
+  "price": 97972,
+  "fuelCharge": 0,
+  "currency": "RUB",
+  "placement": "2 взрослых",
+  "adults": 2,
+  "childs": 0,
+  "meal": {
+    "id": 7,
+    "name": "AI",
+    "fullName": "AI - Все Включено"
+  },
+  "roomType": "eco room pool floor",
+  "roomId": 1822302,
+  "isCharter": true,
+  "flightPlace": 0,
+  "hotelPlace": 1,
+  "isPromo": false,
+  "hotel": {
+    "id": 71071,
+    "name": "THE NORA HOTELS FAMILY CLUB (EX. SCYLAX FAMILY CLUB)",
+    "category": 5,
+    "type": 0,
+    "country": {
+      "id": 4,
+      "name": "Турция"
+    },
+    "region": {
+      "id": 19,
+      "name": "Аланья",
+      "countryId": 4
+    },
+    "subRegion": {
+      "id": 189,
+      "name": "Махмутлар",
+      "regionId": 19
+    },
+    "rating": 3.2,
+    "common": {
+      "latitude": 36.4699146,
+      "longitude": 32.115033
+    }
+  },
+  "departure": {
+    "id": 10,
+    "name": "Казань"
+  },
+  "hotelDescription": "4 800 м&#178;, реновация в 2024. Небольшой бюджетный городской отель через дорогу от пляжа с минимальным набором услуг. Расположен в посёлке Махмутлар, в 15 км от центра Аланьи и в 139 км от аэропорта.",
+  "picture": "https://static.tourvisor.ru/hotel_pics/verybig/4/scylax-family-club-1609500.jpg",
+  "operatorLink": "https://www.bgoperator.ru/price.shtml?action=price&tid=211&flt=100411293179&flt2=100510345650&data=06.06.2026&d2=06.06.2026&f7=7&p=0150419900.0150419900&F4=102610167202&id_price=121110036364"
+}

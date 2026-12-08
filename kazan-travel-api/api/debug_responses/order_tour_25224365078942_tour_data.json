@@ -1,0 +1,60 @@
+{
+  "id": "25224365078942",
+  "name": "Thailand Phuket MOW AZUR Тариф «Стандарт»",
+  "operator": {
+    "id": 25,
+    "name": "FUN&SUN (TUI)"
+  },
+  "date": "08.06.2026",
+  "nights": 7,
+  "flightNights": 0,
+  "price": 223120,
+  "fuelCharge": 6224,
+  "currency": "RUB",
+  "placement": "2 взрослых",
+  "adults": 2,
+  "childs": 0,
+  "meal": {
+    "id": 5,
+    "name": "FB",
+    "fullName": "FB - Полный Пансион"
+  },
+  "roomType": "superior",
+  "roomId": 2221442,
+  "isCharter": true,
+  "flightPlace": 0,
+  "hotelPlace": 2,
+  "isPromo": false,
+  "hotel": {
+    "id": 74447,
+    "name": "WYNDHAM LA VITA PHUKET",
+    "category": 5,
+    "type": 0,
+    "country": {
+      "id": 2,
+      "name": "Таиланд"
+    },
+    "region": {
+      "id": 8,
+      "name": "Пхукет",
+      "countryId": 2
+    },
+    "subRegion": {
+      "id": 76,
+      "name": "Раваи",
+      "regionId": 8
+    },
+    "rating": 4.7,
+    "common": {
+      "latitude": 7.773966583615456,
+      "longitude": 98.3171653090069
+    }
+  },
+  "departure": {
+    "id": 1,
+    "name": "Москва"
+  },
+  "hotelDescription": "Открыт в 2023. Стильный отель на пляже Равай. Бассейн в форме лагуны, уютные и просторные номера с балконами, комфортные люксы. Подойдёт для спокойного семейного отдыха.",
+  "picture": "https://static.tourvisor.ru/hotel_pics/verybig/2/wyndham-la-vita-phuket-97957500.jpg",
+  "operatorLink": "https://b2b.fstravel.com/search_tour?STATEINC=20625&TOWNFROMINC=274286&HOTELS=845169&CHECKIN_BEG=20260608&CHECKIN_END=20260608&NIGHTS_FROM=7&NIGHTS_TILL=7&ADULT=2&CHILD=0&DOLOAD=1&utm_source=tourvisor"
+}

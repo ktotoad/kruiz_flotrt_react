@@ -1,0 +1,15 @@
+.policy {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.policy__title {
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.policy__text {
+    font-size: 25px;
+    text-align: justify;
+}

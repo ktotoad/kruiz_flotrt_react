@@ -1,0 +1,103 @@
+{
+  "flights": [
+    {
+      "forward": [
+        {
+          "number": "2S024",
+          "company": {
+            "id": "2S",
+            "name": "Southwind",
+            "thumb": "",
+            "logo": "https://tourvisor.ru/pics/aircompany/2S.svg"
+          },
+          "plane": "Boeing 777-300ER",
+          "class": "Y",
+          "departure": {
+            "date": "06.07.2026",
+            "time": "23:40",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "07.07.2026",
+            "time": "04:20",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 10,
+          "carryOn": ""
+        }
+      ],
+      "backward": [
+        {
+          "number": "2S023",
+          "company": {
+            "id": "2S",
+            "name": "Southwind",
+            "thumb": "",
+            "logo": "https://tourvisor.ru/pics/aircompany/2S.svg"
+          },
+          "plane": "Boeing 777-300ER",
+          "class": "Y",
+          "departure": {
+            "date": "12.07.2026",
+            "time": "17:55",
+            "port": {
+              "id": "AYT",
+              "name": "Анталия, Турция",
+              "shortName": "Анталия",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "12.07.2026",
+            "time": "22:10",
+            "port": {
+              "id": "KZN",
+              "name": "Казань",
+              "shortName": "Казань",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": null,
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 10,
+          "carryOn": ""
+        }
+      ],
+      "dateForward": "06.07.2026",
+      "dateBackward": "12.07.2026",
+      "price": {
+        "value": 147493,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 18656,
+        "currency": "RUB"
+      },
+      "isDefault": true
+    }
+  ],
+  "info": {
+    "surcharges": null,
+    "flags": {
+      "noTransfer": false,
+      "noInsurance": false,
+      "noFlight": false,
+      "noMeal": false
+    }
+  },
+  "error": null
+}

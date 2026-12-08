@@ -1,0 +1,15 @@
+.personal__save {
+  margin-top: 1.5rem;
+}
+
+.personal__save_success {
+  margin-top: 0.5rem;
+  color: var(--color-success, #0a0);
+}
+
+.personal__save_error {
+  margin-top: 10px;
+  margin-left: 15px;
+  font-size: 15px;
+  color: var(--color-error, #c00);
+}

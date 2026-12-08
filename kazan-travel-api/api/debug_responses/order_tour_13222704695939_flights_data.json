@@ -1,0 +1,115 @@
+{
+  "flights": [
+    {
+      "forward": [
+        {
+          "number": "WZ3201",
+          "company": {
+            "id": "WZ",
+            "name": "Red Wings",
+            "thumb": "https://tourvisor.ru/pics/aircompany/WZ.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/WZ.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "19.07.2026",
+            "time": "02:05",
+            "port": {
+              "id": "DME",
+              "name": "Москва Домодедово",
+              "shortName": "Домодедово",
+              "timeZone": "+03:00"
+            }
+          },
+          "arrival": {
+            "date": "19.07.2026",
+            "time": "16:05",
+            "port": {
+              "id": "CXR",
+              "name": "Камра́нь , Вьетнам",
+              "shortName": "Камра́нь ",
+              "timeZone": "+07:00"
+            }
+          },
+          "fuelCharges": [
+            {
+              "name": "Топлив.Надбавка: Топливная надбавка туда Вьетнам RED WINGS",
+              "amount": 80,
+              "currency": "USD"
+            }
+          ],
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 10,
+          "carryOn": "5"
+        }
+      ],
+      "backward": [
+        {
+          "number": "WZ3202",
+          "company": {
+            "id": "WZ",
+            "name": "Red Wings",
+            "thumb": "https://tourvisor.ru/pics/aircompany/WZ.gif",
+            "logo": "https://tourvisor.ru/pics/aircompany/WZ.svg"
+          },
+          "plane": "",
+          "class": "Y",
+          "departure": {
+            "date": "26.07.2026",
+            "time": "17:35",
+            "port": {
+              "id": "CXR",
+              "name": "Камра́нь , Вьетнам",
+              "shortName": "Камра́нь ",
+              "timeZone": "+07:00"
+            }
+          },
+          "arrival": {
+            "date": "27.07.2026",
+            "time": "00:05 +1",
+            "port": {
+              "id": "DME",
+              "name": "Москва Домодедово",
+              "shortName": "Домодедово",
+              "timeZone": "+03:00"
+            }
+          },
+          "fuelCharges": [
+            {
+              "name": "Топлив.Надбавка: Топливная надбавка обратно Вьетнам RED WINGS",
+              "amount": 80,
+              "currency": "USD"
+            }
+          ],
+          "onDemand": false,
+          "noPlaces": false,
+          "baggage": 10,
+          "carryOn": "5"
+        }
+      ],
+      "dateForward": "19.07.2026",
+      "dateBackward": "26.07.2026",
+      "price": {
+        "value": 220323,
+        "currency": "RUB"
+      },
+      "fuelCharge": {
+        "value": 12461,
+        "currency": "RUB"
+      },
+      "isDefault": true
+    }
+  ],
+  "info": {
+    "surcharges": null,
+    "flags": {
+      "noTransfer": false,
+      "noInsurance": false,
+      "noFlight": false,
+      "noMeal": false
+    }
+  },
+  "error": null
+}
