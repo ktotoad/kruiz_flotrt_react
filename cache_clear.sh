@@ -1,0 +1,1 @@
+docker exec kuda_django python manage.py shell -c "from django.core.cache import cache; cache.clear(); print('Cache cleared')"

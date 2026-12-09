@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чужой сайт — демо виджета Kudaru</title>
+  <style>
+    /* Агрессивные глобальные стили хоста: не должны протекать в Shadow DOM */
+    html, body { margin: 0; padding: 0; }
+    * { color: red !important; font-family: "Comic Sans MS", cursive !important; box-sizing: border-box; }
+    div { background: lime !important; border: 4px dashed magenta !important; }
+    button, input, select, a { font-size: 32px !important; }
+    h1, h2, p { text-transform: uppercase; }
+    body { background: #111; padding: 24px; max-width: 1100px; margin: 0 auto; }
+    .host-note { background: #222 !important; color: #fff !important; border: 0 !important; padding: 16px; margin-bottom: 24px; }
+    .slot { margin: 32px 0; }
+  </style>
+</head>
+<body>
+  <div class="host-note">
+    <h1>Сайт партнёра (демо)</h1>
+    <p>Красный Comic Sans и зелёные div — стили хоста. Виджет внутри должен выглядеть нормально.</p>
+    <p>Ключ демо-партнёра: PARTNER_KEY_123 (любой origin). Неверный ключ — во втором блоке.</p>
+  </div>
+
+  <h2>Один виджет</h2>
+  <div class="slot">
+    <div
+      data-kudaru-widget="PARTNER_KEY_123"
+      data-lang="ru"
+      data-theme="light"
+      data-limit="4"
+      data-default-destination="Турция"
+    ></div>
+  </div>
+
+  <h2>Два виджета на странице (ru light + en dark)</h2>
+  <div class="slot">
+    <div data-kudaru-widget="PARTNER_KEY_123" data-lang="ru" data-limit="3"></div>
+  </div>
+  <div class="slot">
+    <div data-kudaru-widget="PARTNER_KEY_123" data-lang="en" data-theme="dark" data-limit="3"></div>
+  </div>
+
+  <h2>Неверный ключ</h2>
+  <div class="slot">
+    <div data-kudaru-widget="unknown-key-xyz"></div>
+  </div>
+
+  <h2>Динамическая вставка (SPA)</h2>
+  <p>
+    <button id="inject" type="button">Добавить виджет в DOM</button>
+  </p>
+  <div id="dynamic-root" class="slot"></div>
+
+  <script>
+    document.getElementById("inject").addEventListener("click", function () {
+      var box = document.createElement("div");
+      box.setAttribute("data-kudaru-widget", "PARTNER_KEY_123");
+      box.setAttribute("data-limit", "2");
+      document.getElementById("dynamic-root").appendChild(box);
+      if (window.KudaruWidget && typeof window.KudaruWidget.init === "function") {
+        window.KudaruWidget.init();
+      }
+    });
+  </script>
+  <script src="/widget/v1/kudaru-widget.js" async></script>
+</body>
+</html>

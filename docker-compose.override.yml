@@ -1,0 +1,13 @@
+# Local dev: publish HTTP only on 8082. Do not publish 80, 443, or Postgres.
+services:
+  postgres:
+    ports: !override []
+
+  nginx:
+    ports: !override
+      - "0.0.0.0:8082:80"
+
+  react:
+    environment:
+      NEXT_PUBLIC_SITE_URL: https://kruiz-flot-rt.ru
+      NEXT_PUBLIC_API_BASE_URL: https://kruiz-flot-rt.ru

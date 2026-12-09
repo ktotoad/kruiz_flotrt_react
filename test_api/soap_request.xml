@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <getAvailableHotels xmlns="http://tempuri.org/" limit="1" offset="0">
+      <auth>
+        <login>tavs</login>
+        <psw>SAca2yQad8HIKY</psw>
+        <terminal>tavs_test</terminal>
+        <represent_id>784614</represent_id>
+      </auth>
+      <company_id>28425</company_id>
+      <city_id>1</city_id>
+      <filter_data>
+        <start_Date>2026-06-08</start_Date>
+        <finish_Date>2026-06-20</finish_Date>
+        <max_persons>1</max_persons>
+      </filter_data>
+      <gds_list>
+        <gds_list>ostrovok</gds_list>
+      </gds_list>
+    </getAvailableHotels>
+  </soap:Body>
+</soap:Envelope>

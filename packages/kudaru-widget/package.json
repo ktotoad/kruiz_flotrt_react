@@ -1,0 +1,19 @@
+{
+  "name": "@kudaru/widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Embeddable Kudaru tours search widget",
+  "type": "module",
+  "scripts": {
+    "widget:dev": "vite build --watch",
+    "widget:build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}

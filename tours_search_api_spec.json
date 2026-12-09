@@ -1,0 +1,2517 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "contact": {},
+      "description": "# Сервис поиска туров\n\nAPI Tourvisor предоставляет возможность осуществлять поиск туров, получать горящие туры и информацию по отелям (описание отелей).<br>\nОтветы API возвращаются в формате JSON, в кодировке UTF-8 (Unicode).\n\n## Авторизация\n\nАвторизация осуществляется по JWT-токену.\n1. Получить JWT-токен можно в личном кабинете турагента - см. [инструкцию](https://support.tourvisor.ru/gateway/259-poluchenie-tokenov-avtorizatsii)\n2. При каждом запросе к методам API нужно добавлять JWT-токен в заголовок \"Authorization\" с добавлением в значение параметра текста \"Bearer \" + JWT-токен. Пример Authorization: Bearer eyJhbGciOiJIUzUx\n \n## Общее описание\n\nВ API доступны следующие разделы, каждый из которых оплачивается отдельно (см.[описание](https://tourvisor.ru/b2b/ddapi))\n\n\n1. **Поиск туров** - основной сервис, содержит:\n    - Справочники (список городов вылета, стран, курортов, отелей и т.д.). Используются для отображения в поисковой форме, а также для передачи параметров в поиск туров и другие сервисы.\n    - [Поиск туров](#tag/tour-search). Позволяет по заданным параметрам найти туры у всех подключенных туроператоров.\n    - [Данные тура](#tag/tour). Позволяет получить детальную информацию о туре по его идентификатору (полученному из поиска). Используется, например, для отображения карточки тура.\n    - [Получение авиарейсов](#tag/tour-flights) (актуализация). Метод позволяет получить список авиарейсов, а также окончательную (актуализированную) стоимость тура из корзины туроператора.\n\n\n2. **[Описания отелей](#tag/hotel/operation/hotel-read)** (оплачивается отдельно).\n    - Позволяет по идентификатору отеля получить его детальное описание, фотографии, координаты и т.п. (список отелей с идентификаторами можно получить в справочнике отелей)\n\n\n3. **[Горящие туры](#tag/tour-hot/operation/tour-hot)** (оплачивается отдельно).\n    - Позволяет получить список текущих горящих туров по заданным параметрам.\n\n## Тарификация\n\nКроме ежемесячной абонентской платы за соответствующий раздел API также может взиматься оплата за превышение суточного лимита поисковых запросов.\nВ тариф входит 3000 поисковых запросов в сутки, превышение этого количества оплачивается дополнительно.\n(тарификация аналогична обычному модулю поиска: [тарифы](https://tourvisor.ru/b2b/tariffs))\n\nПоисковым запросом считаются:\n1. [Старт поиска туров](#tag/tour-search/operation/tour-search) (запросы на получение результатов поиска не учитываются).\n2. [Продолжение поиска туров](#tag/tour-search/operation/tour-search-continue).\n3. [Получение авиарейсов](#tag/tour-flights/operation/tour-flights) (актуализация) - так как в этом случае также осуществляются запросы туроператору.\n\nВсе остальные типы запросов (справочники, данные тура, информация по отелю, горящие туры) отдельно не тарифицируются и в суточном лимите не учитываются.\n\n## Ограничения\n\nДля защиты от возможных ошибок также предусмотрены ограничения на количество запросов в минуту.\n\nДля справочников (а также описания отелей) - 120 запросов в минуту.\n\nВсе остальные методы - 300 запросов в минуту:\n1. Поиск туров\n2. Результаты поискового запроса\n3. Поиск туров (продолжение)\n4. Статус поискового запроса\n5. Данные тура\n6. Авиарейсы тура и актуальные цены\n7. Горящие туры\n\n## Нововведения по сравнению со старой версией API\n\n1. Получение списка городов вылета по стране вылета.\n2. Добавление справочника городов прибытия (аэропортов) и возможности фильтрации по ним.\n3. Добавление справочника валют и расширение справочника курсов валют.\n4. Добавление справочника списка услуг в отелях и возможности фильтрации по услугам.\n5. Добавление справочника типов отелей и возможности фильтрации по типам.\n",
+      "title": "tv-search-gateway",
+      "version": "1.0.1",
+      "x-logo": {
+        "url": "./static/images/logo400x400.png"
+      }
+    },
+    "paths": {
+      "/arrivals": {
+        "get": {
+          "description": "Метод получения списка городов прилёта (аэропорт) для конкретного города вылета.<br>\nДанный справочник необходим для запуска поиска туров в определенный аэропорт. Например, возможно запустить поиск туров по Турции с прилётом в аэропорт города Анталья.\n",
+          "operationId": "arrival-list",
+          "parameters": [
+            {
+              "description": "Идентификатор города вылета",
+              "in": "query",
+              "name": "departureId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Признак получения результатов только для чартерных перелётов",
+              "in": "query",
+              "name": "onlyCharter",
+              "required": true,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Arrival"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Города прилёта",
+          "tags": [
+            "arrival"
+          ]
+        }
+      },
+      "/countries": {
+        "get": {
+          "description": "Метод получения списка и идентификаторов стран. Можно получить полный список стран либо указать город вылета для получения доступных стран из этого города. Также можно задать параметр для получения только чартерных вылетов.\n",
+          "operationId": "country-list",
+          "parameters": [
+            {
+              "description": "Идентификатор города вылета",
+              "in": "query",
+              "name": "departureId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Признак получения результатов только для чартерных перелётов",
+              "in": "query",
+              "name": "onlyCharter",
+              "schema": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Country"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Страны",
+          "tags": [
+            "country"
+          ]
+        }
+      },
+      "/currencies": {
+        "get": {
+          "description": "Метод получения списка (справочника) валют с ISO-кодом.\n",
+          "operationId": "currency-list",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Currency"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Валюты",
+          "tags": [
+            "currency"
+          ]
+        }
+      },
+      "/currencies/{currencyId}/rates": {
+        "get": {
+          "description": "Метод получения курсов валют операторов на текущую дату.\n",
+          "operationId": "currency-rates",
+          "parameters": [
+            {
+              "description": "Идентификатор валюты",
+              "in": "path",
+              "name": "currencyId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/CurrencyRate"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Курсы валют",
+          "tags": [
+            "currency"
+          ]
+        }
+      },
+      "/departures": {
+        "get": {
+          "description": "Метод получения списка и идентификаторов городов вылета. Можно получить список городов вылета конкретной страны (например, все города Казахстана), либо полный список.\n",
+          "operationId": "departure-list",
+          "parameters": [
+            {
+              "description": "Идентификатор страны вылета:<br>1 - Россия<br>2 - Беларусь<br>3 - Казахстан<br>4 - Узбекистан<br>5 - Кыргызстан<br>99 - Другие страны",
+              "in": "query",
+              "name": "departureCountryId",
+              "schema": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  99
+                ]
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Departure"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Города вылета",
+          "tags": [
+            "departure"
+          ]
+        }
+      },
+      "/hotel-group-services": {
+        "get": {
+          "description": "Метод получения перечня услуг в отелях по группам услуг. Выдает сгруппированный список услуг отелей, по которым возможна фильтрация в поиске туров.\n",
+          "operationId": "hotel-group-service-list",
+          "parameters": [
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификаторы курортов",
+              "in": "query",
+              "name": "regionIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/HotelGroupService"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Услуги в отелях",
+          "tags": [
+            "hotel-group-service"
+          ]
+        }
+      },
+      "/hotel-types": {
+        "get": {
+          "description": "Метод получения типов отелей (отель, апартаменты, вилла, санаторий и т.д.) по конкретной стране. Нужные типы отелей можно использовать в поиске (например, искать только по санаториям), а также получать список отелей нужного типа.\n",
+          "operationId": "hotel-type-list",
+          "parameters": [
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/HotelType"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Типы отелей",
+          "tags": [
+            "hotel-type"
+          ]
+        }
+      },
+      "/hotels": {
+        "get": {
+          "description": "Метод получения списка отелей по конкретной стране. Также можно задать дополнительные параметры фильтрации (курорт, категория, тип отеля и т.п.), если требуется получить список с учетом нужных параметров. В списке выдается только базовая информация (идентификатор отеля, название, курорт, рейтинг, координаты и т.п.).\n",
+          "operationId": "hotel-list",
+          "parameters": [
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор курорта",
+              "in": "query",
+              "name": "regionId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Категория (от и выше)",
+              "in": "query",
+              "name": "category",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Тип отеля",
+              "in": "query",
+              "name": "types",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Рейтинг (от и выше)",
+              "in": "query",
+              "name": "rating",
+              "schema": {
+                "type": "number"
+              }
+            },
+            {
+              "description": "Страница",
+              "in": "query",
+              "name": "page",
+              "schema": {
+                "type": "integer",
+                "default": 1
+              }
+            },
+            {
+              "description": "Количество элементов на странице",
+              "in": "query",
+              "name": "limit",
+              "schema": {
+                "type": "integer",
+                "default": 20
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "X-Total-Count": {
+                  "description": "Количество элементов",
+                  "schema": {
+                    "type": "int"
+                  }
+                },
+                "X-Total-Pages": {
+                  "description": "Количество страниц",
+                  "schema": {
+                    "type": "int"
+                  }
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/HotelCompact"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Отели",
+          "tags": [
+            "hotel"
+          ]
+        }
+      },
+      "/hotels/{hotelId}": {
+        "get": {
+          "description": "Метод получения детальной информации по отелю. Выдается полное описание, фотографии, координаты и т.п. Данный метод доступен только при подключении API Описания отелей (не входит в API Поиск туров и оплачивается отдельно). Подробнее см. [тарифы](https://tourvisor.ru/b2b/ddapi).\n",
+          "operationId": "hotel-read",
+          "parameters": [
+            {
+              "description": "Идентификатор отеля",
+              "in": "path",
+              "name": "hotelId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Hotel"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Описание отеля",
+          "tags": [
+            "hotel"
+          ]
+        }
+      },
+      "/meals": {
+        "get": {
+          "description": "Метод получения списка доступных типов питания.\n",
+          "operationId": "meal-list",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Meal"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Типы питания",
+          "tags": [
+            "meal"
+          ]
+        }
+      },
+      "/operators": {
+        "get": {
+          "description": "Получение списка туроператоров. Выдает полный список активных туроператоров с кодами.\n",
+          "operationId": "operator-list",
+          "parameters": [
+            {
+              "description": "Идентификатор города вылета",
+              "in": "query",
+              "name": "departureId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Operator"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Операторы",
+          "tags": [
+            "operator"
+          ]
+        }
+      },
+      "/regions": {
+        "get": {
+          "description": "Метод получения перечня курортов. Без параметров выдает полный список курортов.\n",
+          "operationId": "region-list",
+          "parameters": [
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор города прилёта",
+              "in": "query",
+              "name": "arrivalId",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/Region"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Курорты",
+          "tags": [
+            "region"
+          ]
+        }
+      },
+      "/subregions": {
+        "get": {
+          "description": "Метод получения субкурортов (вложенный уровень детализации некоторых курортов). Без параметров выдается полный список субкурортов (субрегионов). В одном курорте может быть несколько субкурортов, либо для каких-то курортов может вообще не быть субкурортов.\n",
+          "operationId": "subregion-list",
+          "parameters": [
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор курорта",
+              "in": "query",
+              "name": "regionId",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/SubRegion"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Субкурорты",
+          "tags": [
+            "subregion"
+          ]
+        }
+      },
+      "/tours/{tourId}": {
+        "get": {
+          "description": "Получение сведений по туру по его идентификатору. Используется, например, для отображения карточки тура.\n",
+          "operationId": "tour-read",
+          "parameters": [
+            {
+              "description": "Идентификатор тура",
+              "in": "path",
+              "name": "tourId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "ISO-код валюты",
+              "in": "query",
+              "name": "currency",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourOutput"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Тур",
+          "tags": [
+            "tour"
+          ]
+        }
+      },
+      "/tours/{tourId}/flights": {
+        "get": {
+          "description": "Метод получения сведений по авиарейсам тура и актуальным ценам тура.<br>\nМетод входит в тарификации на число запросов в сутки.\n",
+          "operationId": "tour-flights",
+          "parameters": [
+            {
+              "description": "Идентификатор тура",
+              "in": "path",
+              "name": "tourId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "ISO-код валюты",
+              "in": "query",
+              "name": "currency",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourFlightsOutput"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Авиарейсы тура",
+          "tags": [
+            "tour-flights"
+          ]
+        }
+      },
+      "/tours/dates": {
+        "get": {
+          "description": "Получение списка доступных дат туров (вылетов) для конкретного города и страны. Данный список можно использовать, например, для отображения доступных дат в календарике формы поиска. Возможно отфильтровать только чартеры, а также можно задать конкретный аэропорт (например, можно получить доступные даты вылета на чартерах из Екатеринбурга в Хургаду).\n",
+          "operationId": "tour-dates",
+          "parameters": [
+            {
+              "description": "Идентификатор города вылета",
+              "in": "query",
+              "name": "departureId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор города прилёта",
+              "in": "query",
+              "name": "arrivalId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Признак получения результатов только для чартерных перелётов",
+              "in": "query",
+              "name": "onlyCharter",
+              "schema": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Доступные даты",
+          "tags": [
+            "tour-date"
+          ]
+        }
+      },
+      "/tours/hots": {
+        "get": {
+          "description": "Метод получения горящих туров.\n",
+          "operationId": "tour-hot",
+          "parameters": [
+            {
+              "description": "Идентификатор города вылета",
+              "in": "query",
+              "name": "departureId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификаторы стран",
+              "in": "query",
+              "name": "countryIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Начало диапазона дат, на которые выдаются горящие туры",
+              "example": "2000-12-31",
+              "in": "query",
+              "name": "dateFrom",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Конец диапазона дат, на которые выдаются горящие туры",
+              "example": "2000-12-31",
+              "in": "query",
+              "name": "dateTo",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Минимальный тип питания",
+              "in": "query",
+              "name": "meal",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Минимальная категория отеля",
+              "in": "query",
+              "name": "hotelCategory",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Признак получения туров по странам без виз (только для России)",
+              "in": "query",
+              "name": "noVisa",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "description": "Идентификаторы курортов",
+              "in": "query",
+              "name": "regionIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Идентификаторы операторов",
+              "in": "query",
+              "name": "operatorIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "ISO-код валюты",
+              "in": "query",
+              "name": "currency",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Признак получения результатов только для чартерных перелётов",
+              "in": "query",
+              "name": "onlyCharter",
+              "required": true,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            {
+              "description": "Количество получаемых горящих туров (от 1 до 200)",
+              "in": "query",
+              "name": "limit",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/TourHot"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Горящие туры",
+          "tags": [
+            "tour-hot"
+          ]
+        }
+      },
+      "/tours/search": {
+        "get": {
+          "description": "Запуск поиска туров. Сам поиск осуществляется в асинхронном (фоновом) режиме.<br>\nЧасть параметров передается кодами (страна, город вылета и т.п.). Данные коды можно получить из соответствующих справочников (см. группу методов \"Справочники\").<br>\nНа выходе - идентификатор поискового запроса, по которому можно отследить статус и получить результаты поиска.\n",
+          "operationId": "tour-search",
+          "parameters": [
+            {
+              "description": "Идентификатор города вылета",
+              "in": "query",
+              "name": "departureId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификатор страны",
+              "in": "query",
+              "name": "countryId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Дата вылета начальная",
+              "example": "2000-12-31",
+              "in": "query",
+              "name": "dateFrom",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Дата вылета конечная",
+              "example": "2000-12-31",
+              "in": "query",
+              "name": "dateTo",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Количество ночей от",
+              "in": "query",
+              "name": "nightsFrom",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Количество ночей до",
+              "in": "query",
+              "name": "nightsTo",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Количество взрослых",
+              "in": "query",
+              "name": "adults",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Возраст детей",
+              "in": "query",
+              "name": "childs",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Минимальный тип питания",
+              "in": "query",
+              "name": "meal",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Минимальная категория отеля",
+              "in": "query",
+              "name": "hotelCategory",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Тип отеля",
+              "in": "query",
+              "name": "hotelTypes",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Идентификаторы отелей",
+              "in": "query",
+              "name": "hotelIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Услуги в отеле",
+              "in": "query",
+              "name": "hotelServices",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Рейтинг отеля:0 - любой<br>2 - 3.0 и более<br>3 - 3.5 и более<br>4 - 4.0 и более<br>5 - 4.5 и более",
+              "in": "query",
+              "name": "hotelRating",
+              "schema": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "description": "Идентификатор города прилёта",
+              "in": "query",
+              "name": "arrivalId",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Идентификаторы курортов",
+              "in": "query",
+              "name": "regionIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Идентификаторы субкурортов",
+              "in": "query",
+              "name": "subregionIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Идентификаторы туроператоров",
+              "in": "query",
+              "name": "operatorIds",
+              "explode": true,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "description": "Цена от",
+              "in": "query",
+              "name": "priceFrom",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Цена до",
+              "in": "query",
+              "name": "priceTo",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "ISO-код валюты (поиск в USD/EUR не поддерживается - для поиска по этим валютам используются у.е. (код CU), валюта ответа при этом зависит от страны отдыха)",
+              "in": "query",
+              "name": "currency",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "Признак получения результатов только для чартерных перелётов",
+              "in": "query",
+              "name": "onlyCharter",
+              "required": true,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourSearchOutput"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Поиск туров",
+          "tags": [
+            "tour-search"
+          ]
+        }
+      },
+      "/tours/search/{searchId}": {
+        "get": {
+          "description": "Метод получения результатов поиска.<br>\nЕсли поиск еще не окончен, то выдаются результаты, найденные на текущий момент.\n",
+          "operationId": "tour-search-result",
+          "parameters": [
+            {
+              "description": "Идентификатор поискового запроса",
+              "in": "path",
+              "name": "searchId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Количество получаемых отелей с турами",
+              "in": "query",
+              "name": "limit",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "default": 25
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "$ref": "#/components/schemas/TourHotel"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Результаты поискового запроса",
+          "tags": [
+            "tour-search"
+          ]
+        }
+      },
+      "/tours/search/{searchId}/continue": {
+        "get": {
+          "description": "Метод продолжения поиска.<br>\nИспользуется для получения дополнительных результатов поиска в случае, если туров, найденных за первый (основной) запрос недостаточно. Продолжение поиска идет по идентификатору поискового запроса, который был получен при старте поиска. Можно вызвать несколько раз. При этом каждый раз делаются запросы к операторам, результаты поиска дополняются.<br>\nМетод \"результаты поискового запроса\" выдает полные результаты поиска с учетом всех продолжений (накопительно).\n",
+          "operationId": "tour-search-continue",
+          "parameters": [
+            {
+              "description": "Идентификатор поискового запроса",
+              "in": "path",
+              "name": "searchId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourSearchContinueOutput"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Поиск туров (продолжение)",
+          "tags": [
+            "tour-search"
+          ]
+        }
+      },
+      "/tours/search/{searchId}/status": {
+        "get": {
+          "description": "Метод получения статуса выполнения поискового запроса.\n",
+          "operationId": "tour-search-status",
+          "parameters": [
+            {
+              "description": "Идентификатор поискового запроса",
+              "in": "path",
+              "name": "searchId",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "description": "Признак отображения расширенного статуса по операторам",
+              "in": "query",
+              "name": "operatorStatus",
+              "required": true,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourSearchStatus"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ],
+          "summary": "Статус поискового запроса",
+          "tags": [
+            "tour-search"
+          ]
+        }
+      }
+    },
+    "tags": [
+      {
+        "name": "departure"
+      },
+      {
+        "name": "country"
+      },
+      {
+        "name": "arrival"
+      },
+      {
+        "description": "Методы получения информации по валютам.\n",
+        "name": "currency"
+      },
+      {
+        "name": "hotel-group-service"
+      },
+      {
+        "name": "hotel-type"
+      },
+      {
+        "description": "Методы получения информации по отелям.\n",
+        "name": "hotel"
+      },
+      {
+        "name": "meal"
+      },
+      {
+        "name": "operator"
+      },
+      {
+        "name": "region"
+      },
+      {
+        "name": "subregion"
+      },
+      {
+        "name": "tour-date"
+      },
+      {
+        "description": "Поисковый шлюз TourVisor позволяет создавать поисковые запросы и получать их результат в формате JSON, тем самым возможно реализовать полностью индивидуальное оформление поисковой системы и произвольную выдачу результатов пользователям.\n\nПоиск осуществляется в асинхронном режиме и состоит из отдельных этапов:\n1. Задаются параметры и осуществляется запуск поиска в методе [Поиск туров](#tag/tour-search/operation/tour-search). В ответе выдается единственный параметр – идентификатор поискового запроса. По этому идентификатору (далее для краткости «ID запроса») происходит дальнейшее отслеживание статуса поиска и получение результатов поиска туров.\n2. Поиск осуществляется в фоновом режиме, при этом туроператоры могут выдать результат за разное время, например один туроператор может ответить через 2 секунды, а другой через 20 секунд. Методом [Статус поискового запроса](#tag/tour-search/operation/tour-search-status) можно получить текущий статус поиска - какой % поиска уже был завершен (либо поиск завершен полностью), сколько туров найдено и какова минимальная цена (подробно см. описание метода). \n3. Получить результаты поиска можно методом [Результат поискового запроса](#tag/tour-search/operation/tour-search-result). Выдаются накопленные результаты поиска на текущий момент (если поиск уже был полностью завершен - то будут выданы полные результаты).\n\nСхема работы может зависеть от сервиса, который Вы реализуете.<br>\nЕсли Вы разрабатываете форму поиска на свой сайт (в индивидуальном дизайне), либо мобильное приложение, то мы рекомендуем примерно следующую схему работы:\n- запускаем поиск\n- через 3-5 секунд проверяем статус и отображаем пользователю результаты, которые уже найдены на текущий момент\n- если поиск еще не полностью завершен, то примерно каждые 3 секунды опрашиваем статус поиска и когда поиск полностью завершится оповещаем пользователя что найдены еще туры и обновляем результаты поиска\n\nЕсли Вы разрабатываете сервис отслеживания цен, либо любой сервис где не требуется онлайн отображать изменения пользователю, то Вы можете дождаться полного окончания поиска (через метод проверки статуса) и только после окончания получить полные результаты поиска.\n\n**Важно!**\n\nВажно понимать, что туроператоры выдают за один запрос строго ограниченное количество туров (не отелей). Это количество варьируется в зависимости от туроператора (примерно от 100 до 400 туров). Невозможно за один запрос получить \"всю базу\" туров у туроператора.<br>\nЕсли Вам недостаточно туров, которые Вы получили за первый запрос, то можно воспользоваться методом [продолжения поиска](#tag/tour-search/operation/tour-search-continue).<br>\nВ этом случае осуществляются дополнительные запросы к туроператорам и результаты поиска дополняются (туров и отелей становится больше).<br>\nОднако каждое такое продолжение поиска учитывается как отдельный поисковый запрос (в суточном лимите), т.к. осуществляются фактические запросы в системы туроператоров.\n",
+        "name": "tour-search"
+      },
+      {
+        "name": "tour"
+      },
+      {
+        "name": "tour-flights"
+      },
+      {
+        "name": "tour-hot"
+      },
+      {
+        "description": "## 1.0.1\n\n- Замена параметра тип перелёта на признак наличия чартерных перелётов.\n- Оптимизация метода получения перечня услуг в отелях по группам услуг.\n- Дополнение документации в части поискового запроса.\n",
+        "name": "versions"
+      }
+    ],
+    "x-tagGroups": [
+      {
+        "name": "Справочники",
+        "tags": [
+          "departure",
+          "country",
+          "arrival",
+          "currency",
+          "hotel-group-service",
+          "hotel-type",
+          "hotel",
+          "meal",
+          "operator",
+          "region",
+          "subregion",
+          "tour-date"
+        ]
+      },
+      {
+        "name": "Поиск",
+        "tags": [
+          "tour-search",
+          "tour",
+          "tour-flights"
+        ]
+      },
+      {
+        "name": "Горящие туры",
+        "tags": [
+          "tour-hot"
+        ]
+      },
+      {
+        "name": "История версий",
+        "tags": [
+          "versions"
+        ]
+      }
+    ],
+    "servers": [
+      {
+        "url": "/search/api/v1"
+      }
+    ],
+    "components": {
+      "securitySchemes": {
+        "ApiKeyAuth": {
+          "in": "header",
+          "name": "Authorization",
+          "type": "apiKey"
+        }
+      },
+      "schemas": {
+        "Arrival": {
+          "properties": {
+            "airportCode": {
+              "description": "Код аэропорта",
+              "type": "string"
+            },
+            "countryId": {
+              "description": "Идентификатор страны",
+              "type": "integer"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Country": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Currency": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "string"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "CurrencyRate": {
+          "properties": {
+            "eur": {
+              "description": "Курс евро",
+              "type": "number"
+            },
+            "operator": {
+              "$ref": "#/components/schemas/Operator"
+            },
+            "usd": {
+              "description": "Курс доллара США",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "Departure": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "nameGenitive": {
+              "description": "Название в родительном падеже",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Flight": {
+          "properties": {
+            "backward": {
+              "description": "Набор авиаперелётов обратно",
+              "items": {
+                "$ref": "#/components/schemas/FlightDirection"
+              },
+              "type": "array"
+            },
+            "dateBackward": {
+              "description": "Дата вылета обратно",
+              "type": "string"
+            },
+            "dateForward": {
+              "description": "Дата вылета туда",
+              "type": "string"
+            },
+            "forward": {
+              "description": "Набор авиаперелётов туда",
+              "items": {
+                "$ref": "#/components/schemas/FlightDirection"
+              },
+              "type": "array"
+            },
+            "fuelCharge": {
+              "$ref": "#/components/schemas/FlightPrice"
+            },
+            "isDefault": {
+              "description": "Признак набора авиаперелётов по умолчанию",
+              "type": "boolean"
+            },
+            "price": {
+              "$ref": "#/components/schemas/FlightPrice"
+            }
+          },
+          "type": "object"
+        },
+        "FlightAircompany": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "string"
+            },
+            "logo": {
+              "description": "Ссылка на логотип (svg)",
+              "type": "string"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "thumb": {
+              "description": "Ссылка на логотип (gif)",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "FlightAirport": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "string"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "shortName": {
+              "description": "Короткое название",
+              "type": "string"
+            },
+            "timeZone": {
+              "description": "Часовой пояс",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "FlightDirection": {
+          "properties": {
+            "arrival": {
+              "$ref": "#/components/schemas/FlightTimetable"
+            },
+            "baggage": {
+              "description": "Багаж",
+              "type": "integer"
+            },
+            "carryOn": {
+              "description": "Ручная кладь",
+              "type": "string"
+            },
+            "class": {
+              "description": "Класс обслуживания",
+              "type": "string"
+            },
+            "company": {
+              "$ref": "#/components/schemas/FlightAircompany"
+            },
+            "departure": {
+              "$ref": "#/components/schemas/FlightTimetable"
+            },
+            "fuelCharges": {
+              "description": "Топливные сборы",
+              "items": {
+                "$ref": "#/components/schemas/FlightSurcharge"
+              },
+              "type": "array"
+            },
+            "noPlaces": {
+              "description": "Признак отсутствия мест",
+              "type": "boolean"
+            },
+            "number": {
+              "description": "Номер авиарейса",
+              "type": "string"
+            },
+            "onDemand": {
+              "description": "Признак мест под запрос",
+              "type": "boolean"
+            },
+            "plane": {
+              "description": "Название самолета",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "FlightError": {
+          "properties": {
+            "code": {
+              "description": "Код ошибки",
+              "type": "integer"
+            },
+            "reason": {
+              "description": "Причина ошибки",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "FlightPrice": {
+          "properties": {
+            "currency": {
+              "description": "Валюта",
+              "type": "string"
+            },
+            "value": {
+              "description": "Величина",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "FlightSurcharge": {
+          "properties": {
+            "amount": {
+              "description": "Величина",
+              "type": "number"
+            },
+            "currency": {
+              "description": "Валюта",
+              "type": "string"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "FlightTimetable": {
+          "properties": {
+            "date": {
+              "description": "Дата",
+              "type": "string"
+            },
+            "port": {
+              "$ref": "#/components/schemas/FlightAirport"
+            },
+            "time": {
+              "description": "Время",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Hotel": {
+          "properties": {
+            "category": {
+              "description": "Категория",
+              "type": "integer"
+            },
+            "country": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "images": {
+              "description": "Ссылки на фотографии",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "infrastructure": {
+              "$ref": "#/components/schemas/HotelInfrastructure"
+            },
+            "meals": {
+              "$ref": "#/components/schemas/HotelMeal"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "rating": {
+              "description": "Рейтинг",
+              "type": "number"
+            },
+            "region": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "roomTypes": {
+              "description": "Типы номеров",
+              "type": "string"
+            },
+            "services": {
+              "$ref": "#/components/schemas/HotelServices"
+            },
+            "subRegion": {
+              "$ref": "#/components/schemas/SubRegion"
+            },
+            "type": {
+              "description": "Тип",
+              "type": "integer"
+            },
+            "сommon": {
+              "$ref": "#/components/schemas/HotelCommon"
+            }
+          },
+          "type": "object"
+        },
+        "HotelCommon": {
+          "properties": {
+            "address": {
+              "description": "Адрес",
+              "type": "string"
+            },
+            "build": {
+              "description": "Год постройки",
+              "type": "string"
+            },
+            "description": {
+              "description": "Информация",
+              "type": "string"
+            },
+            "latitude": {
+              "description": "Координата широты",
+              "type": "number"
+            },
+            "longitude": {
+              "description": "Координата долготы",
+              "type": "number"
+            },
+            "phone": {
+              "description": "Телефоный номер",
+              "type": "string"
+            },
+            "place": {
+              "description": "Расположение",
+              "type": "string"
+            },
+            "repair": {
+              "description": "Год последнего ремонта",
+              "type": "string"
+            },
+            "site": {
+              "description": "Сайт",
+              "type": "string"
+            },
+            "square": {
+              "description": "Площадь",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "HotelCommonCompact": {
+          "properties": {
+            "latitude": {
+              "description": "Координата широты",
+              "type": "number"
+            },
+            "longitude": {
+              "description": "Координата долготы",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "HotelCompact": {
+          "properties": {
+            "category": {
+              "description": "Категория",
+              "type": "integer"
+            },
+            "common": {
+              "$ref": "#/components/schemas/HotelCommonCompact"
+            },
+            "country": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "rating": {
+              "description": "Рейтинг",
+              "type": "number"
+            },
+            "region": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "subRegion": {
+              "$ref": "#/components/schemas/SubRegion"
+            },
+            "type": {
+              "description": "Тип",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "HotelGroupService": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "items": {
+              "description": "Услуги",
+              "items": {
+                "$ref": "#/components/schemas/HotelService"
+              },
+              "type": "array"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "HotelInfrastructure": {
+          "properties": {
+            "beach": {
+              "description": "Описание пляжа",
+              "type": "string"
+            },
+            "territory": {
+              "description": "Территория отеля",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "HotelMeal": {
+          "properties": {
+            "description": {
+              "description": "Описание питания",
+              "type": "string"
+            },
+            "list": {
+              "description": "Список типов питания",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "HotelService": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "HotelServices": {
+          "properties": {
+            "animation": {
+              "description": "Развлечения (анимация)",
+              "type": "string"
+            },
+            "available": {
+              "description": "Доступные услуги",
+              "type": "string"
+            },
+            "child": {
+              "description": "Услуги для детей",
+              "type": "string"
+            },
+            "free": {
+              "description": "Бесплатные услуги",
+              "type": "string"
+            },
+            "inRoom": {
+              "description": "Описание стандартного номера",
+              "type": "string"
+            },
+            "servicesPay": {
+              "description": "Платные услуги",
+              "type": "string"
+            },
+            "tags": {
+              "description": "Тэги услуг",
+              "items": {
+                "$ref": "#/components/schemas/HotelGroupService"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "HotelType": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Meal": {
+          "properties": {
+            "fullName": {
+              "description": "Полное название",
+              "type": "string"
+            },
+            "fullRussianName": {
+              "description": "Полное название на русском",
+              "type": "string"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "russianName": {
+              "description": "Название на русском",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Operator": {
+          "properties": {
+            "fullName": {
+              "description": "Полное название",
+              "type": "string"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "russianName": {
+              "description": "Название на русском",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Region": {
+          "properties": {
+            "countryId": {
+              "description": "Идентификатор страны",
+              "type": "integer"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "SubRegion": {
+          "properties": {
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "regionId": {
+              "description": "Идентификатор курорта",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "Tour": {
+          "properties": {
+            "adults": {
+              "description": "Количество взрослых",
+              "type": "integer"
+            },
+            "childs": {
+              "description": "Количество детей",
+              "type": "integer"
+            },
+            "currency": {
+              "description": "Валюта",
+              "type": "string"
+            },
+            "date": {
+              "description": "Дата вылета",
+              "type": "string"
+            },
+            "flightNights": {
+              "description": "Количество ночей в дороге",
+              "type": "integer"
+            },
+            "flightPlace": {
+              "description": "Места на рейсах (1 - под запрос, 2 - мало)",
+              "type": "integer"
+            },
+            "fuelCharge": {
+              "description": "Топливный сбор",
+              "type": "integer"
+            },
+            "hotelPlace": {
+              "description": "Места в отеле (1 - под запрос, 2 - мгновенное подтверждение)",
+              "type": "integer"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "string"
+            },
+            "isCharter": {
+              "description": "Признак чартерного перелёта",
+              "type": "boolean"
+            },
+            "isPromo": {
+              "description": "Признак тура со сниженной комиссией (промо)",
+              "type": "boolean"
+            },
+            "meal": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "nights": {
+              "description": "Количество ночей",
+              "type": "integer"
+            },
+            "operator": {
+              "$ref": "#/components/schemas/Operator"
+            },
+            "placement": {
+              "description": "Тип размещения",
+              "type": "string"
+            },
+            "price": {
+              "description": "Итоговая цена",
+              "type": "integer"
+            },
+            "roomType": {
+              "description": "Тип комнаты",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "TourFlightsOutput": {
+          "properties": {
+            "error": {
+              "$ref": "#/components/schemas/FlightError"
+            },
+            "flights": {
+              "description": "Перелёты",
+              "items": {
+                "$ref": "#/components/schemas/Flight"
+              },
+              "type": "array"
+            },
+            "info": {
+              "$ref": "#/components/schemas/TourInfo"
+            }
+          },
+          "type": "object"
+        },
+        "TourHot": {
+          "properties": {
+            "country": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "currency": {
+              "description": "Валюта",
+              "type": "string"
+            },
+            "date": {
+              "description": "Дата вылета",
+              "type": "string"
+            },
+            "departure": {
+              "$ref": "#/components/schemas/Departure"
+            },
+            "hotel": {
+              "$ref": "#/components/schemas/TourHotHotel"
+            },
+            "meal": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "nights": {
+              "description": "Количество ночей",
+              "type": "integer"
+            },
+            "operator": {
+              "$ref": "#/components/schemas/Operator"
+            },
+            "price": {
+              "description": "Текущая цена",
+              "type": "number"
+            },
+            "priceOld": {
+              "description": "Старая цена",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "TourHotHotel": {
+          "properties": {
+            "category": {
+              "description": "Категория",
+              "type": "integer"
+            },
+            "country": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "hotelDescriptionLink": {
+              "description": "Ссылка на полное описание отеля",
+              "type": "string"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "latitude": {
+              "description": "Координата широты",
+              "type": "number"
+            },
+            "longitude": {
+              "description": "Координата долготы",
+              "type": "number"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "picturelink": {
+              "description": "Ссылка на основную фотографию отеля",
+              "type": "string"
+            },
+            "rating": {
+              "description": "Рейтинг",
+              "type": "number"
+            },
+            "region": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "subRegion": {
+              "$ref": "#/components/schemas/SubRegion"
+            },
+            "type": {
+              "description": "Тип",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "TourHotel": {
+          "properties": {
+            "category": {
+              "description": "Категория",
+              "type": "integer"
+            },
+            "country": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "currency": {
+              "description": "Валюта",
+              "type": "string"
+            },
+            "hasDescription": {
+              "description": "Признак наличия подробного описания отеля",
+              "type": "boolean"
+            },
+            "hasPictures": {
+              "description": "Признак наличия фотографий в описании отеля",
+              "type": "boolean"
+            },
+            "hotelDescription": {
+              "description": "Краткое описание отеля",
+              "type": "string"
+            },
+            "hotelDescriptionLink": {
+              "description": "Ссылка на полное описание отеля",
+              "type": "string"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "integer"
+            },
+            "latitude": {
+              "description": "Координата широты",
+              "type": "number"
+            },
+            "longitude": {
+              "description": "Координата долготы",
+              "type": "number"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "picturelink": {
+              "description": "Ссылка на основную фотографию отеля",
+              "type": "string"
+            },
+            "price": {
+              "description": "Минимальная цена по отелю",
+              "type": "integer"
+            },
+            "rating": {
+              "description": "Рейтинг",
+              "type": "number"
+            },
+            "region": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "seaDistance": {
+              "description": "Расстояние до моря (в метрах)",
+              "type": "integer"
+            },
+            "subRegion": {
+              "$ref": "#/components/schemas/SubRegion"
+            },
+            "tours": {
+              "description": "Туры",
+              "items": {
+                "$ref": "#/components/schemas/Tour"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "TourInfo": {
+          "properties": {
+            "flags": {
+              "$ref": "#/components/schemas/TourInfoFlags"
+            },
+            "surcharges": {
+              "description": "Обязательные доплаты",
+              "items": {
+                "$ref": "#/components/schemas/FlightSurcharge"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "TourInfoFlags": {
+          "properties": {
+            "noFlight": {
+              "description": "Признак отсутствия перелётов",
+              "type": "boolean"
+            },
+            "noInsurance": {
+              "description": "Признак отсутствия медицинской страховки",
+              "type": "boolean"
+            },
+            "noMeal": {
+              "description": "Признак отсутствия питания",
+              "type": "boolean"
+            },
+            "noTransfer": {
+              "description": "Признак отсутствия трансфера",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "TourOutput": {
+          "properties": {
+            "adults": {
+              "description": "Количество взрослых",
+              "type": "integer"
+            },
+            "childs": {
+              "description": "Количество детей",
+              "type": "integer"
+            },
+            "currency": {
+              "description": "Валюта",
+              "type": "string"
+            },
+            "date": {
+              "description": "Дата вылета",
+              "type": "string"
+            },
+            "departure": {
+              "$ref": "#/components/schemas/Departure"
+            },
+            "flightNights": {
+              "description": "Количество ночей в дороге",
+              "type": "integer"
+            },
+            "flightPlace": {
+              "description": "Места на рейсах (1 - под запрос, 2 - мало)",
+              "type": "integer"
+            },
+            "fuelCharge": {
+              "description": "Топливный сбор",
+              "type": "integer"
+            },
+            "hotel": {
+              "$ref": "#/components/schemas/HotelCompact"
+            },
+            "hotelDescription": {
+              "description": "Краткое описание отеля",
+              "type": "string"
+            },
+            "hotelPlace": {
+              "description": "Места в отеле (1 - под запрос, 2 - мгновенное подтверждение)",
+              "type": "integer"
+            },
+            "id": {
+              "description": "Идентификатор",
+              "type": "string"
+            },
+            "isCharter": {
+              "description": "Признак чартерного перелёта",
+              "type": "boolean"
+            },
+            "isPromo": {
+              "description": "Признак тура со сниженной комиссией (промо)",
+              "type": "boolean"
+            },
+            "meal": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "name": {
+              "description": "Название",
+              "type": "string"
+            },
+            "nights": {
+              "description": "Количество ночей",
+              "type": "integer"
+            },
+            "operator": {
+              "$ref": "#/components/schemas/Operator"
+            },
+            "picture": {
+              "description": "основная фотография отеля",
+              "type": "string"
+            },
+            "placement": {
+              "description": "Тип размещения",
+              "type": "string"
+            },
+            "price": {
+              "description": "Итоговая цена",
+              "type": "integer"
+            },
+            "roomType": {
+              "description": "Тип комнаты",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "TourSearchContinueOutput": {
+          "properties": {
+            "requestCount": {
+              "description": "Порядковый номер последующего поискового запроса",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "TourSearchOperatorStatus": {
+          "properties": {
+            "minPrice": {
+              "description": "Минимальная цена, найденная на текущий момент",
+              "type": "integer"
+            },
+            "operator": {
+              "$ref": "#/components/schemas/Operator"
+            },
+            "status": {
+              "description": "Статус поиска",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "TourSearchOutput": {
+          "properties": {
+            "searchId": {
+              "description": "Идентификатор поискового запроса",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "TourSearchStatus": {
+          "properties": {
+            "minPrice": {
+              "description": "Минимальная цена, найденная на текущий момент",
+              "type": "integer"
+            },
+            "operatorStatus": {
+              "description": "Расширенный статус по операторам",
+              "items": {
+                "$ref": "#/components/schemas/TourSearchOperatorStatus"
+              },
+              "type": "array"
+            },
+            "progress": {
+              "description": "Прогресс поиска (% завершения)",
+              "type": "integer"
+            },
+            "searchId": {
+              "description": "Идентификатор поискового запроса",
+              "type": "integer"
+            },
+            "status": {
+              "description": "Статус поиска",
+              "type": "string"
+            },
+            "timePassed": {
+              "description": "Время, прошедшее с начала поиска (в секундах)",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        }
+      }
+    }
+  }
